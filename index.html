@@ -1561,6 +1561,8 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
           <button type="button" class="level-pill active" data-level="1">🌱 쉬움</button>
           <button type="button" class="level-pill" data-level="2">🌼 보통</button>
           <button type="button" class="level-pill" data-level="3">🌟 도전</button>
+          <button type="button" class="level-pill" data-level="4">🚀 탐험</button>
+          <button type="button" class="level-pill" data-level="5">👑 마스터</button>
         </div>
         <button type="button" class="recommend-btn" id="recommendBtn">✨ 오늘의 추천 놀이</button>
       </section>
@@ -1687,8 +1689,10 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
       <h4 style="margin:16px 0 8px;font-size:14px;">홈 화면 놀이 보이기 / 숨기기</h4>
       <div class="parent-toggle-grid" id="parentGameToggles"></div>
       <details style="margin-top:12px;font-size:12px;color:#5c4b5b;">
-        <summary style="cursor:pointer;font-weight:800;">📋 버전 변경 이력 (v0.1.0 ~ 12.26.7)</summary>
+        <summary style="cursor:pointer;font-weight:800;">📋 버전 변경 이력 (v0.1.0 ~ 12.26.9)</summary>
         <ul style="padding-left:18px;line-height:1.6;">
+          <li><b>12.26.9</b>: 메인 홈 26개 전체 챕터 카드 다국어 실시간 전환 — 한/日/EN 버튼 클릭 시 모든 게임 이름·영역·따라 말하기 버튼 즉시 변환</li>
+          <li><b>12.26.8</b>: 전 챕터 난이도 5단계(Lv.1~5) 확장 — 홈·게임 상단·부모 모드 전체 Lv.1~5 전환 지원, G-01 최대 8쌍(16장), G-04 Lv.4(9~15개·5초)·Lv.5(12~20개·4초) &amp; 한·일 숫자 1~20 확장</li>
           <li><b>12.26.7</b>: TTS 음성 이모지 읽기 완전 차단 — 화면 이모지는 유지하고, 음성으로 읽을 때만 모든 이모지·기호를 자동 제거</li>
           <li><b>12.26.6</b>: 따라 말하기 판정 정확도 개선 — 부분 한 글자만 말해도 통과되던 버그(target.includes) 수정, Levenshtein 유사도(72% 이상) 판정 & 일치율(%) 표시</li>
           <li><b>12.26.5</b>: 따라 말하기 실시간 인식 텍스트 표시(interimResults: true) — '목표' vs '내가 말한 말' 비교 박스 + 맞음(⭕)/다시 도전(🔁) 명확한 판정 배지 + 인식 후보 미리보기</li>
@@ -1938,6 +1942,7 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'game-card c-' + (idx % 6);
+        btn.dataset.gid = g.id;
         btn.innerHTML =
           '<div class="game-card-emoji">' + (GAME_EMOJIS[g.id] || g.emoji || '🎈') + '</div>' +
           '<div>' +
@@ -2143,7 +2148,7 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
     const stage = document.getElementById('gameStage');
     const lv = APP_STATE.currentLevel || 1;
     const pool = ['🐶', '🐱', '🐰', '🐻', '🦊', '🐼'];
-    const pairCount = lv === 1 ? 3 : (lv === 2 ? 4 : 6);
+    const pairCount = Math.min(pool.length, lv === 1 ? 2 : (lv === 2 ? 3 : (lv === 3 ? 4 : (lv === 4 ? 6 : 8))));
     const animals = pool.slice(0, pairCount);
     const deck = animals.concat(animals).sort(function () { return Math.random() - 0.5; });
     let flipped = [];
@@ -2309,18 +2314,18 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
       window._countTimerId_12263 = null;
     }
     const lv = APP_STATE.currentLevel || 1;
-    const pool = lv === 1 ? [3, 4, 5] : (lv === 2 ? [5, 7, 9] : [7, 9, 11, 12]);
+    const pool = lv === 1 ? [3, 4, 5] : (lv === 2 ? [5, 7, 9] : (lv === 3 ? [7, 9, 11, 12] : (lv === 4 ? [9, 11, 13, 15] : [12, 15, 18, 20])));
     const fruits = ['🍓', '🍊', '🍇', '🍎', '🍑', '🍌'];
     const target = pool[(round + Math.floor(Math.random() * pool.length)) % pool.length];
     const fruit = fruits[(round + Math.floor(Math.random() * fruits.length)) % fruits.length];
-    const timeLimitSec = lv === 1 ? 0 : (lv === 2 ? 8 : 5);
+    const timeLimitSec = lv === 1 ? 0 : (lv === 2 ? 8 : (lv === 3 ? 6 : (lv === 4 ? 5 : 4)));
     const optSet = new Set([target, Math.max(1, target - 1), target + 1]);
     if (lv >= 3) optSet.add(Math.max(1, target - 2));
     if (lv >= 3 && optSet.size < 4) optSet.add(target + 2);
     const options = Array.from(optSet).sort(function (a, b) { return a - b; });
 
-    const KO_NUMS = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘', '열셋', '열넷', '열다섯'];
-    const JA_NUMS = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう', 'じゅう', 'じゅういち', 'じゅうに', 'じゅうさん', 'じゅうよん', 'じゅうご'];
+    const KO_NUMS = ['', '하나', '둘', '셋', '넷', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열하나', '열둘', '열셋', '열넷', '열다섯', '열여섯', '열일곱', '열여덟', '열아홉', '스물'];
+    const JA_NUMS = ['', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう', 'じゅう', 'じゅういち', 'じゅうに', 'じゅうさん', 'じゅうよん', 'じゅうご', 'じゅうろく', 'じゅうなな', 'じゅうはち', 'じゅうきゅう', 'にじゅう'];
 
     document.getElementById('activeGameProgress').textContent = (round + 1) + ' / ' + total;
     const stage = document.getElementById('gameStage');
@@ -5113,7 +5118,7 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
       header.insertAdjacentElement('afterend', bar);
     }
     const cur = Number(APP_STATE.currentLevel || 1);
-    bar.innerHTML = [1, 2, 3].map(function (lv) {
+    bar.innerHTML = [1, 2, 3, 4, 5].map(function (lv) {
       const active = cur === lv;
       return '<button type="button" data-lv="' + lv + '" style="min-height:36px;padding:0 14px;border-radius:999px;font-weight:900;font-size:13px;cursor:pointer;border:2px solid ' + (active ? '#f76707' : '#dee2e6') + ';background:' + (active ? '#ffa94d' : '#fff') + ';color:' + (active ? '#fff' : '#495057') + ';">Lv.' + lv + '</button>';
     }).join('');
@@ -5198,7 +5203,7 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
       row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#fff;border-radius:10px;border:1px solid #ffe8a1;font-size:13px;';
       const cur = Number(savedLv[g.id] || 1);
       row.innerHTML = '<span style="font-weight:800;">' + g.id + ' ' + g.name + '</span>' +
-        '<span style="display:flex;gap:4px;">' + [1, 2, 3].map(function (lv) {
+        '<span style="display:flex;gap:4px;flex-wrap:wrap;">' + [1, 2, 3, 4, 5].map(function (lv) {
           return '<button type="button" data-gid="' + g.id + '" data-lv="' + lv + '" style="min-height:28px;padding:0 8px;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer;border:1.5px solid ' + (cur === lv ? '#f76707' : '#dee2e6') + ';background:' + (cur === lv ? '#ffa94d' : '#fff') + ';color:' + (cur === lv ? '#fff' : '#495057') + ';">' + lv + '</button>';
         }).join('') + '</span>';
       row.querySelectorAll('button').forEach(function (b) {
@@ -5862,6 +5867,113 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
       .replace(/\s+/g, ' ')
       .trim();
   }
+
+  // ===== 12.26.8: Lv.1~5 다국어 라벨 보강 =====
+  (function patchLevels5_12268_() {
+    if (typeof I18N_UI === 'object' && I18N_UI) {
+      if (I18N_UI.ko) { I18N_UI.ko.lv4 = '🚀 탐험'; I18N_UI.ko.lv5 = '👑 마스터'; }
+      if (I18N_UI.ja) { I18N_UI.ja.lv4 = '🚀 たんけん'; I18N_UI.ja.lv5 = '👑 マスター'; }
+      if (I18N_UI.en) { I18N_UI.en.lv4 = '🚀 Explore'; I18N_UI.en.lv5 = '👑 Master'; }
+    }
+    const _prevSetLang = window.setAppLanguage_;
+    if (typeof _prevSetLang === 'function') {
+      window.setAppLanguage_ = function (code, speakSample) {
+        _prevSetLang(code, speakSample);
+        const dict = (typeof I18N_UI === 'object' && I18N_UI[code]) ? I18N_UI[code] : null;
+        if (!dict) return;
+        document.querySelectorAll('.level-pill').forEach(function (el) {
+          const lv = el.dataset.level;
+          if (lv === '4' && dict.lv4) el.textContent = dict.lv4;
+          else if (lv === '5' && dict.lv5) el.textContent = dict.lv5;
+        });
+      };
+      setAppLanguage_ = window.setAppLanguage_;
+    }
+  })();
+
+  // ===== 12.26.9: 메인 홈 26개 전체 챕터 카드 한·일·영 실시간 전환 =====
+  const GAME_I18N_12269 = {
+    'G-01': { ja: ['どうぶつ ペアあわせ', 'きおく'], en: ['Animal Pair Match', 'Memory'] },
+    'G-02': { ja: ['にじいろ パターンれっしゃ', 'パターン'], en: ['Rainbow Pattern Train', 'Patterns'] },
+    'G-03': { ja: ['かくれんぼ さがし', 'しゅうちゅう'], en: ['Hidden Picture Find', 'Focus'] },
+    'G-04': { ja: ['くだもの いくつかな？', 'かず'], en: ['How Many Fruits?', 'Counting'] },
+    'G-05': { ja: ['きらきら じゅんばんまねっこ', 'きおく'], en: ['Sparkle Order Copy', 'Memory'] },
+    'G-06': { ja: ['かげの おともだちさがし', 'かたち'], en: ['Shadow Friend Match', 'Shapes'] },
+    'G-07': { ja: ['どっちが おおいかな？', 'かずくらべ'], en: ['Which Has More?', 'Compare'] },
+    'G-08': { ja: ['3つの くにの ことばあそび', 'げんご'], en: ['3-Language Words', 'Language'] },
+    'G-09': { ja: ['ぽかぽか パンやさんごっこ', 'ちゅうもん'], en: ['Warm Bakery Order', 'Order'] },
+    'G-10': { ja: ['にじいろ いろさがし', 'いろ'], en: ['Rainbow Color Hunt', 'Colors'] },
+    'G-11': { ja: ['きもちの かおあて', 'こころ'], en: ['Feelings Face Quiz', 'Emotions'] },
+    'G-12': { ja: ['なきごえ あてっこ', 'おと'], en: ['Animal Sound Quiz', 'Sounds'] },
+    'G-13': { ja: ['5けんばん メロディあそび', 'おんがく'], en: ['5-Key Melody Play', 'Music'] },
+    'G-14': { ja: ['3つの くにの ことばクイズ', 'リスニング'], en: ['3-Language Quiz', 'Listening'] },
+    'G-15': { ja: ['おおきさ じゅんばんにならべよう', 'じゅんばん'], en: ['Size Order Lineup', 'Order'] },
+    'G-16': { ja: ['せいかつ しゅうかんペア', 'せいかつ'], en: ['Daily Habit Match', 'Habits'] },
+    'G-17': { ja: ['はんたいことば ペア', 'ことば'], en: ['Opposites Match', 'Words'] },
+    'G-18': { ja: ['おかいもの おぼえよう', 'きおく'], en: ['Grocery Memory', 'Memory'] },
+    'G-19': { ja: ['ハングル ㄱㄴㄷ あそび', 'かんこくご'], en: ['Hangul ㄱㄴㄷ Play', 'Korean'] },
+    'G-20': { ja: ['きらきら おえかきボード', 'おえかき'], en: ['Sparkle Drawing Pad', 'Create'] },
+    'G-21': { ja: ['せかいりょこう あいさつ', 'りょこう'], en: ['World Trip Greetings', 'Travel'] },
+    'G-22': { ja: ['おじいちゃん・おばあちゃんと でんわ', 'かぞく'], en: ['Grandparents Video Call', 'Family'] },
+    'G-23': { ja: ['サンタさんの リズムカラオケ', 'うた'], en: ['Santa Rhythm Karaoke', 'Music'] },
+    'G-24': { ja: ['なんでかな？ふしぎボックス', 'ふしぎ'], en: ['Why? Curiosity Box', 'Explore'] },
+    'G-25': { ja: ['ひらがな おとペアあわせ', 'にほんご'], en: ['Hiragana Sound Match', 'Japanese'] },
+    'G-26': { ja: ['かんこく・にほん ぶんかあそび', 'ぶんか'], en: ['Korea-Japan Culture', 'Culture'] }
+  };
+
+  function applyGameCardI18n_12269_(langCode) {
+    const code = (langCode === 'ja' || langCode === 'en') ? langCode : 'ko';
+    document.querySelectorAll('#gameGrid .game-card').forEach(function (card) {
+      const gid = card.dataset.gid;
+      if (!gid) return;
+      const g = (APP_STATE.games || []).find(function (x) { return x.id === gid; });
+      if (!g) return;
+      const tr = (GAME_I18N_12269[gid] && GAME_I18N_12269[gid][code]) || null;
+      const nameEl = card.querySelector('.game-card-name');
+      const areaEl = card.querySelector('.game-card-area');
+      if (nameEl) nameEl.textContent = (code === 'ko' || !tr) ? g.name : tr[0];
+      if (areaEl) areaEl.textContent = ((code === 'ko' || !tr) ? g.area : tr[1]) + ' · ⭐' + (g.stars || 2);
+    });
+    const repBtn = document.getElementById('repeatGameOpenBtn');
+    if (repBtn) {
+      if (code === 'ja') repBtn.innerHTML = '🎤 <strong>まねっこ ことばあそび</strong> · えらべる 3かこくご はなすれんしゅう';
+      else if (code === 'en') repBtn.innerHTML = '🎤 <strong>Repeat After Me</strong> · Optional KO/JA/EN speaking play';
+      else repBtn.innerHTML = '🎤 <strong>따라 말하기 놀이</strong> · 선택형 한·일·영 말하기 (저장 안 함)';
+    }
+  }
+
+  (function hookGameCardI18n_12269_() {
+    const _prevSetLang = window.setAppLanguage_;
+    if (typeof _prevSetLang === 'function') {
+      window.setAppLanguage_ = function (code, speakSample) {
+        _prevSetLang(code, speakSample);
+        applyGameCardI18n_12269_(code);
+      };
+      setAppLanguage_ = window.setAppLanguage_;
+    }
+    const _prevRenderHome = window.renderHome_;
+    if (typeof _prevRenderHome === 'function') {
+      window.renderHome_ = function () {
+        _prevRenderHome();
+        const cur = (APP_STATE && APP_STATE.settings && APP_STATE.settings.default_lang) || 'ko';
+        applyGameCardI18n_12269_(cur);
+      };
+      renderHome_ = window.renderHome_;
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () {
+        setTimeout(function () {
+          const cur = (APP_STATE && APP_STATE.settings && APP_STATE.settings.default_lang) || 'ko';
+          applyGameCardI18n_12269_(cur);
+        }, 550);
+      });
+    } else {
+      setTimeout(function () {
+        const cur = (APP_STATE && APP_STATE.settings && APP_STATE.settings.default_lang) || 'ko';
+        applyGameCardI18n_12269_(cur);
+      }, 550);
+    }
+  })();
 </script>
 
 </body>
