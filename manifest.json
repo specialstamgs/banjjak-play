@@ -1,0 +1,17 @@
+{
+  "name": "반짝 두뇌 놀이터",
+  "short_name": "반짝놀이터",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fff9f0",
+  "theme_color": "#fff4e6",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
