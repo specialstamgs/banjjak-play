@@ -1687,8 +1687,9 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
       <h4 style="margin:16px 0 8px;font-size:14px;">홈 화면 놀이 보이기 / 숨기기</h4>
       <div class="parent-toggle-grid" id="parentGameToggles"></div>
       <details style="margin-top:12px;font-size:12px;color:#5c4b5b;">
-        <summary style="cursor:pointer;font-weight:800;">📋 버전 변경 이력 (v0.1.0 ~ 12.26.6)</summary>
+        <summary style="cursor:pointer;font-weight:800;">📋 버전 변경 이력 (v0.1.0 ~ 12.26.7)</summary>
         <ul style="padding-left:18px;line-height:1.6;">
+          <li><b>12.26.7</b>: TTS 음성 이모지 읽기 완전 차단 — 화면 이모지는 유지하고, 음성으로 읽을 때만 모든 이모지·기호를 자동 제거</li>
           <li><b>12.26.6</b>: 따라 말하기 판정 정확도 개선 — 부분 한 글자만 말해도 통과되던 버그(target.includes) 수정, Levenshtein 유사도(72% 이상) 판정 & 일치율(%) 표시</li>
           <li><b>12.26.5</b>: 따라 말하기 실시간 인식 텍스트 표시(interimResults: true) — '목표' vs '내가 말한 말' 비교 박스 + 맞음(⭕)/다시 도전(🔁) 명확한 판정 배지 + 인식 후보 미리보기</li>
           <li><b>12.26.4</b>: 음성 언어 불일치 원천 차단 — 일본어/영어 모드 시 게임 안내·동물 이름·칭찬 문구 자동 자연어 변환(예: おなじ どうぶつを 2まい さがしてね！) + 한글/히라가나 문자 자동 판별(일본인 음성이 한글 읽는 현상 완전 방지)</li>
@@ -5626,7 +5627,9 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
         window.speechSynthesis.cancel();
         const bcpMap = { ko: 'ko-KR', ja: 'ja-JP', en: 'en-US', fr: 'fr-FR', it: 'it-IT' };
         const bcp47 = bcpMap[safeLang] || 'ko-KR';
-        const utter = new SpeechSynthesisUtterance(tr.text);
+        const cleanText = stripEmojisForSpeech_12267_(tr.text);
+        if (!cleanText) return;
+        const utter = new SpeechSynthesisUtterance(cleanText);
         utter.lang = bcp47;
         utter.rate = safeLang === 'ko' ? 0.92 : (safeLang === 'ja' ? 0.90 : 0.88);
         utter.pitch = 1.08;
@@ -5848,6 +5851,16 @@ body.night-mode .pride-ja, body.night-mode .travel-prompt-ja, body.night-mode .c
     }
     const need = nt.length <= 2 ? 0.99 : 0.72;
     return { matched: best >= need, score: Math.round(best * 100) };
+  }
+
+  // ===== 12.26.7: TTS 음성 출력 시 이모지 자동 제거 (화면 표시는 유지) =====
+  function stripEmojisForSpeech_12267_(text) {
+    return String(text || '')
+      .replace(/[\u{1F1E6}-\u{1F1FF}]/gu, '')
+      .replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '')
+      .replace(/[⭐✨🎉🌟💖💕🍓🍊🍇🍎🍑🍌🐱🐶🐰🐻🐼🦁🐸🐥🦊🐨🐷🐵🌙☀️💧🍀🌸✈️🥐🔒🏆⚡🔄🎤🔊👂💛⭕🔁]/gu, '')
+      .replace(/\s+/g, ' ')
+      .trim();
   }
 </script>
 
