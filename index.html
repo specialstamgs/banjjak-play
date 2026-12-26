@@ -4066,6 +4066,121 @@ window.v37AnimalHtml_ = function(emo, cls) {
   return src ? ('<img class="' + (cls || 'v37-sticker-img') + '" src="' + src + '" alt="' + emo + '">') : emo;
 };
 </script>
+
+<style id="v38-sync-db-style">
+  #v38SyncCard {
+    margin: 16px 0 6px;
+    padding: 14px;
+    border-radius: 16px;
+    background: linear-gradient(180deg, #f4f9ff 0%, #f8f5ff 100%);
+    border: 2px solid #c9dcf9;
+    box-shadow: 0 4px 12px rgba(74, 108, 168, 0.08);
+    color: #3a2e39;
+    font-size: 13px;
+  }
+  #v38SyncCard .v38-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+  #v38SyncCard .v38-title {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 900;
+    color: #2f558e;
+  }
+  #v38SyncStatus {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    background: #e9ecef;
+    color: #495057;
+  }
+  #v38SyncStatus.ok { background: #d3f9d8; color: #2b8a3e; }
+  #v38SyncStatus.busy { background: #fff3bf; color: #a66a00; }
+  #v38SyncStatus.err { background: #ffe3e3; color: #c92a2a; }
+  #v38SyncMeta {
+    font-size: 11.5px;
+    color: #5c6470;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+  #v38SyncCard .v38-field {
+    margin-bottom: 8px;
+  }
+  #v38SyncCard .v38-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #495057;
+    margin-bottom: 3px;
+  }
+  #v38SyncCard .v38-field input[type="text"],
+  #v38SyncCard .v38-field input[type="password"],
+  #v38SyncCard .v38-field input[type="url"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 2px solid #d5e0f0;
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 12.5px;
+    color: #2c2430;
+    box-sizing: border-box;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  #v38SyncCard .v38-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  #v38SyncCard .v38-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #3f4a5a;
+    margin: 6px 0 10px;
+    cursor: pointer;
+  }
+  #v38SyncCard .v38-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  #v38SyncCard .v38-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    background: #e7f0ff;
+    color: #1f4f9c;
+    transition: transform 0.12s ease;
+  }
+  #v38SyncCard .v38-btn:active { transform: scale(0.97); }
+  #v38SyncCard .v38-btn.primary { background: #3b6fd8; color: #fff; }
+  #v38SyncCard .v38-btn.backup { background: #e7f8ef; color: #1f5f42; border: 1.5px solid #96d8b5; }
+  #v38SyncCard .v38-btn.restore { background: #fff5e6; color: #995500; border: 1.5px solid #ffd8a8; }
+  #v38SyncCard .v38-hint {
+    margin: 8px 0 0;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #6b7280;
+  }
+  @media (max-width: 480px) {
+    #v38SyncCard .v38-row-2 { grid-template-columns: 1fr; }
+  }
+</style>
+
 </head>
 <body class="brain-app">
   <div class="app-shell">
@@ -4087,8 +4202,8 @@ window.v37AnimalHtml_ = function(emo, cls) {
     </header>
     <div id="v25VersionRibbon" aria-label="버전 및 변경 안내">
       <div id="v25RibbonMain">
-        <span id="v25VerBadge">v12.27.13-gpt</span>
-        <span id="v25VerSummary">따라 말하기 Lv.1~5 · 60가지 표현 · 언어별 이어하기</span>
+        <span id="v25VerBadge">v12.27.14-gemeni</span>
+        <span id="v25VerSummary">Sheet 동기화 · 익명 로그 · JSON 백업/복원 (gpt.12.27.13 포함)</span>
         <button type="button" id="v25VerToggleBtn" aria-expanded="false">이력 ▾</button>
       </div>
       <ul id="v25VerHistory" hidden>
@@ -4359,6 +4474,50 @@ window.v37AnimalHtml_ = function(emo, cls) {
         <input id="cfgPin" type="text" maxlength="4">
       </div>
       <button type="button" id="saveParentSettingsBtn" class="primary-big-btn" style="min-height:48px;font-size:16px;background:#8c6bb1;">설정 저장하기</button>
+
+      <section id="v38SyncCard" aria-label="학습 기록 동기화 및 백업">
+        <div class="v38-head">
+          <h4 class="v38-title">☁️ 학습 기록 동기화 (Google Sheet) & 백업</h4>
+          <span id="v38SyncStatus">로컬 전용</span>
+        </div>
+        <div id="v38SyncMeta">공간: home · 대기 로그: 0건 · 마지막 동기화: 없음</div>
+
+        <div class="v38-field">
+          <label for="v38SyncUrl">Apps Script 웹 앱 URL (본인 기기에만 저장)</label>
+          <input id="v38SyncUrl" type="url" autocomplete="off" spellcheck="false" placeholder="배포된 Apps Script 웹 앱 주소 붙여넣기">
+        </div>
+
+        <div class="v38-row-2">
+          <div class="v38-field">
+            <label for="v38SyncToken">SYNC_TOKEN</label>
+            <input id="v38SyncToken" type="password" autocomplete="off" spellcheck="false" placeholder="예: BJ-1234ABCD">
+          </div>
+          <div class="v38-field">
+            <label for="v38SyncSpaceId">공간 ID (spaceId)</label>
+            <input id="v38SyncSpaceId" type="text" maxlength="32" autocomplete="off" spellcheck="false" placeholder="home">
+          </div>
+        </div>
+
+        <label class="v38-check">
+          <input id="v38SyncAuto" type="checkbox">
+          놀이 시작·진행 시 자동 동기화 및 익명 개선 로그 전송
+        </label>
+
+        <div class="v38-btns">
+          <button type="button" id="v38SyncSaveBtn" class="v38-btn">설정 저장</button>
+          <button type="button" id="v38SyncPingBtn" class="v38-btn">연결 확인</button>
+          <button type="button" id="v38SyncNowBtn" class="v38-btn primary">지금 동기화</button>
+          <button type="button" id="v38BackupExportBtn" class="v38-btn backup">📥 JSON 백업</button>
+          <button type="button" id="v38BackupImportBtn" class="v38-btn restore">📤 JSON 복원</button>
+          <input id="v38BackupFileInput" type="file" accept=".json,application/json" hidden>
+        </div>
+
+        <p class="v38-hint">
+          • 웹 앱 URL·토큰은 코드에 하드코딩하지 않고 현재 브라우저에만 저장됩니다.<br>
+          • <code>play_log</code>에는 게임 ID·레벨·진행 시간·기기 종류만 익명으로 쌓이며 실명·사진·음성은 저장하지 않습니다.
+        </p>
+      </section>
+
 
       <div style="display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px;"><h4 style="margin:0;font-size:15px;">최근 놀이 기록</h4><button type="button" id="copySummaryBtn" style="border:2px solid #c3b1e1;background:#f5f0fb;color:#5f3dc4;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer;">📋 오늘 요약 복사</button></div>
       <ul class="parent-log-list" id="parentLogList"></ul>
@@ -8870,7 +9029,7 @@ window.v37AnimalHtml_ = function(emo, cls) {
     }
   })();
 // ===== 12.26.10-chatgpt / cx.village-reward.v1 =====
-const CX_VERSION='12.27.13-gpt';window.BANJJAK_VERSION=CX_VERSION;
+const CX_VERSION='12.27.14-gemeni';window.BANJJAK_VERSION=CX_VERSION;
 const CX_DICT={"다음 칸에 올 그림은 무엇일까?": ["つぎに くる えは どれかな？", "Which picture comes next?"], "혼자만 다른 그림을 콕 눌러줘!": ["ひとつだけ ちがう えを えらんでね！", "Tap the one that is different!"], "과일이 모두 몇 개일까?": ["くだものは ぜんぶで いくつ？", "How many fruits are there?"], "반짝이는 순서를 보고 똑같이 눌러줘!": ["ひかる じゅんばんを おぼえて おしてね！", "Watch the lights, then copy the order!"], "검은 그림자는 누구일까?": ["くろい かげは だれかな？", "Who is in the shadow?"], "어느 바구니에 과일이 더 많을까?": ["どちらの かごに くだものが おおいかな？", "Which basket has more fruit?"], "버튼을 눌러 세 나라 말을 들어보자!": ["ボタンを おして 3つの ことばを きこう！", "Tap to hear three languages!"], "반짝이는 건반을 따라 딩동댕 연주해 봐!": ["ひかる けんばんを おして ひいてみよう！", "Follow the glowing keys!"], "들려주는 친구는 누구일까?": ["きこえた ことばの えは どれかな？", "Which picture matches the word?"], "제일 작은 친구부터 순서대로 눌러볼까?": ["ちいさい ものから じゅんばんに おそう！", "Tap from smallest to biggest!"], "제일": ["いちばん", "The"], "작은 친구": ["ちいさい もの", "smallest"], "부터 순서대로 눌러줘!": ["から じゅんばんに おしてね！", "first, then in order!"], "장볼 것을 기억해 줘!": ["かう ものを おぼえてね！", "Remember the shopping list!"], "마트에 출발!": ["おみせへ いこう！", "Let's go shopping!"], "바구니에 담아줘!": ["かごに いれてね！", "Put them in the basket!"], "ㄱ·ㄴ·ㄷ과 ㅏ·ㅗ를 합쳐서 글자를 만들어 봐!": ["ㄱ・ㄴ・ㄷ と ㅏ・ㅗ を あわせて もじを つくろう！", "Combine ㄱ, ㄴ, ㄷ and ㅏ, ㅗ to make letters!"], "손가락과 스탬프로 반짝반짝 그림을 그려 봐!": ["ゆびと スタンプで おえかきしよう！", "Draw with your finger and stamps!"], "서두르는 산타와 딩동댕 연주해요!": ["サンタさんと リズムで あそぼう！", "Play a rhythm with Santa!"], "들리는 한글 단어는 무엇일까?": ["きこえた かんこくごの ことばは どれ？", "Which Korean word did you hear?"], "이 소리로 시작하는 친구는 누구일까?": ["この おとで はじまる えは どれ？", "Which picture starts with this sound?"], "다시 보기": ["もういちど みる", "Watch again"], "다시 듣기": ["もういちど きく", "Listen again"], "소리 다시 듣기": ["おとを もういちど きく", "Hear the sound again"], "소리 듣기": ["おとを きく", "Hear the sound"], "문제 듣기": ["もんだいを きく", "Hear the question"], "세 나라 말 차례로 듣기": ["3つの ことばを じゅんばんに きく", "Hear all three languages"], "다음 친구 만나기": ["つぎの ともだち", "Next friend"], "쟁반이 비어 있어요": ["トレーは からっぽだよ", "The tray is empty"], "담기": ["いれる", "Add"], "배달하기!": ["おとどけ！", "Deliver!"], "을 찾아 콕 눌러줘!": ["を さがして おしてね！", "— tap this color!"], "연주 끝내기": ["えんそう おしまい", "Finish playing"], "의": ["の", "What is the"], "반댓말": ["はんたいの ことば", "opposite"], "은?": ["は？", "?"], "한글 놀이 완료": ["ハングルあそび おしまい", "Finish Hangul play"], "천천히 눌러도 괜찮아! 한글 소리도 들어보자!": ["ゆっくりで いいよ！ハングルの おとを きこう！", "Take your time! Listen to Korean sounds!"], "한글 소리 퀴즈 도전!": ["ハングル おとクイズ！", "Hangul sound quiz!"], "지우기": ["けす", "Clear"], "다 그렸어요!": ["かけたよ！", "All done!"], "현지 말 미리 듣기": ["その くにの ことばを きく", "Hear the local language"], "영상통화 연결됨!": ["でんわが つながったよ！", "Video call connected!"], "신나는 리듬!": ["たのしい リズム！", "Fun rhythm!"], "징글벨": ["ジングルベル", "Jingle Bells"], "반짝별": ["きらきらぼし", "Twinkle Star"], "비행기": ["ひこうき", "Airplane"], "박자 반짝:": ["リズム:", "Beats:"], "딸랑딸랑 종!": ["リンリン ベル！", "Ringing bell!"], "둥둥 북소리!": ["ドンドン たいこ！", "Booming drum!"], "반짝 실로폰!": ["キラキラ もっきん！", "Sparkly xylophone!"], "호호호 산타!": ["ホッホッホ サンタ！", "Ho ho ho, Santa!"], "비밀 열어보기!": ["ひみつを みる！", "Reveal the secret!"], "다음 궁금증": ["つぎの ふしぎ", "Next question"], "전체": ["すべて", "All"], "과일": ["くだもの", "Fruit"], "동물": ["どうぶつ", "Animals"], "빵집": ["パンやさん", "Bakery"], "탈것": ["のりもの", "Vehicles"], "날씨": ["てんき", "Weather"], "친구가 선물을 받았어요! 어떤 표정일까요?": ["プレゼントを もらったよ！どんな かおかな？", "A friend got a present! How might they feel?"], "장난감이 망가졌어요. 어떤 마음일까요?": ["おもちゃが こわれたよ。どんな きもちかな？", "A toy broke. How might they feel?"], "밤이 깊어 졸려요. 어떤 표정일까요?": ["よるに なって ねむいよ。どんな かおかな？", "It's late and they're sleepy. Which face?"], "누군가 소리를 크게 질러서 깜짝 놀랐어요!": ["おおきな おとに びっくりしたよ！", "A loud sound surprised them!"], "친구가 내 블록을 무너뜨려 속상하고 화가 났어요.": ["つみきを こわされて かなしくて おこったよ。", "Someone knocked down the blocks and they feel upset."], "엄마·아빠가 꼬옥 안아주셨어요! 어떤 기분일까요?": ["ママと パパが ぎゅっと してくれたよ！", "A parent gave a big hug! How might they feel?"], "맛있는 딸기 케이크를 한 입 먹었어요!": ["おいしい いちごケーキを ひとくち！", "A bite of delicious strawberry cake!"], "무릎을 쿵 부딪혀서 눈물이 났어요.": ["ひざを ぶつけて なみだが でたよ。", "They bumped their knee and cried."], "처음 보는 친구에게 인사하려니 조금 쑥스러워요.": ["はじめての ともだちに あいさつするのは てれるね。", "They feel shy greeting a new friend."], "어려운 퍼즐을 스스로 다 맞혔어요!": ["むずかしい パズルが ひとりで できたよ！", "They finished a tricky puzzle!"], "재미있는 산타 노래를 들으며 춤추고 있어요!": ["たのしい サンタの うたで おどっているよ！", "They're dancing to a fun song!"], "하늘에서 첫눈이 펑펑 내리는 걸 보고 있어요.": ["はつゆきが たくさん ふっているよ。", "They're watching the first snowfall."], "멍멍! 왈왈! 소리를 내는 친구는 누구일까?": ["ワンワン！ なくのは だれかな？", "Woof woof! Who makes this sound?"], "야옹~ 하고 우는 귀여운 친구는 누구일까?": ["ニャー！ なくのは だれかな？", "Meow! Who makes this sound?"], "삐약삐약! 노란 병아리 친구를 찾아줘!": ["ピヨピヨ！ きいろい ひよこを さがそう！", "Peep peep! Find the little yellow chick!"], "어흥~! 멋진 갈기를 가진 동물은 누구일까?": ["ガオー！ たてがみが あるのは だれ？", "Roar! Who has a mane?"], "개굴개굴! 연못에서 폴짝 뛰는 친구는?": ["ケロケロ！ いけで はねるのは だれ？", "Ribbit! Who hops by the pond?"], "음메~! 맛있는 우유를 주는 친구는 누구일까?": ["モー！ ミルクを くれるのは だれ？", "Moo! Who gives us milk?"], "꿀꿀! 분홍색 코가 귀여운 친구는?": ["ブーブー！ ピンクの はなの どうぶつは？", "Oink! Who has a pink snout?"], "꼬끼오~! 아침을 깨워주는 친구는?": ["コケコッコー！ あさに なくのは？", "Cock-a-doodle-doo! Who calls in the morning?"], "꽥꽥! 물 위를 동동 떠다니는 친구는?": ["ガーガー！ みずに うかぶのは？", "Quack! Who floats on water?"], "끼끼~! 바나나를 좋아하는 나무 친구는?": ["キーキー！ きのうえで あそぶのは？", "Ooh ooh! Who plays in trees?"], "밥 먹기 전에는 무엇을 해야 할까?": ["ごはんの まえに なにを する？", "What do we do before eating?"], "코~ 자기 전에는 무엇을 할까?": ["ねる まえに なにを する？", "What do we do before bed?"], "신나게 놀고 난 뒤에는 무엇을 할까?": ["あそんだ あとは なにを する？", "What do we do after playing?"], "밖에 놀러 나갈 때 비가 와요! 무엇을 챙길까?": ["そとに あめが ふっているよ！ なにを もつ？", "It's raining outside! What should we take?"], "재채기가 나올 것 같아요! 무엇을 대고 할까?": ["くしゃみが でそう！ なにで おおう？", "A sneeze is coming! How can we cover it?"], "아침에 일어나면 가장 먼저 뭐라고 할까?": ["あさ おきたら なんて いう？", "What can we say in the morning?"], "목을 말라요! 건강한 음료는 무엇일까?": ["のどが かわいたよ！ なにを のむ？", "I'm thirsty! What can I drink?"], "밖에서 들어오면 신발은 어디에 둘까?": ["おうちに かえったら くつは どうする？", "What do we do with shoes when we get home?"], "밤이 늦어 졸릴 때는 어디로 갈까?": ["よる ねむくなったら どこへ いく？", "Where do we go when sleepy at night?"], "친구에게 장난감을 빌렸을 때 어떻게 할까?": ["おもちゃを かりたら なんて いう？", "What can we say after borrowing a toy?"], "추운 겨울에 밖에 나갈 때는 무엇을 입을까?": ["さむい ふゆに そとへ いくとき なにを きる？", "What should we wear outside in cold winter?"], "쓰레기를 버릴 때는 어디에 쏙 넣을까?": ["ごみは どこに すてる？", "Where does rubbish go?"], "오늘의 15분 놀이 완료!": ["きょうの 15ふん おしまい！", "Today's 15 minutes are done!"], "눈을 반짝 쉬게 해줄 시간이에요. 물 한 모금 마시고 꼬옥 안아주세요! 내일 또 만나자": ["おめめを やすめて おみずを のもう。 また あした！", "Rest your eyes and have some water. See you tomorrow!"], "알겠어요, 내일 만나요!": ["また あした！", "See you tomorrow!"], "다음 놀이 고르기": ["ホームへ", "Back home"], "나의 반짝 스티커북": ["わたしの シールブック", "My sticker book"], "나의 첫 상상여행": ["はじめての そうぞうりょこう", "My dream trip"], "정답도 점수도 없어요! 가보고 싶은 도시를 골라볼까요?": ["せいかいも てんすうも ないよ！ まちを えらぼう！", "No scores or wrong answers! Pick a city."], "홈으로 돌아가기": ["ホームへ もどる", "Back home"]};
 const CX_WORDS={"우유": ["ぎゅうにゅう", "milk"], "딸기": ["いちご", "strawberry"], "빵": ["パン", "bread"], "사과": ["りんご", "apple"], "바나나": ["バナナ", "banana"], "달걀": ["たまご", "egg"], "치즈": ["チーズ", "cheese"], "당근": ["にんじん", "carrot"], "토마토": ["トマト", "tomato"], "포도": ["ぶどう", "grapes"], "멜론": ["メロン", "melon"], "귤": ["みかん", "orange"], "주먹밥": ["おにぎり", "rice ball"], "주스": ["ジュース", "juice"], "아이스크림": ["アイス", "ice cream"], "크루아상": ["クロワッサン", "croissant"], "컵케이크": ["カップケーキ", "cupcake"], "도넛": ["ドーナツ", "donut"], "식빵": ["しょくパン", "bread"], "바게트": ["バゲット", "baguette"], "프레첼": ["プレッツェル", "pretzel"], "딸기 케이크": ["いちごケーキ", "strawberry cake"], "팬케이크": ["パンケーキ", "pancake"], "쿠키": ["クッキー", "cookie"], "베이글": ["ベーグル", "bagel"], "토끼": ["うさぎ", "rabbit"], "강아지": ["いぬ", "dog"], "고양이": ["ねこ", "cat"], "곰": ["くま", "bear"], "판다": ["パンダ", "panda"], "사자": ["ライオン", "lion"], "개구리": ["かえる", "frog"], "병아리": ["ひよこ", "chick"], "여우": ["きつね", "fox"], "코알라": ["コアラ", "koala"], "돼지": ["ぶた", "pig"], "원숭이": ["さる", "monkey"], "크다": ["おおきい", "big"], "작다": ["ちいさい", "small"], "낮": ["ひる", "day"], "밤": ["よる", "night"], "뜨겁다": ["あつい", "hot"], "차갑다": ["つめたい", "cold"], "빠르다": ["はやい", "fast"], "느리다": ["おそい", "slow"], "길다": ["ながい", "long"], "짧다": ["みじかい", "short"], "높다": ["たかい", "high"], "낮다": ["ひくい", "low"], "많다": ["おおい", "many"], "적다": ["すくない", "few"], "무겁다": ["おもい", "heavy"], "가볍다": ["かるい", "light"], "밝다": ["あかるい", "bright"], "어둡다": ["くらい", "dark"], "열다": ["あける", "open"], "닫다": ["しめる", "close"], "올라가다": ["のぼる", "go up"], "내려가다": ["おりる", "go down"], "기쁘다": ["うれしい", "happy"], "슬프다": ["かなしい", "sad"], "시끄럽다": ["うるさい", "loud"], "조용하다": ["しずか", "quiet"], "앞": ["まえ", "front"], "뒤": ["うしろ", "back"], "젖다": ["ぬれる", "wet"], "마르다": ["かわく", "dry"], "시작": ["はじめ", "start"], "끝": ["おわり", "end"], "빨강": ["あか", "red"], "별": ["ほし", "star"], "버스": ["バス", "bus"], "꽃": ["はな", "flower"], "기차": ["でんしゃ", "train"], "구름": ["くも", "cloud"], "모자": ["ぼうし", "hat"], "비행기": ["ひこうき", "plane"], "하트": ["ハート", "heart"], "의자": ["いす", "chair"], "나비": ["ちょうちょ", "butterfly"], "양말": ["くつした", "socks"], "사탕": ["あめ", "candy"], "시계": ["とけい", "clock"], "수박": ["すいか", "watermelon"], "책": ["ほん", "book"], "드럼": ["ドラム", "drum"], "케이크": ["ケーキ", "cake"], "컵": ["コップ", "cup"], "우산": ["かさ", "umbrella"], "풍선": ["ふうせん", "balloon"], "신발": ["くつ", "shoes"], "빨간색": ["あか", "red"], "노란색": ["きいろ", "yellow"], "초록색": ["みどり", "green"], "파란색": ["あお", "blue"], "보라색": ["むらさき", "purple"], "주황색": ["オレンジ", "orange"], "김밥": ["キンパ", "gimbap"], "오니기리": ["おにぎり", "onigiri"], "한복": ["ハンボク", "hanbok"], "유카타": ["ゆかた", "yukata"], "떡국": ["トックク", "rice cake soup"], "당고": ["おだんご", "dango"], "세종대왕님": ["セジョンおう", "King Sejong"], "벚꽃": ["さくら", "cherry blossoms"], "반갑게 인사하기": ["あいさつ", "greeting"], "호떡": ["ホットク", "hotteok"], "피자": ["ピザ", "pizza"], "햄버거": ["ハンバーガー", "hamburger"], "장화": ["ながぐつ", "boots"], "야구 모자": ["ぼうし", "baseball cap"], "겨울 장갑": ["てぶくろ", "gloves"], "수영 안경": ["ゴーグル", "goggles"], "막대사탕": ["キャンディ", "lollipop"], "타코": ["タコス", "taco"], "공룡": ["きょうりゅう", "dinosaur"], "로봇": ["ロボット", "robot"], "선인장": ["サボテン", "cactus"], "단풍": ["もみじ", "maple leaves"], "화내기": ["おこる", "getting angry"], "도망가기": ["にげる", "running away"], "얼음 조각": ["こおり", "ice"], "오이": ["きゅうり", "cucumber"]};
 function cxLang(){return ['ko','ja','en'].includes(APP_STATE.settings.default_lang)?APP_STATE.settings.default_lang:'ko'}
@@ -13008,5 +13167,602 @@ window.CXRepeatHome={activityId,schemaVersion,mount,labels,open,close};
 openRepeatModal_12263_=open;
 })();
 </script>
+
+<script id="v38-sync-db-script">
+(function () {
+  'use strict';
+
+  var CONFIG_KEY = 'banjjakSyncConfig_v1';
+  var LOG_QUEUE_KEY = 'banjjakPlayLogQueue_v1';
+  var LAST_SYNC_KEY = 'banjjakLastSyncMeta_v1';
+  var MAX_QUEUE = 120;
+  var DEBOUNCE_MS = 4000;
+  var KEY_PREFIXES = ['brainPlay', 'brain-play.', 'cx.'];
+  var EXCLUDED_KEYS = {};
+  EXCLUDED_KEYS[CONFIG_KEY] = true;
+  EXCLUDED_KEYS[LOG_QUEUE_KEY] = true;
+  EXCLUDED_KEYS[LAST_SYNC_KEY] = true;
+
+  var isSyncing = false;
+  var debounceTimer = null;
+  var activeSession = null;
+  var isApplyingRemote = false;
+
+  function safeParse(str, fallback) {
+    try { return JSON.parse(str); } catch (_) { return fallback; }
+  }
+
+  function sanitizeSpaceId(raw) {
+    var cleaned = String(raw || 'home').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 32);
+    return cleaned || 'home';
+  }
+
+  function getDeviceType() {
+    var ua = (typeof navigator !== 'undefined' && navigator.userAgent) ? navigator.userAgent : '';
+    if (/iPhone/i.test(ua)) return 'iPhone';
+    if (/iPad/i.test(ua)) return 'iPad';
+    if (/Android/i.test(ua)) return /Mobile/i.test(ua) ? 'AndroidPhone' : 'AndroidTab';
+    if (/Edg\//i.test(ua)) return 'Edge';
+    if (/Chrome\//i.test(ua)) return 'Chrome';
+    if (/Safari\//i.test(ua)) return 'Safari';
+    return 'Browser';
+  }
+
+  function getAppVersion() {
+    return (typeof window !== 'undefined' && window.BANJJAK_VERSION) ? String(window.BANJJAK_VERSION) : '12.27.14-gemeni';
+  }
+
+  function readConfig() {
+    var raw = localStorage.getItem(CONFIG_KEY);
+    var cfg = raw ? safeParse(raw, {}) : {};
+    return {
+      webAppUrl: typeof cfg.webAppUrl === 'string' ? cfg.webAppUrl.trim() : '',
+      token: typeof cfg.token === 'string' ? cfg.token.trim() : '',
+      spaceId: sanitizeSpaceId(cfg.spaceId || 'home'),
+      autoSync: Boolean(cfg.autoSync)
+    };
+  }
+
+  function writeConfig(cfg) {
+    var normalized = {
+      webAppUrl: String(cfg.webAppUrl || '').trim(),
+      token: String(cfg.token || '').trim(),
+      spaceId: sanitizeSpaceId(cfg.spaceId || 'home'),
+      autoSync: Boolean(cfg.autoSync)
+    };
+    localStorage.setItem(CONFIG_KEY, JSON.stringify(normalized));
+    return normalized;
+  }
+
+  function readLogQueue() {
+    var q = safeParse(localStorage.getItem(LOG_QUEUE_KEY) || '[]', []);
+    return Array.isArray(q) ? q : [];
+  }
+
+  function writeLogQueue(q) {
+    var capped = q.slice(-MAX_QUEUE);
+    try { localStorage.setItem(LOG_QUEUE_KEY, JSON.stringify(capped)); } catch (_) {}
+    return capped;
+  }
+
+  function readLastMeta() {
+    return safeParse(localStorage.getItem(LAST_SYNC_KEY) || '{}', {});
+  }
+
+  function writeLastMeta(meta) {
+    try { localStorage.setItem(LAST_SYNC_KEY, JSON.stringify(meta)); } catch (_) {}
+  }
+
+  function isTrackedKey(key) {
+    if (!key || EXCLUDED_KEYS[key]) return false;
+    for (var i = 0; i < KEY_PREFIXES.length; i++) {
+      if (key.indexOf(KEY_PREFIXES[i]) === 0) return true;
+    }
+    return false;
+  }
+
+  function collectAllStorage() {
+    var data = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (isTrackedKey(k)) {
+        data[k] = localStorage.getItem(k);
+      }
+    }
+    return data;
+  }
+
+  function buildStateRows() {
+    var nowIso = new Date().toISOString();
+    var storage = collectAllStorage();
+    var rows = [];
+
+    // 1) Raw KV snapshots so every game, village layout, sticker, and setting syncs identically
+    var keys = Object.keys(storage).sort();
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      var val = storage[k];
+      if (typeof val !== 'string' || val.length > 18000) continue;
+      rows.push({
+        gameId: '__kv__:' + k,
+        unlockedLevel: 1,
+        nextLevel: 1,
+        completedCount: 0,
+        resumeItemId: '',
+        extraJson: val,
+        updatedAt: nowIso
+      });
+    }
+
+    // 2) Structured per-game level rows for easy reading inside Google Sheet state tab
+    var levelsMap = safeParse(storage.brainPlayGameLevels || '{}', {});
+    var clearsMap = safeParse(storage.brainPlayLevelClears || '{}', {});
+    var gameIds = {};
+    Object.keys(levelsMap || {}).forEach(function (g) { gameIds[g] = true; });
+    Object.keys(clearsMap || {}).forEach(function (g) { gameIds[g] = true; });
+
+    Object.keys(gameIds).sort().forEach(function (gid) {
+      var lvObj = levelsMap[gid];
+      var clObj = clearsMap[gid];
+      var nextLv = 1;
+      var unlockedLv = 1;
+      var completedCnt = 0;
+
+      if (typeof lvObj === 'number') {
+        nextLv = Math.max(1, Math.floor(lvObj));
+        unlockedLv = Math.max(1, Math.floor(lvObj));
+      } else if (lvObj && typeof lvObj === 'object') {
+        nextLv = Math.max(1, Math.floor(Number(lvObj.current || lvObj.selected || lvObj.level || 1) || 1));
+        unlockedLv = Math.max(nextLv, Math.floor(Number(lvObj.max || lvObj.unlocked || nextLv) || nextLv));
+      }
+
+      if (typeof clObj === 'number') {
+        completedCnt = Math.max(0, Math.floor(clObj));
+      } else if (clObj && typeof clObj === 'object') {
+        Object.keys(clObj).forEach(function (lvKey) {
+          var v = Number(clObj[lvKey]);
+          if (isFinite(v) && v > 0) completedCnt += Math.floor(v);
+        });
+      }
+
+      rows.push({
+        gameId: gid,
+        unlockedLevel: unlockedLv,
+        nextLevel: nextLv,
+        completedCount: completedCnt,
+        resumeItemId: '',
+        extraJson: '',
+        updatedAt: nowIso
+      });
+    });
+
+    // 3) ChatGPT Repeat Speaking progress (brainPlayRepeatProgress_v2)
+    var rep = safeParse(storage.brainPlayRepeatProgress_v2 || 'null', null);
+    if (rep && typeof rep === 'object') {
+      var maxUnlocked = 1;
+      var maxSelected = 1;
+      var totalDone = 0;
+      var resumeId = '';
+      var langs = rep.languages || rep.langs || rep;
+      if (langs && typeof langs === 'object') {
+        Object.keys(langs).forEach(function (lk) {
+          var d = langs[lk];
+          if (!d || typeof d !== 'object') return;
+          var sel = Number(d.selectedLevel || d.level || 1) || 1;
+          var unl = Number(d.unlockedLevel || d.maxLevel || sel) || sel;
+          var done = Number(d.completedCount || d.totalCompleted || 0) || 0;
+          if (unl > maxUnlocked) maxUnlocked = Math.floor(unl);
+          if (sel > maxSelected) maxSelected = Math.floor(sel);
+          totalDone += Math.max(0, Math.floor(done));
+          if (!resumeId && d.nextItemId) resumeId = String(d.nextItemId);
+        });
+      }
+      rows.push({
+        gameId: 'cx.repeat-speaking',
+        unlockedLevel: Math.max(1, maxUnlocked),
+        nextLevel: Math.max(1, maxSelected),
+        completedCount: totalDone,
+        resumeItemId: resumeId.slice(0, 64),
+        extraJson: '',
+        updatedAt: nowIso
+      });
+    }
+
+    return rows;
+  }
+
+  function mergeRemoteStates(remoteStates) {
+    if (!Array.isArray(remoteStates) || !remoteStates.length) return 0;
+    var applied = 0;
+    isApplyingRemote = true;
+    try {
+      for (var i = 0; i < remoteStates.length; i++) {
+        var st = remoteStates[i];
+        if (!st || !st.gameId) continue;
+
+        if (st.gameId.indexOf('__kv__:') === 0) {
+          var key = st.gameId.slice(7);
+          if (!isTrackedKey(key)) continue;
+          var remoteRaw = typeof st.extraJson === 'string' ? st.extraJson : '';
+          if (!remoteRaw) continue;
+
+          var localRaw = localStorage.getItem(key);
+          if (key === 'brainPlayGameLevels') {
+            var localMap = safeParse(localRaw || '{}', {});
+            var remoteMap = safeParse(remoteRaw, {});
+            if (remoteMap && typeof remoteMap === 'object') {
+              Object.keys(remoteMap).forEach(function (g) {
+                var lvL = Number(localMap[g]);
+                var lvR = Number(remoteMap[g]);
+                if (isFinite(lvR)) {
+                  localMap[g] = isFinite(lvL) ? Math.max(lvL, lvR) : lvR;
+                } else if (remoteMap[g] && !localMap[g]) {
+                  localMap[g] = remoteMap[g];
+                }
+              });
+              localStorage.setItem(key, JSON.stringify(localMap));
+              applied++;
+            }
+          } else if (key === 'brainPlayRepeatProgress_v2') {
+            var repL = safeParse(localRaw || 'null', null);
+            var repR = safeParse(remoteRaw, null);
+            if (repR && typeof repR === 'object') {
+              var tL = repL && repL.updatedAt ? Date.parse(repL.updatedAt) : 0;
+              var tR = repR.updatedAt ? Date.parse(repR.updatedAt) : (st.updatedAt ? Date.parse(st.updatedAt) : 0);
+              if (!repL || tR >= tL) {
+                localStorage.setItem(key, JSON.stringify(repR));
+                applied++;
+              }
+            }
+          } else {
+            if (!localRaw || localRaw !== remoteRaw) {
+              localStorage.setItem(key, remoteRaw);
+              applied++;
+            }
+          }
+        }
+      }
+    } finally {
+      isApplyingRemote = false;
+    }
+    return applied;
+  }
+
+  function logEvent(evt) {
+    if (!evt || !evt.gameId || !evt.action) return;
+    var q = readLogQueue();
+    q.push({
+      timestamp: new Date().toISOString(),
+      deviceType: getDeviceType(),
+      gameId: String(evt.gameId).slice(0, 64),
+      level: Math.max(1, Math.floor(Number(evt.level) || 1)),
+      action: String(evt.action).slice(0, 32),
+      result: String(evt.result || '').slice(0, 24),
+      durationSec: Math.max(0, Math.floor(Number(evt.durationSec) || 0)),
+      hintsUsed: Math.max(0, Math.floor(Number(evt.hintsUsed) || 0)),
+      appVersion: getAppVersion(),
+      note: String(evt.note || '').slice(0, 120)
+    });
+    writeLogQueue(q);
+    renderStatus();
+    scheduleAutoSync();
+  }
+
+  function getCurrentLevelFor(gameId) {
+    var lvMap = safeParse(localStorage.getItem('brainPlayGameLevels') || '{}', {});
+    var v = lvMap[gameId];
+    if (typeof v === 'number' && isFinite(v)) return Math.max(1, Math.floor(v));
+    if (v && typeof v === 'object') return Math.max(1, Math.floor(Number(v.current || v.selected || v.level || 1) || 1));
+    return 1;
+  }
+
+  function scheduleAutoSync() {
+    var cfg = readConfig();
+    if (!cfg.autoSync || !cfg.webAppUrl || !cfg.token) return;
+    if (debounceTimer) clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(function () {
+      syncNow({ silent: true });
+    }, DEBOUNCE_MS);
+  }
+
+  function setStatusBadge(cls, text) {
+    var badge = document.getElementById('v38SyncStatus');
+    if (!badge) return;
+    badge.className = cls || '';
+    badge.textContent = text;
+  }
+
+  function renderStatus(overrideText, overrideCls) {
+    var cfg = readConfig();
+    var q = readLogQueue();
+    var meta = readLastMeta();
+    var metaEl = document.getElementById('v38SyncMeta');
+    if (metaEl) {
+      var timeStr = meta.lastSyncAt ? new Date(meta.lastSyncAt).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : '없음';
+      metaEl.textContent = '공간: ' + cfg.spaceId + ' · 대기 로그: ' + q.length + '건 · 마지막 동기화: ' + timeStr;
+    }
+    if (overrideText) {
+      setStatusBadge(overrideCls || '', overrideText);
+      return;
+    }
+    if (!cfg.webAppUrl || !cfg.token) {
+      setStatusBadge('', '로컬 전용');
+    } else if (meta.lastError) {
+      setStatusBadge('err', '오류: ' + meta.lastError);
+    } else if (meta.lastSyncAt) {
+      setStatusBadge('ok', '연결됨 · 동기화 완료');
+    } else {
+      setStatusBadge('', '설정 저장됨');
+    }
+  }
+
+  function isValidUrl(url) {
+    return typeof url === 'string' && /^https:\/\/[^\s]+/i.test(url.trim());
+  }
+
+  function pingServer() {
+    var cfg = readInputsToConfig();
+    if (!isValidUrl(cfg.webAppUrl)) {
+      renderStatus('URL 형식 확인', 'err');
+      return Promise.resolve({ ok: false, error: 'INVALID_URL' });
+    }
+    setStatusBadge('busy', '연결 확인 중...');
+    var sep = cfg.webAppUrl.indexOf('?') === -1 ? '?' : '&';
+    return fetch(cfg.webAppUrl + sep + 'action=ping', { method: 'GET' })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data && data.ok) {
+          renderStatus('연결 정상 ✓', 'ok');
+        } else {
+          renderStatus('응답 오류', 'err');
+        }
+        return data;
+      })
+      .catch(function () {
+        renderStatus('연결 실패', 'err');
+        return { ok: false, error: 'NETWORK' };
+      });
+  }
+
+  function syncNow(opts) {
+    var silent = opts && opts.silent;
+    var cfg = readConfig();
+    if (!isValidUrl(cfg.webAppUrl) || !cfg.token) {
+      if (!silent) renderStatus('URL·토큰 입력 필요', 'err');
+      return Promise.resolve({ ok: false, error: 'NOT_CONFIGURED' });
+    }
+    if (isSyncing) return Promise.resolve({ ok: false, error: 'BUSY' });
+    isSyncing = true;
+    if (!silent) setStatusBadge('busy', '동기화 중...');
+
+    var logs = readLogQueue();
+    var body = JSON.stringify({
+      action: 'sync',
+      spaceId: cfg.spaceId,
+      token: cfg.token,
+      states: buildStateRows(),
+      logs: logs
+    });
+
+    return fetch(cfg.webAppUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) {
+          var errCode = (data && data.error) ? String(data.error) : 'SERVER_ERROR';
+          writeLastMeta({ lastSyncAt: readLastMeta().lastSyncAt || '', lastError: errCode });
+          renderStatus('오류: ' + errCode, 'err');
+          return { ok: false, error: errCode };
+        }
+        var mergedCount = mergeRemoteStates(data.states || []);
+        var remaining = Math.max(0, logs.length - Number(data.appendedLogs || 0));
+        if (remaining === 0) {
+          writeLogQueue([]);
+        } else {
+          writeLogQueue(readLogQueue().slice(logs.length - remaining));
+        }
+        writeLastMeta({ lastSyncAt: new Date().toISOString(), lastError: '', mergedCount: mergedCount });
+        renderStatus('동기화 완료 ✓', 'ok');
+        return { ok: true, mergedCount: mergedCount, appendedLogs: data.appendedLogs || 0 };
+      })
+      .catch(function () {
+        writeLastMeta({ lastSyncAt: readLastMeta().lastSyncAt || '', lastError: 'NETWORK' });
+        if (!silent) renderStatus('네트워크 오류', 'err');
+        return { ok: false, error: 'NETWORK' };
+      })
+      .finally(function () {
+        isSyncing = false;
+      });
+  }
+
+  function exportBackupJson() {
+    var cfg = readConfig();
+    var payload = {
+      app: 'banjjak-play',
+      version: getAppVersion(),
+      spaceId: cfg.spaceId,
+      exportedAt: new Date().toISOString(),
+      storage: collectAllStorage()
+    };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+    var d = new Date();
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var fname = 'banjjak_backup_' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '_' + pad(d.getHours()) + pad(d.getMinutes()) + '.json';
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    renderStatus('JSON 백업 완료', 'ok');
+  }
+
+  function importBackupFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var parsed = safeParse(String(reader.result || ''), null);
+      if (!parsed || typeof parsed !== 'object' || !parsed.storage || typeof parsed.storage !== 'object') {
+        renderStatus('잘못된 백업 파일', 'err');
+        return;
+      }
+      var count = 0;
+      isApplyingRemote = true;
+      try {
+        Object.keys(parsed.storage).forEach(function (k) {
+          if (!isTrackedKey(k)) return;
+          var v = parsed.storage[k];
+          if (typeof v === 'string') {
+            localStorage.setItem(k, v);
+            count++;
+          }
+        });
+      } finally {
+        isApplyingRemote = false;
+      }
+      renderStatus('복원 완료 (' + count + '개)', 'ok');
+      scheduleAutoSync();
+    };
+    reader.readAsText(file, 'utf-8');
+  }
+
+  function loadInputsFromConfig() {
+    var cfg = readConfig();
+    var u = document.getElementById('v38SyncUrl');
+    var t = document.getElementById('v38SyncToken');
+    var s = document.getElementById('v38SyncSpaceId');
+    var a = document.getElementById('v38SyncAuto');
+    if (u) u.value = cfg.webAppUrl;
+    if (t) t.value = cfg.token;
+    if (s) s.value = cfg.spaceId;
+    if (a) a.checked = cfg.autoSync;
+    renderStatus();
+  }
+
+  function readInputsToConfig() {
+    var u = document.getElementById('v38SyncUrl');
+    var t = document.getElementById('v38SyncToken');
+    var s = document.getElementById('v38SyncSpaceId');
+    var a = document.getElementById('v38SyncAuto');
+    return writeConfig({
+      webAppUrl: u ? u.value : '',
+      token: t ? t.value : '',
+      spaceId: s ? s.value : 'home',
+      autoSync: a ? a.checked : false
+    });
+  }
+
+  function bindUi() {
+    loadInputsFromConfig();
+
+    var saveBtn = document.getElementById('v38SyncSaveBtn');
+    if (saveBtn) saveBtn.addEventListener('click', function () {
+      readInputsToConfig();
+      renderStatus('설정 저장됨 ✓', 'ok');
+    });
+
+    var pingBtn = document.getElementById('v38SyncPingBtn');
+    if (pingBtn) pingBtn.addEventListener('click', pingServer);
+
+    var nowBtn = document.getElementById('v38SyncNowBtn');
+    if (nowBtn) nowBtn.addEventListener('click', function () {
+      readInputsToConfig();
+      syncNow({ silent: false });
+    });
+
+    var expBtn = document.getElementById('v38BackupExportBtn');
+    if (expBtn) expBtn.addEventListener('click', exportBackupJson);
+
+    var impBtn = document.getElementById('v38BackupImportBtn');
+    var impInput = document.getElementById('v38BackupFileInput');
+    if (impBtn && impInput) {
+      impBtn.addEventListener('click', function () { impInput.click(); });
+      impInput.addEventListener('change', function () {
+        if (impInput.files && impInput.files[0]) {
+          importBackupFile(impInput.files[0]);
+          impInput.value = '';
+        }
+      });
+    }
+
+    // Track game starts without modifying existing card handlers
+    document.addEventListener('click', function (e) {
+      var target = e.target && e.target.closest ? e.target.closest('[data-game-id], .game-card, .cx-repeat-launch') : null;
+      if (!target) return;
+      var gid = target.getAttribute('data-game-id') || target.getAttribute('data-id') || (target.classList.contains('cx-repeat-launch') ? 'cx.repeat-speaking' : '');
+      if (!gid) return;
+      activeSession = { gameId: gid, startedAt: Date.now() };
+      logEvent({ gameId: gid, level: getCurrentLevelFor(gid), action: 'start' });
+    }, true);
+
+    // Flush elapsed session duration when hiding page
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden' && activeSession) {
+        var elapsed = Math.max(0, Math.round((Date.now() - activeSession.startedAt) / 1000));
+        if (elapsed >= 2) {
+          logEvent({
+            gameId: activeSession.gameId,
+            level: getCurrentLevelFor(activeSession.gameId),
+            action: 'session_end',
+            durationSec: elapsed
+          });
+        }
+        activeSession = null;
+        var cfg = readConfig();
+        if (cfg.autoSync && cfg.webAppUrl && cfg.token) {
+          syncNow({ silent: true });
+        }
+      }
+    });
+
+    // Lightweight localStorage.setItem hook for progress updates
+    try {
+      var origSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (k, v) {
+        var prev = (this === localStorage) ? this.getItem(k) : null;
+        origSetItem.call(this, k, v);
+        if (this !== localStorage || isApplyingRemote) return;
+        if (k === 'brainPlayProgress_v1' || k === 'brainPlayGameLevels' || k === 'brainPlayLevelClears' || k === 'brainPlayRepeatProgress_v2') {
+          if (prev !== String(v)) {
+            var gid = k === 'brainPlayRepeatProgress_v2' ? 'cx.repeat-speaking' : (activeSession ? activeSession.gameId : k);
+            var elapsed = activeSession ? Math.max(0, Math.round((Date.now() - activeSession.startedAt) / 1000)) : 0;
+            logEvent({ gameId: gid, level: getCurrentLevelFor(gid), action: 'progress', durationSec: elapsed });
+          }
+        }
+      };
+    } catch (_) {}
+
+    // Auto-pull once on load if configured
+    var cfg = readConfig();
+    if (cfg.autoSync && isValidUrl(cfg.webAppUrl) && cfg.token) {
+      setTimeout(function () { syncNow({ silent: true }); }, 1500);
+    }
+  }
+
+  window.BANJJAK_SYNC = {
+    getConfig: readConfig,
+    saveConfig: writeConfig,
+    syncNow: syncNow,
+    ping: pingServer,
+    logEvent: logEvent,
+    exportBackupJson: exportBackupJson,
+    buildStateRows: buildStateRows,
+    mergeRemoteStates: mergeRemoteStates,
+    getDeviceType: getDeviceType
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bindUi);
+  } else {
+    bindUi();
+  }
+})();
+</script>
+
 </body>
 </html>
