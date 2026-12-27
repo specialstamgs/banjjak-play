@@ -15241,7 +15241,7 @@ window.BANJJAK_VOICE_PARTS = {"ko":{"frame_and":"data:audio/mpeg;base64,SUQzBAAA
 <script id="cx-adventure-platformer-v1">/* cx.adventure-platformer v3 — Super Mario-inspired physics, ? blocks, brick blocks, green pipes, power-up mushroom & star, inertia, variable jump, double jump, floating scores, castle flagpole goal, pit restart, two-hand manual default. */
 (function(){
 'use strict';
-const ID='cx.adventure-platformer', SCHEMA=3, $=id=>document.getElementById(id), T=(k,j,e)=>typeof cxT==='function'?cxT(k,j,e):k;
+const ID='cx.adventure-platformer', SCHEMA=4, $=id=>document.getElementById(id), T=(k,j,e)=>typeof cxT==='function'?cxT(k,j,e):k;
 const title=()=>T('반짝 친구의 대모험','きらきら だいぼうけん','Sparkle Adventure');
 const animals=[
   ['🐰','토끼','うさぎ','Rabbit',1.06],
@@ -15353,7 +15353,7 @@ function btn(label,fn,cl='cxAdvBtn'){const b=el('button',cl,label);b.type='butto
 function imgFor(i){const im=el('img','cxAdvAnimal');im.alt='';im.draggable=false;im.src=window.V37_ANIMAL_STICKERS?.[animals[i][0]]||'';return im}
 function cardLabel(){const b=$('cxAdvHome');if(!b)return;b.querySelector('strong').textContent=title();b.querySelector('small').textContent=T('슈퍼 마리오풍 · ?블록 · 토관 · 2단 점프!','マリオふう・？ブロック・どかん・2だんジャンプ！','Mario-style · ? blocks · pipes · double jump!');b.setAttribute('aria-label',title())}
 function clearInput(){held.clear();keys.clear();document.querySelectorAll('#cxAdvView .cxAdvControl').forEach(b=>b.classList.remove('pressed'))}
-function stop(){cancelAnimationFrame(raf);raf=0;last=0;clearInput()}
+function stop(){cancelAnimationFrame(raf);raf=0;last=0;stopBgm();clearInput()}
 function checkLimit(extra=0){if(typeof cxLimitReason_==='function'){const reason=cxLimitReason_(extra);if(reason){if(typeof cxRenderRest==='function')cxRenderRest(reason);$('restStopModal').hidden=false;return true}}return false}
 
 // Mario-like WebAudio SFX
@@ -15367,6 +15367,21 @@ function sfxSpring(){beep(280,0.07,'triangle',0.12,0);beep(580,0.1,'triangle',0.
 function sfxStomp(){beep(440,0.05,'square',0.07,0);beep(220,0.06,'square',0.06,0.035);beep(760,0.11,'triangle',0.09,0.06)}
 function sfxFall(){[494,440,392,330,262,196].forEach((f,i)=>beep(f,0.09,'sawtooth',0.055,i*0.065))}
 function sfxFanfare(){[523,659,784,1046,784,1046].forEach((f,i)=>beep(f,i===5?0.36:0.11,'triangle',0.11,i*0.09))}
+function sfx1UP(){[659,784,1319,1047,1175,1568].forEach((f,i)=>beep(f,0.08,'square',0.06,i*0.055))}
+let bgmTimer=0,bgmStep=0,bgmOn=true;
+const BGM_NORMAL=[659,659,0,659,0,523,659,0,784,0,0,0,392,0,0,0,523,0,0,392,0,0,330,0,0,440,0,494,0,466,440,0];
+const BGM_STAR=[1046,0,1046,1046,0,880,1046,0,1175,0,988,0,1046,0,784,0];
+function stopBgm(){if(bgmTimer){clearInterval(bgmTimer);bgmTimer=0}}
+function startBgm(){
+  stopBgm();
+  if(!bgmOn)return;
+  bgmTimer=setInterval(()=>{
+    if(!bgmOn||!run||run.done||run.quiz||phase!=='play'||document.hidden||!$('cxAdvView')?.classList.contains('active'))return;
+    const seq=run.starTimer>0?BGM_STAR:BGM_NORMAL;
+    const f=seq[bgmStep%seq.length];bgmStep++;
+    if(f>0)beep(f,run.starTimer>0?0.09:0.11,'triangle',0.032,0);
+  },145);
+}
 
 function enterFull(){try{if(window.CX_ADVENTURE_FULLSCREEN&&!window.CX_ADVENTURE_FULLSCREEN.isExpanded())window.CX_ADVENTURE_FULLSCREEN.enter()}catch(_){}}
 function goHome(){stop();if(run&&!run.done&&run.started){try{addLocalDailySeconds_(run.elapsed)}catch(_){}run.done=true}run=null;APP_STATE.activeGame=null;showView_('homeView');renderHome_()}
@@ -15401,7 +15416,7 @@ function makeRun(lv){
     bricks:(L.bricks||[]).map(([bx,by])=>({x:bx,y:FLOOR-by,bump:0})),
     items:[],
     foes:L.foes.map(f=>({bx:f.x,x:f.x,range:f.range,spd:f.spd,emo:f.emo,phase:f.phase,alive:true})),
-    particles:[],floats:[],invuln:0,fallFreeze:0,falls:0,correct:0,cam:0,faces:1,limitSecond:-1
+    particles:[],floats:[],coinPops:[],invuln:0,fallFreeze:0,falls:0,correct:0,cam:0,faces:1,shake:0,sqx:1,sqy:1,lastGround:true,limitSecond:-1
   };
 }
 
@@ -15414,6 +15429,10 @@ function ensureExtraHud(){
     pw.append(pf,pi);
     const hud=$('cxAdvHud');if(hud)bar.insertBefore(pw,hud);else bar.append(pw);
   }
+  if(bar&&!$('cxAdvBgmBtn')){
+    const mb=btn(bgmOn?'🎵':'🔇',()=>{bgmOn=!bgmOn;mb.textContent=bgmOn?'🎵':'🔇';if(bgmOn)startBgm();else stopBgm()},'cxAdvRestart');
+    mb.id='cxAdvBgmBtn';mb.setAttribute('aria-label',T('배경음악','BGM','Music'));bar.append(mb);
+  }
   if(bar&&!$('cxAdvRestart')){
     const rb=btn(T('🔄 다시','🔄 やりなおし','🔄 Restart'),()=>restartStage(),'cxAdvRestart');
     rb.id='cxAdvRestart';bar.append(rb);
@@ -15425,7 +15444,7 @@ function ensureExtraHud(){
   }
 }
 
-function restartStage(){if(!run||run.done)return;stop();run=makeRun(level);const fb=$('cxAdvFallBanner');if(fb)fb.hidden=true;const pi=$('cxAdvProgIcon');if(pi)pi.textContent=animals[char][0];last=0;draw();raf=requestAnimationFrame(tick)}
+function restartStage(){if(!run||run.done)return;stop();run=makeRun(level);const fb=$('cxAdvFallBanner');if(fb)fb.hidden=true;const pi=$('cxAdvProgIcon');if(pi)pi.textContent=animals[char][0];last=0;draw();startBgm();raf=requestAnimationFrame(tick)}
 
 function start(lv){
   if(checkLimit()){goHome();return;}
@@ -15442,7 +15461,7 @@ function start(lv){
   ensureExtraHud();
   const fb=$('cxAdvFallBanner');if(fb)fb.hidden=true;
   const pi=$('cxAdvProgIcon');if(pi)pi.textContent=animals[char][0];
-  canvas=$('cxAdvCanvas');ctx=canvas.getContext('2d');draw();say(instruction());raf=requestAnimationFrame(tick);
+  canvas=$('cxAdvCanvas');ctx=canvas.getContext('2d');draw();say(instruction());startBgm();raf=requestAnimationFrame(tick);
 }
 
 const instruction=()=>mode==='auto'?T('?블록을 머리로 쿵! 2단 점프로 골인!','？ブロックに コツン！2だんジャンプ！','Bonk ? blocks! Double jump to the goal!'):T('왼손 ◀▶ 이동 · 오른손 점프(2단!)','ひだりて ◀▶ いどう・みぎて ジャンプ(2だん!)','Left thumb ◀▶ · Right thumb Jump (×2!)');
@@ -15509,6 +15528,7 @@ function physics(r,dt,dir,jumpPower=1){
 
   if(r.queued>0&&(r.ground||r.coyote>0)){
     r.vy=-655*jumpPower;r.ground=false;r.coyote=0;r.queued=0;r.jumpsLeft=1;
+    r.sqx=0.86;r.sqy=1.18;
     sfxJump(false);
     spawnParticles(r,r.x,r.y-4,'#fff7d6',5);
   }
@@ -15542,8 +15562,10 @@ function physics(r,dt,dir,jumpPower=1){
           q.hit=true;q.bump=1;
           if(q.r==='coin'){
             r.score+=2;r.coinCount+=1;sfxCoin(false);
-            addFloat(r,q.x+22,q.y-8,'+2 🪙','#ffe066');
-            spawnParticles(r,q.x+22,q.y-6,'#ffe066',8,'🪙');
+            r.coinPops.push({x:q.x+22,y:q.y-6,vy:-360,life:0.55});
+            addFloat(r,q.x+22,q.y-18,'+2 🪙','#ffe066');
+            spawnParticles(r,q.x+22,q.y-6,'#ffe066',6,'✨');
+            if(r.coinCount>0&&r.coinCount%15===0&&r.hearts<3){r.hearts++;sfx1UP();addFloat(r,r.x,r.y-82,'1UP! ❤️','#69db7c')}
           }else if(q.r==='mush'){
             sfxPower();
             r.items.push({x:q.x+22,y:q.y-24,vx:92,vy:-220,kind:'mush',alive:true});
@@ -15554,10 +15576,18 @@ function physics(r,dt,dir,jumpPower=1){
         }else{sfxBump();q.bump=0.7}
       }
     }
-    for(const b of r.bricks){
+    for(let bi=r.bricks.length-1;bi>=0;bi--){
+      const b=r.bricks[bi];
       if(Math.abs(r.x-(b.x+22))<32&&headY<=b.y+44&&prevY-(r.big?74:58)>b.y+26){
-        r.y=b.y+44+(r.big?74:58);r.vy=60;b.bump=0.9;sfxBump();
-        spawnParticles(r,b.x+22,b.y+22,'#e5a36b',5);
+        r.y=b.y+44+(r.big?74:58);r.vy=60;r.shake=0.12;
+        if(r.big){
+          r.bricks.splice(bi,1);r.score+=2;sfxStomp();
+          spawnParticles(r,b.x+22,b.y+22,'#c85c24',10,'🧱');
+          addFloat(r,b.x+22,b.y,'+2 💥','#ffd43b');
+        }else{
+          b.bump=0.9;sfxBump();
+          spawnParticles(r,b.x+22,b.y+22,'#e5a36b',5);
+        }
       }
     }
   }
@@ -15604,7 +15634,7 @@ function physics(r,dt,dir,jumpPower=1){
 
   // Falling pit -> restart stage from start!
   if(r.y>H+50){
-    r.fallFreeze=1.15;sfxFall();
+    r.fallFreeze=1.15;r.shake=0.22;sfxFall();
     const fb=$('cxAdvFallBanner');
     if(fb){fb.innerHTML='<span>'+T('앗! 떨어졌어!','あっ！おちちゃった！','Oops! You fell!')+'</span><small>'+T('처음부터 다시 출발! 🔄','はじめから やりなおし！🔄','Restarting from the start! 🔄')+'</small>';fb.hidden=false}
     say(T('앗, 떨어졌어! 처음부터 다시 출발!','あっ、おちちゃった！はじめから もういちど！','Oops! Starting over!'));
@@ -15616,6 +15646,7 @@ function physics(r,dt,dir,jumpPower=1){
     const c=r.coins[i];
     if(!r.stars.has(i)&&Math.abs(c.x-r.x)<36&&Math.abs(c.y-(r.y-32))<56){
       r.stars.add(i);r.score+=c.gem?3:1;r.coinCount+=1;
+      if(r.coinCount>0&&r.coinCount%15===0&&r.hearts<3){r.hearts++;sfx1UP();addFloat(r,r.x,r.y-82,'1UP! ❤️','#69db7c')}
       sfxCoin(c.gem);
       if(c.gem)addFloat(r,c.x,c.y,'+3 💎','#67e8f9');
       spawnParticles(r,c.x,c.y,c.gem?'#67e8f9':'#ffe066',c.gem?10:6);
@@ -15633,7 +15664,7 @@ function physics(r,dt,dir,jumpPower=1){
         addFloat(r,f.x,FLOOR-42,'+5 ⚡','#ffe066');
         spawnParticles(r,f.x,FLOOR-28,'#fde047',12,'💥');
       }else if(r.vy>30&&prevY<FLOOR-18){
-        f.alive=false;r.vy=-540;r.jumpsLeft=1;r.score+=3;sfxStomp();
+        f.alive=false;r.vy=-540;r.jumpsLeft=1;r.score+=3;r.shake=0.14;sfxStomp();
         addFloat(r,f.x,FLOOR-42,'+3 💥','#a5f3fc');
         spawnParticles(r,f.x,FLOOR-28,'#fde047',12,'💥');
       }else if(r.invuln<=0){
@@ -15662,6 +15693,15 @@ function physics(r,dt,dir,jumpPower=1){
     if(fl.life<=0)r.floats.splice(i,1);
   }
 
+  if(r.ground&&!r.lastGround){r.sqx=1.2;r.sqy=0.82;spawnParticles(r,r.x,r.y-2,'#ffffff',4)}
+  r.lastGround=r.ground;
+  r.sqx+=(1-r.sqx)*Math.min(1,dt*14);
+  r.sqy+=(1-r.sqy)*Math.min(1,dt*14);
+  r.shake=Math.max(0,r.shake-dt);
+  for(let i=r.coinPops.length-1;i>=0;i--){
+    const cp=r.coinPops[i];cp.life-=dt;cp.y+=cp.vy*dt;cp.vy+=980*dt;
+    if(cp.life<=0)r.coinPops.splice(i,1);
+  }
   r.cam=Math.max(0,Math.min(L.length-W,r.x-W*.32));
 }
 
@@ -15719,6 +15759,7 @@ function star(x,y,s){ctx.fillStyle='#ffce53';ctx.strokeStyle='#b87700';ctx.lineW
 function draw(){
   if(!ctx||!run)return;
   const r=run,L=r.L,c=r.cam;
+  ctx.save();if(r.shake>0){ctx.translate((Math.random()-0.5)*10*r.shake*5,(Math.random()-0.5)*8*r.shake*5)}
   const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,L.sky[0]);grad.addColorStop(1,L.sky[1]);ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
   // Sun & classic smiling clouds
   ellipse(775,70,40,40,'#fff39e');
@@ -15815,15 +15856,16 @@ function draw(){
   ctx.save();ctx.translate(r.x-c,r.y+bounce);
   if(r.starTimer>0){ctx.shadowColor=['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#e599f7'][Math.floor(r.elapsed*12)%5];ctx.shadowBlur=22}
   if(r.invuln>0&&Math.floor(r.invuln*12)%2===0)ctx.globalAlpha=0.55;
-  const sc=r.big?1.26:1;
-  ctx.scale(r.faces*sc,sc);
+  const sc=r.big?1.26:1,tilt=(r.vx/Math.max(1,L.speed))*0.12;
+  ctx.rotate(tilt);ctx.scale(r.faces*sc*r.sqx,sc*r.sqy);
   if(im?.complete&&im.naturalWidth)ctx.drawImage(im,-36,-72,72,72);else{ctx.font='62px sans-serif';ctx.textAlign='center';ctx.fillText(animals[char][0],0,-5)}
   ctx.restore();
 
   // Particles & floating score text
   for(const p of r.particles){ctx.globalAlpha=Math.max(0,p.life/p.max);if(p.emo){ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText(p.emo,p.x-c,p.y)}else ellipse(p.x-c,p.y,5,5,p.col)}
   for(const fl of r.floats){ctx.globalAlpha=Math.max(0,fl.life/fl.max);ctx.font='900 20px sans-serif';ctx.textAlign='center';ctx.fillStyle='#2b1d42';ctx.fillText(fl.text,fl.x-c+2,fl.y+2);ctx.fillStyle=fl.col;ctx.fillText(fl.text,fl.x-c,fl.y)}
-  ctx.globalAlpha=1;
+  for(const cp of r.coinPops){ctx.globalAlpha=Math.max(0,cp.life/0.55);ctx.font='26px sans-serif';ctx.textAlign='center';ctx.fillText('🪙',cp.x-c,cp.y)}
+  ctx.globalAlpha=1;ctx.restore();
 }
 
 function bindControl(id,action){const b=$(id);b.addEventListener('pointerdown',e=>{if(!run||run.quiz||run.done)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}held.set(e.pointerId,action);b.classList.add('pressed');if(action==='jump')jump()});const release=e=>{held.delete(e.pointerId);if(![...held.values()].includes(action))b.classList.remove('pressed')};['pointerup','pointercancel','lostpointercapture'].forEach(x=>b.addEventListener(x,release));b.addEventListener('click',e=>{if(e.detail===0&&action==='jump')jump()})}
