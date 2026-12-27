@@ -15238,101 +15238,135 @@ window.BANJJAK_VOICE_PARTS = {"ko":{"frame_and":"data:audio/mpeg;base64,SUQzBAAA
   else mount();
 })();
 </script>
-<script id="cx-adventure-platformer-v1">/* cx.adventure-platformer v2 — double jump, falling pits (restart!), longer maps, springs, moving platforms, bouncers, true fullscreen. */
+<script id="cx-adventure-platformer-v1">/* cx.adventure-platformer v3 — Super Mario-inspired physics, ? blocks, brick blocks, green pipes, power-up mushroom & star, inertia, variable jump, double jump, floating scores, castle flagpole goal, pit restart, two-hand manual default. */
 (function(){
 'use strict';
-const ID='cx.adventure-platformer', SCHEMA=2, $=id=>document.getElementById(id), T=(k,j,e)=>typeof cxT==='function'?cxT(k,j,e):k;
+const ID='cx.adventure-platformer', SCHEMA=3, $=id=>document.getElementById(id), T=(k,j,e)=>typeof cxT==='function'?cxT(k,j,e):k;
 const title=()=>T('반짝 친구의 대모험','きらきら だいぼうけん','Sparkle Adventure');
 const animals=[
-  ['🐰','토끼','うさぎ','Rabbit',1.07],
-  ['🐻','곰돌이','くま','Bear',1.01],
+  ['🐰','토끼','うさぎ','Rabbit',1.06],
+  ['🐻','곰돌이','くま','Bear',1.02],
   ['🦊','여우','きつね','Fox',1.05]
 ];
 
-// Much longer, richer, hand-tuned worlds!
-// gaps: [start, end] falling pit -> fall = restart from start!
-// platforms: [x, w, hFromFloor]
-// movers: {x, y, w, amp, axis:'x'|'y', spd, phase}
-// springs: [x, hFromFloor]
-// foes: {x, range, spd, emo, phase}
+// Mario-style handcrafted worlds (long, juicy, clear silhouettes!)
+// qblocks: {x, y (height from FLOOR), reward: 'coin'|'mush'|'star'}
+// pipes: {x, h (height from FLOOR), w}
+// gaps: [start, end] falling pit -> restart from start!
 const levels=[
   {
     name:['꽃밭','おはなばたけ','Flower meadow'],
-    sky:['#88dcff','#ecffd9'], hill:'#8ad697', ground:'#59b674', soil:'#dfae7c',
-    pitColor:'#58c4f6', pitFoam:'#e0f7ff',
-    length:4200, gates:[1280,2600,3680], speed:175,
-    gaps:[[640,745],[1620,1735],[2220,2345],[3120,3250]],
-    platforms:[[340,120,105],[560,95,88],[900,130,118],[1100,110,165],[1520,105,95],[1880,140,120],[2100,120,175],[2420,110,105],[2860,130,130],[3020,95,90],[3340,145,125],[3840,130,120]],
-    movers:[{x:2235,y:105,w:92,amp:42,axis:'y',spd:1.7,phase:0}],
-    springs:[[490,0],[1030,0],[2020,0],[2980,0],[3540,0]],
-    foes:[{x:1440,range:85,spd:62,emo:'🐛',phase:0},{x:2740,range:110,spd:68,emo:'🐝',phase:1.1},{x:3440,range:95,spd:72,emo:'🐛',phase:2}]
+    sky:['#5c94fc','#a7d5ff'], hill:'#46b952', ground:'#3eb549', soil:'#c86428', soilDark:'#9a4416',
+    pitColor:'#2578e6', pitFoam:'#d9f3ff',
+    length:4400, gates:[1380,2780,3840], speed:235,
+    gaps:[[760,865],[1760,1875],[2420,2540],[3340,3465]],
+    pipes:[{x:540,h:66,w:62},{x:1140,h:84,w:62},{x:2100,h:74,w:62},{x:3020,h:96,w:64},{x:3620,h:68,w:62}],
+    platforms:[[350,126,120],[960,130,126],[1520,125,120],[1940,120,132],[2260,120,138],[2600,130,115],[3160,130,130],[3520,120,132],[3960,140,128]],
+    qblocks:[
+      {x:260,y:126,r:'coin'},{x:304,y:126,r:'mush'},{x:348,y:126,r:'coin'},
+      {x:660,y:140,r:'coin'},{x:1010,y:198,r:'star'},
+      {x:1640,y:135,r:'coin'},{x:1684,y:135,r:'mush'},
+      {x:2290,y:212,r:'coin'},{x:2880,y:136,r:'coin'},{x:2924,y:136,r:'star'},
+      {x:3720,y:138,r:'coin'}
+    ],
+    bricks:[[216,126],[392,126],[1596,135],[1728,135],[2836,136],[2968,136]],
+    movers:[{x:2435,y:108,w:92,amp:42,axis:'y',spd:1.7,phase:0}],
+    springs:[[460,0],[1260,0],[2200,0],[3100,0],[3760,0]],
+    foes:[{x:660,range:70,spd:66,emo:'🍄',phase:0},{x:1480,range:95,spd:72,emo:'🐛',phase:0.5},{x:2340,range:80,spd:76,emo:'🍄',phase:1.1},{x:2940,range:110,spd:78,emo:'🐝',phase:1.8},{x:3540,range:90,spd:80,emo:'🍄',phase:2.2}]
   },
   {
     name:['과일 숲','くだものの もり','Fruit forest'],
-    sky:['#a0e8ee','#fff4b8'], hill:'#73c496', ground:'#56a868', soil:'#d8aa72',
-    pitColor:'#4ab0e8', pitFoam:'#dff6ff',
-    length:4800, gates:[1420,2850,4180], speed:186,
-    gaps:[[580,695],[1120,1250],[1920,2060],[2560,2690],[3420,3565]],
-    platforms:[[320,120,105],[760,115,115],[960,100,168],[1320,120,125],[1620,130,115],[1800,110,165],[2180,130,110],[2380,120,170],[2720,125,110],[3020,130,135],[3220,110,185],[3680,130,120],[3900,120,175],[4360,140,125]],
-    movers:[{x:1145,y:105,w:90,amp:45,axis:'y',spd:1.9,phase:0},{x:3445,y:115,w:92,amp:55,axis:'x',spd:1.5,phase:1.2}],
-    springs:[[460,0],[890,0],[1730,0],[2290,0],[3130,0],[3810,0]],
-    foes:[{x:1520,range:95,spd:74,emo:'🍄',phase:0},{x:2280,range:115,spd:80,emo:'🐝',phase:0.7},{x:3080,range:110,spd:82,emo:'🐛',phase:1.5},{x:3960,range:115,spd:84,emo:'🐝',phase:2.4}]
+    sky:['#64b8d6','#fff0b8'], hill:'#3e9e68', ground:'#3aa654', soil:'#bd6c2f', soilDark:'#8b4719',
+    pitColor:'#2688c9', pitFoam:'#d9f4ff',
+    length:5000, gates:[1500,3020,4380], speed:246,
+    gaps:[[640,755],[1240,1365],[2040,2175],[2720,2850],[3620,3760]],
+    pipes:[{x:470,h:72,w:62},{x:1020,h:96,w:62},{x:1860,h:84,w:64},{x:2480,h:78,w:62},{x:3340,h:98,w:64},{x:4020,h:82,w:62}],
+    platforms:[[300,120,118],[840,120,124],[1440,125,126],[1680,120,138],[2260,125,124],[2580,120,136],[3140,130,132],[3480,120,124],[3840,130,126],[4180,125,134],[4560,140,130]],
+    qblocks:[
+      {x:250,y:126,r:'mush'},{x:294,y:126,r:'coin'},{x:880,y:198,r:'coin'},
+      {x:1580,y:135,r:'star'},{x:1624,y:135,r:'coin'},
+      {x:2310,y:198,r:'mush'},{x:3220,y:198,r:'coin'},{x:3900,y:198,r:'star'},{x:4240,y:198,r:'coin'}
+    ],
+    bricks:[[206,126],[338,126],[1536,135],[1668,135],[3180,135],[3264,135]],
+    movers:[{x:1260,y:108,w:92,amp:46,axis:'y',spd:1.9,phase:0},{x:3640,y:116,w:94,amp:54,axis:'x',spd:1.6,phase:1.1}],
+    springs:[[410,0],[960,0],[1780,0],[2400,0],[3260,0],[3960,0]],
+    foes:[{x:560,range:60,spd:72,emo:'🍄',phase:0},{x:1620,range:100,spd:80,emo:'🐝',phase:0.6},{x:2360,range:105,spd:84,emo:'🐛',phase:1.3},{x:3200,range:110,spd:86,emo:'🍄',phase:2},{x:4120,range:105,spd:88,emo:'🐝',phase:2.7}]
   },
   {
     name:['보석 동굴','ほうせきの どうくつ','Crystal cave'],
-    sky:['#95a8e6','#e7d2fc'], hill:'#938bc7', ground:'#8c8cd6', soil:'#b8a2dc',
-    pitColor:'#6d5bd0', pitFoam:'#e0d4ff',
-    length:5400, gates:[1380,2720,4040,4920], speed:195,
-    gaps:[[540,665],[1040,1180],[1720,1870],[2320,2480],[3080,3240],[3720,3880]],
-    platforms:[[300,115,115],[740,110,125],[920,95,180],[1240,115,120],[1540,120,130],[1940,115,130],[2120,105,185],[2540,120,115],[2880,125,130],[3340,120,135],[3520,110,190],[3920,110,110],[4240,125,130],[4460,115,185],[4680,120,120],[5080,130,125]],
-    movers:[{x:1750,y:105,w:92,amp:55,axis:'y',spd:2.0,phase:0},{x:3120,y:120,w:96,amp:60,axis:'x',spd:1.6,phase:1},{x:3760,y:115,w:88,amp:48,axis:'y',spd:2.1,phase:2}],
-    springs:[[420,0],[840,0],[1620,0],[2040,0],[2980,0],[3620,0],[4380,0]],
-    foes:[{x:1480,range:95,spd:84,emo:'🦇',phase:0},{x:2200,range:110,spd:88,emo:'👾',phase:1},{x:2940,range:115,spd:90,emo:'🦇',phase:2},{x:3600,range:115,spd:92,emo:'👾',phase:0.5},{x:4520,range:120,spd:94,emo:'🦇',phase:1.6}]
+    sky:['#3a3673','#7d65b8'], hill:'#5d4f9e', ground:'#7971cc', soil:'#4f4587', soilDark:'#372e66',
+    pitColor:'#7e3ff2', pitFoam:'#e8d9ff',
+    length:5600, gates:[1520,2960,4320,5120], speed:255,
+    gaps:[[600,725],[1180,1315],[1920,2065],[2560,2715],[3360,3515],[4000,4155]],
+    pipes:[{x:440,h:76,w:62},{x:980,h:98,w:64},{x:1740,h:84,w:62},{x:2360,h:96,w:64},{x:3160,h:86,w:62},{x:3820,h:100,w:64},{x:4620,h:82,w:62}],
+    platforms:[[290,120,122],[800,120,128],[1380,125,124],[1600,115,176],[2140,120,130],[2780,125,124],[3060,120,138],[3580,125,128],[3900,115,178],[4220,120,122],[4480,125,134],[4840,130,136],[5240,135,130]],
+    qblocks:[
+      {x:250,y:128,r:'mush'},{x:840,y:198,r:'coin'},{x:1640,y:248,r:'star'},
+      {x:2200,y:198,r:'coin'},{x:2820,y:198,r:'mush'},{x:3620,y:198,r:'star'},{x:4520,y:198,r:'coin'}
+    ],
+    bricks:[[206,128],[294,128],[2156,198],[2244,198],[3576,198],[3664,198]],
+    movers:[{x:1945,y:112,w:92,amp:54,axis:'y',spd:2.0,phase:0},{x:3390,y:122,w:96,amp:58,axis:'x',spd:1.7,phase:0.9},{x:4030,y:116,w:90,amp:48,axis:'y',spd:2.1,phase:1.8}],
+    springs:[[380,0],[900,0],[1660,0],[2280,0],[3080,0],[3740,0],[4720,0]],
+    foes:[{x:520,range:62,spd:84,emo:'🦇',phase:0},{x:1500,range:100,spd:88,emo:'👾',phase:0.7},{x:2260,range:105,spd:90,emo:'🦇',phase:1.4},{x:2940,range:110,spd:92,emo:'👾',phase:2.1},{x:3700,range:110,spd:94,emo:'🦇',phase:2.8},{x:4760,range:105,spd:96,emo:'👾',phase:0.4}]
   },
   {
     name:['구름 왕국','くもの おうこく','Cloud kingdom'],
-    sky:['#76cbff','#ffebf7'], hill:'#bcd3f5', ground:'#dce3ff', soil:'#bfb4ec',
-    pitColor:'#72b5ff', pitFoam:'#ffffff',
-    length:6000, gates:[1480,2920,4320,5420], speed:202,
-    gaps:[[520,655],[980,1130],[1680,1845],[2280,2455],[3120,3300],[3780,3955],[4620,4805]],
-    platforms:[[280,115,115],[720,115,130],[880,95,188],[1200,120,130],[1560,110,125],[1920,115,135],[2090,105,195],[2520,120,120],[2720,115,175],[3360,115,130],[3540,110,192],[4020,120,135],[4200,105,180],[4460,115,120],[4880,125,135],[5080,115,190],[5600,130,130]],
-    movers:[{x:1020,y:115,w:92,amp:52,axis:'y',spd:2.1,phase:0},{x:2330,y:110,w:96,amp:62,axis:'x',spd:1.8,phase:0.8},{x:3170,y:125,w:92,amp:56,axis:'y',spd:2.2,phase:1.6},{x:4670,y:118,w:94,amp:60,axis:'x',spd:1.9,phase:2.4}],
-    springs:[[410,0],[820,0],[1600,0],[2010,0],[2840,0],[3460,0],[4120,0],[4990,0]],
-    foes:[{x:1340,range:100,spd:90,emo:'🐝',phase:0},{x:2180,range:115,spd:94,emo:'👾',phase:0.8},{x:3020,range:115,spd:96,emo:'🦇',phase:1.6},{x:3680,range:115,spd:98,emo:'🐝',phase:2.2},{x:4500,range:120,spd:102,emo:'👾',phase:0.4},{x:5160,range:115,spd:104,emo:'🐝',phase:1.2}]
+    sky:['#4ca8ff','#ffe6f7'], hill:'#c2d6ff', ground:'#eef1ff', soil:'#a79be6', soilDark:'#7e70c7',
+    pitColor:'#5da6ff', pitFoam:'#ffffff',
+    length:6200, gates:[1580,3080,4520,5640], speed:262,
+    gaps:[[580,715],[1120,1270],[1880,2040],[2520,2690],[3380,3555],[4060,4230],[4900,5080]],
+    pipes:[{x:430,h:76,w:62},{x:940,h:98,w:64},{x:1720,h:88,w:62},{x:2320,h:96,w:64},{x:3200,h:92,w:62},{x:3880,h:102,w:64},{x:4720,h:86,w:62},{x:5360,h:90,w:64}],
+    platforms:[[280,120,122],[780,120,130],[1360,125,128],[1620,115,178],[2120,120,134],[2760,125,126],[3040,120,180],[3640,125,134],[3960,115,180],[4320,120,128],[4600,125,136],[5160,125,134],[5780,135,136]],
+    qblocks:[
+      {x:240,y:128,r:'mush'},{x:820,y:198,r:'star'},{x:1660,y:248,r:'coin'},
+      {x:2160,y:198,r:'mush'},{x:3680,y:198,r:'star'},{x:4640,y:198,r:'mush'},{x:5200,y:198,r:'coin'}
+    ],
+    bricks:[[196,128],[284,128],[2116,198],[2204,198],[3636,198],[3724,198]],
+    movers:[{x:1150,y:116,w:92,amp:52,axis:'y',spd:2.1,phase:0},{x:2560,y:112,w:96,amp:60,axis:'x',spd:1.8,phase:0.8},{x:3425,y:124,w:92,amp:56,axis:'y',spd:2.2,phase:1.6},{x:4945,y:118,w:96,amp:62,axis:'x',spd:1.9,phase:2.4}],
+    springs:[[370,0],[860,0],[1660,0],[2260,0],[3100,0],[3780,0],[4420,0],[5280,0]],
+    foes:[{x:500,range:62,spd:90,emo:'🐝',phase:0},{x:1460,range:100,spd:94,emo:'👾',phase:0.7},{x:2200,range:110,spd:96,emo:'🦇',phase:1.4},{x:3080,range:105,spd:98,emo:'🐝',phase:2.1},{x:3800,range:110,spd:100,emo:'👾',phase:2.8},{x:4640,range:110,spd:104,emo:'🦇',phase:0.4},{x:5480,range:110,spd:106,emo:'🐝',phase:1.2}]
   },
   {
     name:['보물섬','たからじま','Treasure island'],
-    sky:['#7ddae3','#fff1b0'], hill:'#78c6a8', ground:'#66c993', soil:'#e7b875',
-    pitColor:'#2fa8e0', pitFoam:'#e0fbff',
-    length:6800, gates:[1560,3120,4680,6180], speed:210,
-    gaps:[[520,665],[1040,1205],[1760,1935],[2380,2560],[3340,3525],[3980,4165],[4920,5110],[5580,5770]],
-    platforms:[[290,115,120],[740,110,130],[910,95,192],[1280,120,130],[1620,110,130],[2020,115,140],[2200,105,198],[2640,125,125],[2860,115,180],[3580,120,135],[3760,110,195],[4240,120,135],[4440,110,190],[4760,110,125],[5180,125,140],[5380,115,195],[5860,125,135],[6360,135,140]],
-    movers:[{x:1080,y:115,w:92,amp:58,axis:'y',spd:2.2,phase:0},{x:2440,y:120,w:98,amp:65,axis:'x',spd:1.9,phase:0.7},{x:3400,y:118,w:94,amp:58,axis:'y',spd:2.3,phase:1.4},{x:4970,y:120,w:96,amp:66,axis:'x',spd:2.0,phase:2.1},{x:5640,y:115,w:92,amp:56,axis:'y',spd:2.2,phase:2.8}],
-    springs:[[410,0],[840,0],[1680,0],[2120,0],[2980,0],[3680,0],[4360,0],[5300,0],[5980,0]],
-    foes:[{x:1420,range:105,spd:95,emo:'🦀',phase:0},{x:2280,range:115,spd:98,emo:'🐝',phase:0.6},{x:3020,range:115,spd:102,emo:'🦀',phase:1.2},{x:3880,range:120,spd:104,emo:'🦇',phase:1.8},{x:4580,range:115,spd:106,emo:'🦀',phase:2.4},{x:5460,range:120,spd:110,emo:'🐝',phase:0.3},{x:6020,range:115,spd:112,emo:'🦀',phase:1.5}]
+    sky:['#3cc4d8','#ffec99'], hill:'#35a98a', ground:'#37b87a', soil:'#d49a4a', soilDark:'#9f6b24',
+    pitColor:'#1b87d9', pitFoam:'#e0fbff',
+    length:7000, gates:[1680,3320,4920,6360], speed:270,
+    gaps:[[580,725],[1180,1340],[1980,2150],[2660,2835],[3620,3800],[4280,4460],[5220,5405],[5860,6045]],
+    pipes:[{x:430,h:78,w:62},{x:1000,h:100,w:64},{x:1820,h:88,w:62},{x:2460,h:100,w:64},{x:3460,h:92,w:62},{x:4120,h:104,w:64},{x:5040,h:88,w:62},{x:5680,h:102,w:64},{x:6200,h:86,w:62}],
+    platforms:[[290,122,124],[800,120,132],[1440,125,130],[1720,115,180],[2220,120,136],[2900,125,128],[3180,120,180],[3880,125,136],[4180,115,182],[4540,125,132],[4800,120,180],[5460,125,138],[6120,125,134],[6540,140,138]],
+    qblocks:[
+      {x:250,y:130,r:'mush'},{x:840,y:202,r:'star'},{x:1760,y:252,r:'coin'},
+      {x:2260,y:202,r:'mush'},{x:3920,y:202,r:'star'},{x:4840,y:202,r:'mush'},{x:5500,y:202,r:'star'},{x:6160,y:202,r:'coin'}
+    ],
+    bricks:[[206,130],[294,130],[2216,202],[2304,202],[3876,202],[3964,202],[5456,202],[5544,202]],
+    movers:[{x:1215,y:116,w:92,amp:58,axis:'y',spd:2.2,phase:0},{x:2700,y:120,w:98,amp:64,axis:'x',spd:1.9,phase:0.7},{x:3665,y:118,w:94,amp:58,axis:'y',spd:2.3,phase:1.4},{x:5265,y:120,w:96,amp:64,axis:'x',spd:2.0,phase:2.1},{x:5905,y:116,w:92,amp:56,axis:'y',spd:2.2,phase:2.8}],
+    springs:[[370,0],[890,0],[1760,0],[2340,0],[3240,0],[3980,0],[4660,0],[5580,0],[6280,0]],
+    foes:[{x:500,range:60,spd:94,emo:'🦀',phase:0},{x:1560,range:100,spd:98,emo:'🐝',phase:0.6},{x:2360,range:110,spd:102,emo:'🦀',phase:1.2},{x:3220,range:110,spd:104,emo:'🦇',phase:1.8},{x:4020,range:110,spd:106,emo:'🦀',phase:2.4},{x:4820,range:110,spd:110,emo:'🐝',phase:0.3},{x:5760,range:110,spd:112,emo:'🦀',phase:1.5}]
   }
 ];
 
-const W=900,H=410,FLOOR=342,gravity=1220;
+const W=900,H=410,FLOOR=342,gravity=1380;
 let char=0,level=1,mode='manual',phase='choose',run=null,raf=0,last=0,canvas,ctx,imgs=[],held=new Map(),keys=new Set(),initialised=false,audioCtx=null;
 const say=s=>{try{if(typeof speakText_==='function')speakText_(s,cxLang())}catch(_){}};
 const txt=a=>T(...a), el=(tag,cl,text)=>{const n=document.createElement(tag);if(cl)n.className=cl;if(text)n.textContent=text;return n};
 function btn(label,fn,cl='cxAdvBtn'){const b=el('button',cl,label);b.type='button';b.addEventListener('click',fn);return b}
 function imgFor(i){const im=el('img','cxAdvAnimal');im.alt='';im.draggable=false;im.src=window.V37_ANIMAL_STICKERS?.[animals[i][0]]||'';return im}
-function cardLabel(){const b=$('cxAdvHome');if(!b)return;b.querySelector('strong').textContent=title();b.querySelector('small').textContent=T('2단 점프 · 함정 · 긴 모험 출발!','2だんジャンプ・ながい ぼうけん！','Double jump · pits · long adventure!');b.setAttribute('aria-label',title())}
+function cardLabel(){const b=$('cxAdvHome');if(!b)return;b.querySelector('strong').textContent=title();b.querySelector('small').textContent=T('슈퍼 마리오풍 · ?블록 · 토관 · 2단 점프!','マリオふう・？ブロック・どかん・2だんジャンプ！','Mario-style · ? blocks · pipes · double jump!');b.setAttribute('aria-label',title())}
 function clearInput(){held.clear();keys.clear();document.querySelectorAll('#cxAdvView .cxAdvControl').forEach(b=>b.classList.remove('pressed'))}
 function stop(){cancelAnimationFrame(raf);raf=0;last=0;clearInput()}
 function checkLimit(extra=0){if(typeof cxLimitReason_==='function'){const reason=cxLimitReason_(extra);if(reason){if(typeof cxRenderRest==='function')cxRenderRest(reason);$('restStopModal').hidden=false;return true}}return false}
 
-// WebAudio SFX
+// Mario-like WebAudio SFX
 function actx(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audioCtx=new AC()}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});return audioCtx}
-function beep(f,d,t='sine',v=0.1,dl=0){const c=actx();if(!c)return;const now=c.currentTime+dl,o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(v,now);g.gain.exponentialRampToValueAtTime(0.001,now+d);o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+d+0.02)}
-function sfxJump(dbl){if(dbl){beep(520,0.08,'triangle',0.12,0);beep(780,0.14,'sine',0.11,0.05)}else{beep(340,0.09,'triangle',0.11,0);beep(520,0.1,'sine',0.09,0.04)}}
-function sfxSpring(){beep(280,0.08,'triangle',0.13,0);beep(560,0.12,'triangle',0.13,0.05);beep(880,0.18,'sine',0.12,0.1)}
-function sfxCoin(gem){if(gem){beep(880,0.08,'triangle',0.12,0);beep(1174,0.14,'sine',0.12,0.06)}else{beep(988,0.07,'sine',0.09,0);beep(1318,0.11,'sine',0.09,0.05)}}
-function sfxStomp(){beep(420,0.06,'square',0.08,0);beep(680,0.14,'triangle',0.11,0.05)}
-function sfxFall(){beep(420,0.12,'sawtooth',0.07,0);beep(300,0.16,'sawtooth',0.07,0.1);beep(180,0.28,'sawtooth',0.07,0.22)}
-function sfxFanfare(){[523,659,784,1046].forEach((f,i)=>beep(f,0.22,'triangle',0.12,i*0.09))}
+function beep(f,d,t='square',v=0.07,dl=0){const c=actx();if(!c)return;const now=c.currentTime+dl,o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.setValueAtTime(f,now);g.gain.setValueAtTime(v,now);g.gain.exponentialRampToValueAtTime(0.001,now+d);o.connect(g);g.connect(c.destination);o.start(now);o.stop(now+d+0.02)}
+function sfxJump(dbl){if(dbl){beep(587,0.07,'triangle',0.11,0);beep(880,0.12,'triangle',0.1,0.04)}else{beep(330,0.06,'square',0.06,0);beep(520,0.09,'square',0.05,0.035)}}
+function sfxCoin(gem){beep(988,0.06,'square',0.06,0);beep(1319,0.16,'square',0.06,0.055);if(gem)beep(1568,0.18,'triangle',0.08,0.11)}
+function sfxBump(){beep(180,0.07,'square',0.08,0);beep(130,0.08,'square',0.06,0.04)}
+function sfxPower(){[523,659,784,1046,1319].forEach((f,i)=>beep(f,0.09,'triangle',0.1,i*0.055))}
+function sfxSpring(){beep(280,0.07,'triangle',0.12,0);beep(580,0.1,'triangle',0.12,0.045);beep(920,0.16,'sine',0.11,0.09)}
+function sfxStomp(){beep(440,0.05,'square',0.07,0);beep(220,0.06,'square',0.06,0.035);beep(760,0.11,'triangle',0.09,0.06)}
+function sfxFall(){[494,440,392,330,262,196].forEach((f,i)=>beep(f,0.09,'sawtooth',0.055,i*0.065))}
+function sfxFanfare(){[523,659,784,1046,784,1046].forEach((f,i)=>beep(f,i===5?0.36:0.11,'triangle',0.11,i*0.09))}
 
 function enterFull(){try{if(window.CX_ADVENTURE_FULLSCREEN&&!window.CX_ADVENTURE_FULLSCREEN.isExpanded())window.CX_ADVENTURE_FULLSCREEN.enter()}catch(_){}}
 function goHome(){stop();if(run&&!run.done&&run.started){try{addLocalDailySeconds_(run.elapsed)}catch(_){}run.done=true}run=null;APP_STATE.activeGame=null;showView_('homeView');renderHome_()}
@@ -15343,29 +15377,31 @@ const grid=el('div','cxAdvChoices');animals.forEach((a,i)=>{const b=btn('',()=>{
 function renderLevel(){const root=$('cxAdvLevel');root.replaceChildren();root.append(el('h2','',T('어디로 갈까?','どこへ いこう？','Choose a world')));
 const grid=el('div','cxAdvWorlds');const done=(typeof getLevelClears_==='function'?getLevelClears_()[ID]:[])||[];
 levels.forEach((l,i)=>{const b=btn('',()=>start(i+1),'cxAdvWorld');b.style.setProperty('--world',l.sky[0]);b.append(el('span','cxAdvWorldIcon',['🌷','🍎','💎','☁️','🏝️'][i]),el('strong','',txt(l.name)),el('small','',(done.includes(i+1)?'✓ ':'')+'Lv.'+(i+1)+' · '+(l.length/100)+'m'));grid.append(b)});root.append(grid);
-const modes=el('div','cxAdvModes');[['auto',T('▶ 자동 달리기','▶ じどうで はしる','▶ Auto run')],['manual',T('↔ 직접 이동','↔ じぶんで すすむ','↔ Move yourself')]].forEach(([m,label])=>{const b=btn(label,()=>{mode=m;renderLevel()},'cxAdvMode');b.setAttribute('aria-pressed',String(mode===m));modes.append(b)});root.append(modes,btn(T('🐾 친구 바꾸기','🐾 ともだちを かえる','🐾 Change friend'),()=>{setScreen('choose');renderChoose()},'cxAdvSecondary'))}
+const modes=el('div','cxAdvModes');[['manual',T('↔ 직접 이동','↔ じぶんで すすむ','↔ Move yourself')],['auto',T('▶ 자동 달리기','▶ じどうで はしる','▶ Auto run')]].forEach(([m,label])=>{const b=btn(label,()=>{mode=m;renderLevel()},'cxAdvMode');b.setAttribute('aria-pressed',String(mode===m));modes.append(b)});root.append(modes,btn(T('🐾 친구 바꾸기','🐾 ともだちを かえる','🐾 Change friend'),()=>{setScreen('choose');renderChoose()},'cxAdvSecondary'))}
 
 function buildCoins(L){
   const coins=[];
-  for(let x=160;x<L.length-140;x+=115){
+  for(let x=150;x<L.length-180;x+=120){
     const inGap=L.gaps.some(([a,b])=>x>a-20&&x<b+20);
-    const y=inGap?FLOOR-142:(Math.floor(x/115)%3===1?FLOOR-118:FLOOR-58);
+    const y=inGap?FLOOR-148:(Math.floor(x/120)%3===1?FLOOR-122:FLOOR-58);
     coins.push({x,y,gem:false});
   }
-  L.platforms.forEach(([px,pw,ph],i)=>{
-    coins.push({x:px+pw/2,y:FLOOR-ph-44,gem:i%2===0});
-  });
+  L.platforms.forEach(([px,pw,ph],i)=>coins.push({x:px+pw/2,y:FLOOR-ph-44,gem:i%2===0}));
   return coins;
 }
 
 function makeRun(lv){
   const L=levels[lv-1];
   return {
-    x:65,y:FLOOR,vy:0,ground:true,coyote:0,queued:0,jumpsLeft:2,
+    x:65,y:FLOOR,vx:0,vy:0,ground:true,coyote:0,queued:0,jumpsLeft:2,
+    big:false,starTimer:0,hearts:3,
     elapsed:0,checkpoint:65,gate:0,quiz:false,done:false,started:true,
-    stars:new Set(),score:0,L,coins:buildCoins(L),
+    stars:new Set(),score:0,coinCount:0,L,coins:buildCoins(L),
+    qblocks:(L.qblocks||[]).map(q=>({x:q.x,y:FLOOR-q.y,r:q.r,hit:false,bump:0})),
+    bricks:(L.bricks||[]).map(([bx,by])=>({x:bx,y:FLOOR-by,bump:0})),
+    items:[],
     foes:L.foes.map(f=>({bx:f.x,x:f.x,range:f.range,spd:f.spd,emo:f.emo,phase:f.phase,alive:true})),
-    particles:[],invuln:0,fallFreeze:0,falls:0,correct:0,cam:0,hint:0,faces:1,limitSecond:-1
+    particles:[],floats:[],invuln:0,fallFreeze:0,falls:0,correct:0,cam:0,faces:1,limitSecond:-1
   };
 }
 
@@ -15385,7 +15421,6 @@ function ensureExtraHud(){
   const wrap=document.querySelector('#cxAdvView .cxAdvCanvasWrap');
   if(wrap&&!$('cxAdvFallBanner')){
     const fb=el('div');fb.id='cxAdvFallBanner';fb.hidden=true;
-    fb.innerHTML='<span>'+T('앗! 떨어졌어!','あっ！おちちゃった！','Oops! You fell!')+'</span><small>'+T('처음부터 다시 출발! 🔄','はじめから やりなおし！🔄','Restarting from the start! 🔄')+'</small>';
     wrap.append(fb);
   }
 }
@@ -15410,27 +15445,28 @@ function start(lv){
   canvas=$('cxAdvCanvas');ctx=canvas.getContext('2d');draw();say(instruction());raf=requestAnimationFrame(tick);
 }
 
-const instruction=()=>mode==='auto'?T('점프를 두 번 누르면 2단 점프! 함정을 피해 달려요!','2かい タップで 2だんジャンプ！おちないようにね！','Tap twice for double jump! Watch out for pits!'):T('왼손 ◀▶ 이동 · 오른손 점프(2단!)','ひだりて ◀▶ いどう・みぎて ジャンプ(2だん!)','Left thumb ◀▶ · Right thumb Jump (×2!)');
+const instruction=()=>mode==='auto'?T('?블록을 머리로 쿵! 2단 점프로 골인!','？ブロックに コツン！2だんジャンプ！','Bonk ? blocks! Double jump to the goal!'):T('왼손 ◀▶ 이동 · 오른손 점프(2단!)','ひだりて ◀▶ いどう・みぎて ジャンプ(2だん!)','Left thumb ◀▶ · Right thumb Jump (×2!)');
 const modeLabel=()=>mode==='auto'?T('▶ 자동','▶ じどう','▶ Auto'):T('↔ 직접','↔ じぶんで','↔ Manual');
 function switchMode(){mode=mode==='auto'?'manual':'auto';clearInput();$('cxAdvModeToggle').textContent=modeLabel();$('cxAdvModeToggle').setAttribute('aria-pressed',String(mode==='manual'));$('cxAdvLeft').hidden=mode==='auto';$('cxAdvRight').hidden=mode==='auto';$('cxAdvStatus').textContent=instruction();say(instruction())}
 
 function spawnParticles(r,x,y,col,n=8,emo=null){
   for(let i=0;i<n;i++){
     const a=Math.random()*Math.PI*2,sp=70+Math.random()*160;
-    r.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-90,life:0.55+Math.random()*0.3,max:0.85,col,emo});
+    r.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-95,life:0.55+Math.random()*0.3,max:0.85,col,emo});
   }
 }
+function addFloat(r,x,y,text,col='#ffe066'){r.floats.push({x,y,text,col,life:0.85,max:0.85})}
 
+function jumpHeld(){const v=[...held.values(),...keys];return v.includes('jump')}
 function jump(){
   if(!run||run.quiz||run.done||run.fallFreeze>0)return;
   if(run.ground||run.coyote>0){
     run.queued=.16;
   }else if(run.jumpsLeft>0){
-    // Immediate responsive mid-air double jump!
-    run.vy=-565*animals[char][4];
+    run.vy=-585*animals[char][4];
     run.jumpsLeft=Math.max(0,run.jumpsLeft-1);
     sfxJump(true);
-    spawnParticles(run,run.x,run.y-8,'#ffffff',9,'✨');
+    spawnParticles(run,run.x,run.y-8,'#fff',9,'✨');
   }else{
     run.queued=.16;
   }
@@ -15454,100 +15490,190 @@ function physics(r,dt,dir,jumpPower=1){
     return;
   }
   r.invuln=Math.max(0,r.invuln-dt);
+  r.starTimer=Math.max(0,r.starTimer-dt);
   r.queued=Math.max(0,r.queued-dt);
   r.coyote=r.ground?.14:Math.max(0,r.coyote-dt);
 
+  // Mario-like inertia acceleration & crisp deceleration
+  const maxSpd=L.speed*(r.starTimer>0?1.18:1);
+  const accel=r.ground?1550:980;
+  const friction=r.ground?1600:420;
+  if(dir!==0){
+    r.vx+=dir*accel*dt;
+    if(Math.abs(r.vx)>maxSpd)r.vx=Math.sign(r.vx)*maxSpd;
+    r.faces=dir;
+  }else{
+    if(Math.abs(r.vx)<=friction*dt)r.vx=0;
+    else r.vx-=Math.sign(r.vx)*friction*dt;
+  }
+
   if(r.queued>0&&(r.ground||r.coyote>0)){
-    r.vy=-610*jumpPower;r.ground=false;r.coyote=0;r.queued=0;r.jumpsLeft=1;
+    r.vy=-655*jumpPower;r.ground=false;r.coyote=0;r.queued=0;r.jumpsLeft=1;
     sfxJump(false);
     spawnParticles(r,r.x,r.y-4,'#fff7d6',5);
   }
 
-  r.x=Math.max(35,Math.min(L.length,r.x+dir*L.speed*dt));
-  if(dir)r.faces=dir;
+  // Variable jump height (short tap = short hop, hold = high arc!)
+  if(r.vy<-160&&!jumpHeld()&&mode==='manual')r.vy+=gravity*1.15*dt;
 
-  const prev=r.y;r.vy+=gravity*dt;r.y+=r.vy*dt;r.ground=false;
-  let surfaces=L.platforms.filter(([x,w,h])=>r.x>x-10&&r.x<x+w+10).map(p=>FLOOR-p[2]);
+  const prevX=r.x, prevY=r.y;
+  r.x=Math.max(35,Math.min(L.length,r.x+r.vx*dt));
+
+  // Green pipe side collision
+  for(const p of L.pipes){
+    const py=FLOOR-p.h;
+    if(r.y>py+8){
+      if(prevX<=p.x-16&&r.x>p.x-16){r.x=p.x-16;r.vx=0}
+      else if(prevX>=p.x+p.w+16&&r.x<p.x+p.w+16){r.x=p.x+p.w+16;r.vx=0}
+    }
+  }
+
+  r.vy+=gravity*dt;
+  r.y+=r.vy*dt;
+  r.ground=false;
+
+  // Head-bonk on ? blocks & brick blocks!
+  const headY=r.y-(r.big?74:58);
+  if(r.vy<0){
+    for(const q of r.qblocks){
+      if(Math.abs(r.x-(q.x+22))<32&&headY<=q.y+44&&prevY-(r.big?74:58)>q.y+26){
+        r.y=q.y+44+(r.big?74:58);r.vy=60;
+        if(!q.hit){
+          q.hit=true;q.bump=1;
+          if(q.r==='coin'){
+            r.score+=2;r.coinCount+=1;sfxCoin(false);
+            addFloat(r,q.x+22,q.y-8,'+2 🪙','#ffe066');
+            spawnParticles(r,q.x+22,q.y-6,'#ffe066',8,'🪙');
+          }else if(q.r==='mush'){
+            sfxPower();
+            r.items.push({x:q.x+22,y:q.y-24,vx:92,vy:-220,kind:'mush',alive:true});
+          }else{
+            sfxPower();
+            r.items.push({x:q.x+22,y:q.y-24,vx:118,vy:-340,kind:'star',alive:true});
+          }
+        }else{sfxBump();q.bump=0.7}
+      }
+    }
+    for(const b of r.bricks){
+      if(Math.abs(r.x-(b.x+22))<32&&headY<=b.y+44&&prevY-(r.big?74:58)>b.y+26){
+        r.y=b.y+44+(r.big?74:58);r.vy=60;b.bump=0.9;sfxBump();
+        spawnParticles(r,b.x+22,b.y+22,'#e5a36b',5);
+      }
+    }
+  }
+  r.qblocks.forEach(q=>{if(q.bump>0)q.bump=Math.max(0,q.bump-dt*5)});
+  r.bricks.forEach(b=>{if(b.bump>0)b.bump=Math.max(0,b.bump-dt*5)});
+
+  // Standable surfaces
+  let surfaces=[];
+  for(const [px,pw,ph] of L.platforms)if(r.x>px-12&&r.x<px+pw+12)surfaces.push(FLOOR-ph);
+  for(const p of L.pipes)if(r.x>p.x-10&&r.x<p.x+p.w+10)surfaces.push(FLOOR-p.h);
+  for(const q of r.qblocks)if(r.x>q.x-10&&r.x<q.x+54)surfaces.push(q.y);
+  for(const b of r.bricks)if(r.x>b.x-10&&r.x<b.x+54)surfaces.push(b.y);
   for(const m of L.movers){const mp=moverPos(m,r.elapsed);if(r.x>mp.x-10&&r.x<mp.x+mp.w+10)surfaces.push(mp.y)}
   if(onGround(r.x,L))surfaces.push(FLOOR);
   surfaces.sort((a,b)=>a-b);
   if(r.vy>=0){
     for(const y of surfaces){
-      if(prev<=y+12&&r.y>=y){r.y=y;r.vy=0;r.ground=true;r.jumpsLeft=2;break}
+      if(prevY<=y+14&&r.y>=y){r.y=y;r.vy=0;r.ground=true;r.jumpsLeft=2;break}
     }
   }
 
-  // Springs (super bounce!)
+  // Springs
   for(const [sx,sh] of L.springs){
     const sy=FLOOR-sh;
     if(Math.abs(r.x-sx)<30&&Math.abs(r.y-sy)<26&&r.vy>=0){
-      r.vy=-835*jumpPower;r.ground=false;r.jumpsLeft=1;
+      r.vy=-860*jumpPower;r.ground=false;r.jumpsLeft=1;
       sfxSpring();
       spawnParticles(r,sx,sy-12,'#ff7eb3',10,'⭐');
     }
   }
 
-  // Falling pit -> RESTART FROM START!
-  if(r.y>H+48){
-    r.fallFreeze=1.15;
-    sfxFall();
+  // Power-up items sliding/bouncing
+  for(const it of r.items){
+    if(!it.alive)continue;
+    it.x+=it.vx*dt;it.vy+=980*dt;it.y+=it.vy*dt;
+    if(it.y>=FLOOR-14&&onGround(it.x,L)){it.y=FLOOR-14;it.vy=it.kind==='star'?-390:0}
+    if(Math.abs(it.x-r.x)<40&&Math.abs(it.y-(r.y-30))<48){
+      it.alive=false;sfxPower();
+      if(it.kind==='mush'){r.big=true;r.hearts=Math.min(3,r.hearts+1);r.score+=5;addFloat(r,r.x,r.y-70,'SUPER! 🍄','#ff99c8');say(T('슈퍼 친구로 변신!','スーパー へんしん！','Super power up!'))}
+      else{r.starTimer=6.5;r.score+=5;addFloat(r,r.x,r.y-70,'무적 스타! ⭐','#ffe066');say(T('무적 별 파워!','むてき スター！','Invincible star!'))}
+      spawnParticles(r,r.x,r.y-34,'#ffe066',14,'✨');
+    }
+  }
+
+  // Falling pit -> restart stage from start!
+  if(r.y>H+50){
+    r.fallFreeze=1.15;sfxFall();
     const fb=$('cxAdvFallBanner');
     if(fb){fb.innerHTML='<span>'+T('앗! 떨어졌어!','あっ！おちちゃった！','Oops! You fell!')+'</span><small>'+T('처음부터 다시 출발! 🔄','はじめから やりなおし！🔄','Restarting from the start! 🔄')+'</small>';fb.hidden=false}
     say(T('앗, 떨어졌어! 처음부터 다시 출발!','あっ、おちちゃった！はじめから もういちど！','Oops! Starting over!'));
     return;
   }
 
-  // Stars & gems
+  // Coins & gems
   for(let i=0;i<r.coins.length;i++){
     const c=r.coins[i];
-    if(!r.stars.has(i)&&Math.abs(c.x-r.x)<36&&Math.abs(c.y-(r.y-30))<52){
-      r.stars.add(i);r.score+=c.gem?3:1;
+    if(!r.stars.has(i)&&Math.abs(c.x-r.x)<36&&Math.abs(c.y-(r.y-32))<56){
+      r.stars.add(i);r.score+=c.gem?3:1;r.coinCount+=1;
       sfxCoin(c.gem);
+      if(c.gem)addFloat(r,c.x,c.y,'+3 💎','#67e8f9');
       spawnParticles(r,c.x,c.y,c.gem?'#67e8f9':'#ffe066',c.gem?10:6);
     }
   }
 
-  // Patrolling cute foes (jump on head for bonus!)
+  // Patrolling foes
   for(const f of r.foes){
     if(!f.alive)continue;
     f.x=f.bx+Math.sin(r.elapsed*(f.spd/Math.max(40,f.range))+f.phase)*f.range;
     const dx=Math.abs(r.x-f.x),dy=r.y-FLOOR;
-    if(dx<32&&dy>-46&&dy<12){
-      if(r.vy>40&&prev<FLOOR-18){
-        // Stomp!
-        f.alive=false;r.vy=-520;r.jumpsLeft=1;r.score+=3;
-        sfxStomp();
+    if(dx<34&&dy>-50&&dy<12){
+      if(r.starTimer>0){
+        f.alive=false;r.score+=5;sfxStomp();
+        addFloat(r,f.x,FLOOR-42,'+5 ⚡','#ffe066');
+        spawnParticles(r,f.x,FLOOR-28,'#fde047',12,'💥');
+      }else if(r.vy>30&&prevY<FLOOR-18){
+        f.alive=false;r.vy=-540;r.jumpsLeft=1;r.score+=3;sfxStomp();
+        addFloat(r,f.x,FLOOR-42,'+3 💥','#a5f3fc');
         spawnParticles(r,f.x,FLOOR-28,'#fde047',12,'💥');
       }else if(r.invuln<=0){
-        // Gentle knockback bump
-        r.invuln=1.1;r.vy=-360;r.x=Math.max(35,r.x-(r.faces*42));
-        sfxFall();
-        spawnParticles(r,r.x,r.y-28,'#ff8fab',8,'💫');
+        if(r.big){r.big=false;r.invuln=1.4;r.vy=-360;sfxBump();addFloat(r,r.x,r.y-50,'아야!','#ff8fab')}
+        else{
+          r.hearts=Math.max(0,r.hearts-1);r.invuln=1.3;r.vy=-380;r.vx=-r.faces*180;sfxFall();
+          spawnParticles(r,r.x,r.y-28,'#ff8fab',8,'💫');
+          if(r.hearts<=0){
+            r.fallFreeze=1.15;
+            const fb=$('cxAdvFallBanner');
+            if(fb){fb.innerHTML='<span>'+T('하트가 다 닳았어!','ハートが なくなったよ！','Out of hearts!')+'</span><small>'+T('처음부터 다시 출발! 🔄','はじめから やりなおし！🔄','Restarting from the start! 🔄')+'</small>';fb.hidden=false}
+            return;
+          }
+        }
       }
     }
   }
 
-  // Particles
+  // Particles & floating score popups
   for(let i=r.particles.length-1;i>=0;i--){
-    const p=r.particles[i];
-    p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;
+    const p=r.particles[i];p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;
     if(p.life<=0)r.particles.splice(i,1);
   }
+  for(let i=r.floats.length-1;i>=0;i--){
+    const fl=r.floats[i];fl.life-=dt;fl.y-=48*dt;
+    if(fl.life<=0)r.floats.splice(i,1);
+  }
 
-  r.hint=Math.max(0,r.hint-dt);
-  r.cam=Math.max(0,Math.min(L.length-W,r.x-W*.3));
+  r.cam=Math.max(0,Math.min(L.length-W,r.x-W*.32));
 }
 
 function tick(ts){
   raf=0;if(!run||run.done||phase!=='play'||!$('cxAdvView').classList.contains('active'))return;
   const dt=last&&!document.hidden?Math.min(.04,(ts-last)/1000):0;last=ts;
   if(!run.quiz){
-    // Auto mode jumps cleanly right before gaps (but user can double jump for high paths & foes!)
-    if(mode==='auto'&&run.ground&&run.fallFreeze<=0&&run.L.gaps.some(([a,b])=>run.x<a&&a-run.x<48))run.queued=.16;
+    if(mode==='auto'&&run.ground&&run.fallFreeze<=0&&(run.L.gaps.some(([a])=>run.x<a&&a-run.x<56)||run.L.pipes.some(p=>run.x<p.x&&p.x-run.x<56)))run.queued=.16;
     physics(run,dt,mode==='auto'?1:direction(),animals[char][4]);
     if(run.fallFreeze<=0){
       if(run.gate<run.L.gates.length&&run.x>=run.L.gates[run.gate])showQuiz();
-      else if(run.x>=run.L.length-40&&run.gate===run.L.gates.length){finish();return}
+      else if(run.x>=run.L.length-50&&run.gate===run.L.gates.length){finish();return}
     }
   }else run.elapsed+=dt;
   const sec=Math.floor(run.elapsed);if(sec!==run.limitSecond){run.limitSecond=sec;if(checkLimit(run.elapsed/60)){goHome();return}}
@@ -15556,7 +15682,7 @@ function tick(ts){
   const pf=$('cxAdvProgFill'),pi=$('cxAdvProgIcon');
   if(pf)pf.style.width=pct+'%';
   if(pi)pi.style.left=pct+'%';
-  $('cxAdvHud').textContent='⭐ '+run.score+'　🚩 '+run.gate+'/'+run.L.gates.length;
+  $('cxAdvHud').textContent='❤️'.repeat(run.hearts)+'　⭐'+run.score+'　🚩'+run.gate+'/'+run.L.gates.length;
   raf=requestAnimationFrame(tick);
 }
 
@@ -15576,8 +15702,9 @@ sfxFanfare();run.correct++;run.gate++;run.checkpoint=run.x;run.quiz=false;box.hi
 
 function finish(){
   if(!run||run.done)return;run.done=true;stop();sfxFanfare();
+  try{if(typeof window.launchFireworks_==='function')window.launchFireworks_(T('골인! 최고야! 🏰🎉','ゴール！すごいね！🏰🎉','Goal! Awesome! 🏰🎉'),{bursts:3})}catch(_){}
   const name=title();
-  APP_STATE.activeGame={id:ID,name,area:T('두뇌 모험','ぼうけん','Adventure'),level,stars:3,praise:T('긴 모험을 완주했어! 정말 멋져!','ながい ぼうけんを クリアしたよ！すごいね！','You finished the whole adventure! Awesome!')};
+  APP_STATE.activeGame={id:ID,name,area:T('두뇌 모험','ぼうけん','Adventure'),level,stars:3,praise:T('성과 깃대까지 완주했어! 정말 멋져!','おしろまで ゴールしたよ！すごいね！','You reached the castle goal!')};
   APP_STATE.currentLevel=level;APP_STATE.correctCount=run.correct;APP_STATE.gameStartTime=Date.now()-Math.max(1000,Math.round(run.elapsed*1000));APP_STATE._cxAccountAt=null;APP_STATE._finishing=false;
   saveGameLevel_(ID,Math.min(5,level+1));finishActiveGame_();
   $('rewardTitle').textContent=APP_STATE.activeGame.praise;
@@ -15587,82 +15714,115 @@ function finish(){
 
 function rect(x,y,w,h,r,fill){ctx.fillStyle=fill;ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x,y,w,h,r);else ctx.rect(x,y,w,h);ctx.fill()}
 function ellipse(x,y,rx,ry,fill){ctx.fillStyle=fill;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill()}
-function star(x,y,s){ctx.fillStyle='#ffce53';ctx.strokeStyle='#d99739';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?s*.46:s;const X=x+Math.cos(a)*rr,Y=y+Math.sin(a)*rr;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.closePath();ctx.fill();ctx.stroke()}
+function star(x,y,s){ctx.fillStyle='#ffce53';ctx.strokeStyle='#b87700';ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,rr=i%2?s*.46:s;const X=x+Math.cos(a)*rr,Y=y+Math.sin(a)*rr;i?ctx.lineTo(X,Y):ctx.moveTo(X,Y)}ctx.closePath();ctx.fill();ctx.stroke()}
 
 function draw(){
   if(!ctx||!run)return;
   const r=run,L=r.L,c=r.cam;
   const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,L.sky[0]);grad.addColorStop(1,L.sky[1]);ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
-  ellipse(765,74,44,44,'#fff3ad');
-  for(let i=0;i<9;i++){let x=((i*190-c*.18)%1150+1150)%1150-80;ellipse(x,66+(i%3)*30,54,19,'#ffffffcc');ellipse(x-18,52+(i%3)*30,24,22,'#ffffffcc');ellipse(x+18,48+(i%3)*30,31,25,'#ffffffcc')}
-  for(let i=0;i<10;i++){const x=((i*240-c*.3)%1680+1680)%1680-170;ellipse(x,335,190,120,L.hill);ellipse(x+95,345,160,96,L.hill)}
-  for(let i=0;i<36;i++){const x=i*210+65-c*.65;if(x<-80||x>980)continue;if(level===3){ctx.fillStyle='#c9c0fc';ctx.beginPath();ctx.moveTo(x,345);ctx.lineTo(x+25,215);ctx.lineTo(x+52,345);ctx.fill();}else if(level===4){ellipse(x,255,48,19,'#ffffffaa')}else{rect(x-8,245,16,100,7,'#b58e69');ellipse(x,224,47,58,level===5?'#98c89e':'#75bb91');ellipse(x-20,211,30,43,'#a7d5a0');if(level===2){ellipse(x+10,210,9,9,'#f18b78');ellipse(x-15,235,9,9,'#ed9d75')}}}
+  // Sun & classic smiling clouds
+  ellipse(775,70,40,40,'#fff39e');
+  for(let i=0;i<9;i++){const x=((i*210-c*.18)%1260+1260)%1260-90,y=58+(i%3)*28;ellipse(x,y,50,19,'#ffffffeb');ellipse(x-18,y-12,24,20,'#ffffffeb');ellipse(x+16,y-16,28,22,'#ffffffeb')}
+  // Mario rounded hills
+  for(let i=0;i<10;i++){const x=((i*280-c*.3)%1680+1680)%1680-170;ellipse(x,344,145,105,L.hill);ellipse(x+135,344,90,62,'rgba(255,255,255,0.2)')}
 
-  // Pit water/mist beneath gaps so danger is unmistakable!
+  // Pit water/mist
   for(const [a,b] of L.gaps){
     const gx=a-c,gw=b-a;if(gx>W+40||gx+gw<-40)continue;
     ctx.fillStyle=L.pitColor;ctx.fillRect(gx-2,FLOOR+26,gw+4,H-FLOOR);
-    ctx.fillStyle=L.pitFoam;
-    for(let wx=0;wx<gw;wx+=24){
-      const wy=FLOOR+28+Math.sin(r.elapsed*5+wx*0.18)*4;
-      ellipse(gx+wx+12,wy,14,6,L.pitFoam);
+    for(let wx=0;wx<gw;wx+=24){ellipse(gx+wx+12,FLOOR+28+Math.sin(r.elapsed*5+wx*0.18)*4,14,6,L.pitFoam)}
+  }
+
+  // Tiled brick-earth ground + bright grass cap
+  let start=0;
+  for(const [a,b] of [...L.gaps,[L.length+160,L.length+160]]){
+    const gx=start-c,gw=a-start;
+    if(gx<W+40&&gx+gw>-40){
+      rect(gx,FLOOR,gw,H-FLOOR+12,0,L.soil);
+      // subtle brick seams
+      ctx.fillStyle=L.soilDark;
+      const fx=Math.max(0,Math.floor((start-c)/40)*40-40);
+      for(let bx=Math.max(gx,gx-gx%44);bx<gx+gw;bx+=44){
+        ctx.fillRect(bx,FLOOR+24,2,H-FLOOR);
+        ctx.fillRect(bx,FLOOR+42,44,2);
+      }
+      rect(gx,FLOOR,gw,20,7,L.ground);
+      ctx.fillStyle='rgba(255,255,255,0.28)';ctx.fillRect(gx+4,FLOOR+3,Math.max(0,gw-8),5);
     }
+    start=b;
   }
 
-  // Solid ground segments
-  let start=0;for(const [a,b] of [...L.gaps,[L.length+120,L.length+120]]){rect(start-c,FLOOR,a-start,H-FLOOR+12,10,L.soil);rect(start-c,FLOOR,a-start,18,9,L.ground);start=b}
-
-  // Static platforms
-  for(const [x,w,h] of L.platforms){if(x-c>W+40||x+w-c<-40)continue;rect(x-c,FLOOR-h,w,20,10,L.soil);rect(x-c,FLOOR-h,w,8,5,L.ground)}
-
-  // Moving platforms
-  for(const m of L.movers){
-    const mp=moverPos(m,r.elapsed);if(mp.x-c>W+60||mp.x+mp.w-c<-60)continue;
-    rect(mp.x-c,mp.y,mp.w,18,9,'#fff5f8');rect(mp.x-c,mp.y,mp.w,7,5,'#a78bfa');
+  // Classic green warp pipes
+  for(const p of L.pipes){
+    const px=p.x-c;if(px<-80||px>W+80)continue;
+    const py=FLOOR-p.h;
+    rect(px+6,py+22,p.w-12,p.h-22,2,'#26a637');
+    ctx.fillStyle='#5be068';ctx.fillRect(px+12,py+22,10,p.h-22);
+    ctx.fillStyle='#197524';ctx.fillRect(px+p.w-16,py+22,8,p.h-22);
+    rect(px,py,p.w,26,5,'#2ec442');
+    ctx.fillStyle='#72f07f';ctx.fillRect(px+6,py+4,12,18);
+    ctx.strokeStyle='#145c1e';ctx.lineWidth=2.5;ctx.strokeRect(px,py,p.w,26);
   }
+
+  // Brick blocks
+  for(const b of r.bricks){
+    const bx=b.x-c;if(bx<-60||bx>W+60)continue;
+    const by=b.y-Math.sin(b.bump*Math.PI)*12;
+    rect(bx,by,44,44,5,'#c85c24');
+    ctx.strokeStyle='#6e2c0b';ctx.lineWidth=2.5;ctx.strokeRect(bx,by,44,44);
+    ctx.fillStyle='#6e2c0b';ctx.fillRect(bx,by+21,44,2.5);ctx.fillRect(bx+21,by,2.5,21);ctx.fillRect(bx+10,by+21,2.5,23);
+  }
+
+  // Golden pulsing ? blocks
+  for(const q of r.qblocks){
+    const qx=q.x-c;if(qx<-60||qx>W+60)continue;
+    const qy=q.y-Math.sin(q.bump*Math.PI)*14;
+    rect(qx,qy,44,44,6,q.hit?'#9f7349':(Math.floor(r.elapsed*4)%2?'#ffd43b':'#fab005'));
+    ctx.strokeStyle=q.hit?'#5a3b1e':'#a66300';ctx.lineWidth=3;ctx.strokeRect(qx,qy,44,44);
+    if(!q.hit){ctx.fillStyle='#fff';ctx.font='900 28px sans-serif';ctx.textAlign='center';ctx.fillText('?',qx+22,qy+32)}
+  }
+
+  // Static & moving platforms
+  for(const [x,w,h] of L.platforms){if(x-c>W+40||x+w-c<-40)continue;rect(x-c,FLOOR-h,w,20,9,L.soil);rect(x-c,FLOOR-h,w,8,5,L.ground)}
+  for(const m of L.movers){const mp=moverPos(m,r.elapsed);if(mp.x-c>W+60||mp.x+mp.w-c<-60)continue;rect(mp.x-c,mp.y,mp.w,18,9,'#fff5f8');rect(mp.x-c,mp.y,mp.w,7,5,'#a78bfa')}
 
   // Springs
-  for(const [sx,sh] of L.springs){
-    if(sx-c<-40||sx-c>W+40)continue;
-    ctx.font='30px sans-serif';ctx.textAlign='center';ctx.fillText('🍄',sx-c,FLOOR-sh-2);
-  }
+  for(const [sx,sh] of L.springs){if(sx-c<-40||sx-c>W+40)continue;ctx.font='30px sans-serif';ctx.textAlign='center';ctx.fillText('🍄',sx-c,FLOOR-sh-2)}
+
+  // Power-up items
+  for(const it of r.items){if(!it.alive||it.x-c<-40||it.x-c>W+40)continue;ctx.font='32px sans-serif';ctx.textAlign='center';ctx.fillText(it.kind==='mush'?'🍄':'⭐',it.x-c,it.y+10)}
 
   // Coins & gems
-  for(let i=0;i<r.coins.length;i++){
-    const q=r.coins[i];if(r.stars.has(i)||q.x-c<-30||q.x-c>W+30)continue;
-    const bob=Math.sin(r.elapsed*4+i)*4;
-    if(q.gem){ctx.font='26px sans-serif';ctx.textAlign='center';ctx.fillText('💎',q.x-c,q.y+bob+8)}
-    else star(q.x-c,q.y+bob,13);
-  }
+  for(let i=0;i<r.coins.length;i++){const q=r.coins[i];if(r.stars.has(i)||q.x-c<-30||q.x-c>W+30)continue;const bob=Math.sin(r.elapsed*4+i)*4;if(q.gem){ctx.font='26px sans-serif';ctx.textAlign='center';ctx.fillText('💎',q.x-c,q.y+bob+8)}else star(q.x-c,q.y+bob,13)}
 
-  // Cute foes
-  for(const f of r.foes){
-    if(!f.alive||f.x-c<-50||f.x-c>W+50)continue;
-    const w=Math.sin(r.elapsed*8+f.phase)*3;
-    ctx.font='36px sans-serif';ctx.textAlign='center';ctx.fillText(f.emo,f.x-c,FLOOR-6+w);
-  }
+  // Foes
+  for(const f of r.foes){if(!f.alive||f.x-c<-50||f.x-c>W+50)continue;const w=Math.sin(r.elapsed*9+f.phase)*3;ctx.font='38px sans-serif';ctx.textAlign='center';ctx.fillText(f.emo,f.x-c,FLOOR-6+w)}
 
   // Quiz gates
   for(let i=0;i<L.gates.length;i++){if(i<r.gate)continue;const x=L.gates[i]-c;if(x<-60||x>W+60)continue;rect(x-4,FLOOR-108,8,108,4,'#a47c5a');rect(x-32,FLOOR-119,64,50,14,'#fff7df');ctx.fillStyle='#735785';ctx.font='bold 31px sans-serif';ctx.textAlign='center';ctx.fillText('?',x,FLOOR-84)}
 
-  // Finish flag
-  const end=L.length-45-c;if(end>-80&&end<W+80){rect(end-3,FLOOR-125,6,125,3,'#84664d');rect(end,FLOOR-125,62,42,8,'#fc9e93');ctx.font='28px sans-serif';ctx.textAlign='center';ctx.fillText('🏁',end+30,FLOOR-95)}
+  // Flagpole + Castle at goal!
+  const end=L.length-70-c;
+  if(end>-120&&end<W+180){
+    rect(end-4,FLOOR-170,8,170,4,'#ffffff');ellipse(end,FLOOR-174,10,10,'#ffe066');
+    rect(end+4,FLOOR-162,56,36,4,'#ff6b6b');ctx.font='24px sans-serif';ctx.textAlign='center';ctx.fillText('🏁',end+32,FLOOR-136);
+    ctx.font='74px sans-serif';ctx.fillText('🏰',end+96,FLOOR-4);
+  }
 
-  // Player shadow & sprite
-  if(onGround(r.x,L))ellipse(r.x-c,FLOOR+4,22,5,'#45644833');
-  const im=imgs[char],bounce=r.ground?Math.sin(r.elapsed*14)*2.2:0;
+  // Player sprite with Super Big & Star Rainbow Aura!
+  if(onGround(r.x,L))ellipse(r.x-c,FLOOR+4,r.big?28:22,5,'#23402840');
+  const im=imgs[char],bounce=r.ground&&Math.abs(r.vx)>10?Math.sin(r.elapsed*16)*3:0;
   ctx.save();ctx.translate(r.x-c,r.y+bounce);
+  if(r.starTimer>0){ctx.shadowColor=['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#e599f7'][Math.floor(r.elapsed*12)%5];ctx.shadowBlur=22}
   if(r.invuln>0&&Math.floor(r.invuln*12)%2===0)ctx.globalAlpha=0.55;
-  ctx.scale(r.faces,1);
+  const sc=r.big?1.26:1;
+  ctx.scale(r.faces*sc,sc);
   if(im?.complete&&im.naturalWidth)ctx.drawImage(im,-36,-72,72,72);else{ctx.font='62px sans-serif';ctx.textAlign='center';ctx.fillText(animals[char][0],0,-5)}
   ctx.restore();
 
-  // Particles
-  for(const p of r.particles){
-    ctx.globalAlpha=Math.max(0,p.life/p.max);
-    if(p.emo){ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText(p.emo,p.x-c,p.y)}
-    else ellipse(p.x-c,p.y,5,5,p.col);
-  }
+  // Particles & floating score text
+  for(const p of r.particles){ctx.globalAlpha=Math.max(0,p.life/p.max);if(p.emo){ctx.font='22px sans-serif';ctx.textAlign='center';ctx.fillText(p.emo,p.x-c,p.y)}else ellipse(p.x-c,p.y,5,5,p.col)}
+  for(const fl of r.floats){ctx.globalAlpha=Math.max(0,fl.life/fl.max);ctx.font='900 20px sans-serif';ctx.textAlign='center';ctx.fillStyle='#2b1d42';ctx.fillText(fl.text,fl.x-c+2,fl.y+2);ctx.fillStyle=fl.col;ctx.fillText(fl.text,fl.x-c,fl.y)}
   ctx.globalAlpha=1;
 }
 
