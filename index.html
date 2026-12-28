@@ -5282,7 +5282,88 @@ body.cxGameFullBody #cxFireView.cxGameExpanded .frScene{
 .frHeroCert strong{display:block;font-size:17px;color:#7c2d12;margin-bottom:4px}
 .frHeroCert span{font-size:14px;font-weight:800;color:#5c3d0c}
 </style>
-</head>
+<style id="cx-fire-immersive-v36">
+/* 12.29.36 — local-radio dialogue + connected toy-village districts */
+#cxFireView .frScene[data-phase=radio]{background-image:linear-gradient(#102a44a0,#102a44e3),var(--frStationArt);display:grid;place-items:center;min-height:340px}
+#cxFireView .frRadioPanel{width:min(92%,630px);max-height:100%;box-sizing:border-box;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:8px;padding:clamp(12px,3vw,26px);border-radius:30px;background:#152c40ee;color:white;box-shadow:0 12px 36px #001a2e80;border:1px solid #fff3}
+#cxFireView .frRadioAvatar{font-size:clamp(36px,6vw,60px);line-height:1.1}
+#cxFireView .frRadioCaller{background:#2a485f;border-radius:18px;padding:12px 16px;font-size:clamp(17px,2.6vw,26px);line-height:1.35;width:100%;box-sizing:border-box}
+#cxFireView .frRadioReply{font-size:clamp(16px,2.4vw,23px);padding:8px 12px;color:#b9f6d7;background:#264a48;border-radius:14px;width:100%;box-sizing:border-box}
+#cxFireView .frRadioFeedback{color:#d2e2eb;font-size:clamp(13px,2vw,16px);min-height:20px}
+#cxFireView .frRadioTalk,#cxFireView .frRadioDone,#cxFireView .frAidAction{min-height:66px;width:min(100%,340px);border:0;border-radius:20px;background:#21b383;color:#fff;font-size:clamp(19px,3vw,28px);box-shadow:0 4px 0 #087858}
+#cxFireView .frRadioTalk:disabled{opacity:.6}
+#cxFireView .frRadioDone{background:#267fce;box-shadow:0 4px 0 #17568b}
+#cxFireView .frRadioDone[hidden],#cxFireView .frAidBtn[hidden],#cxFireView .frAidAnimal[hidden]{display:none!important}
+#cxFireView .frRadioSkip{min-height:44px!important;min-width:80px!important;background:transparent;color:#d3e0e7;border:0;font-size:13px;padding:4px 10px}
+#cxFireView .frScene[data-phase=hose],#cxFireView .frScene[data-phase=relocate]{background-size:145% 100%;background-repeat:no-repeat;transition:background-position .65s ease}
+#cxFireView .frScene[data-zone="0"]{background-position:92% center}
+#cxFireView .frScene[data-zone="1"]{background-position:8% center}
+#cxFireView .frScene[data-zone="2"]{background-position:50% center}
+#cxFireView .frScene[data-zone="1"][data-phase=hose]{background-size:154% 100%}
+#cxFireView .frScene[data-zone="2"][data-phase=hose]{background-size:130% 100%}
+#cxFireView .frZoneHud{position:absolute;z-index:9;top:9px;left:9px;right:9px;display:flex;gap:6px;justify-content:space-between;align-items:center;pointer-events:none}
+#cxFireView .frZoneHud span{background:#102c43dc;color:white;border:1px solid #fff6;border-radius:14px;font-size:clamp(13px,2vw,18px);font-weight:900;padding:7px 10px;white-space:nowrap}
+#cxFireView .frCrew{position:absolute;inset:0;pointer-events:none;z-index:3}
+#cxFireView .frCrewMember{position:absolute;font-size:clamp(28px,5.5vw,64px);filter:drop-shadow(0 5px 2px #473e3b66);line-height:1;animation:frCrewWalk 3s ease-in-out infinite alternate}
+#cxFireView .frCrewA{left:37%;top:73%;--walk:13%}
+#cxFireView .frCrewB{left:67%;top:78%;--walk:-18%;animation-delay:-.9s}
+#cxFireView .frCrewC{left:48%;top:87%;--walk:23%;animation-delay:-1.7s}
+@keyframes frCrewWalk{0%{transform:translateX(0) rotate(-3deg)}100%{transform:translateX(calc(var(--walk)*4)) rotate(3deg)}}
+#cxFireView .frAidAnimal{position:absolute;right:7%;bottom:23%;z-index:9;font-size:clamp(35px,7vw,72px);background:#fff3db;border-radius:100%;padding:4px 7px;box-shadow:0 3px 8px #74583774;animation:frAnimalHop 1.4s infinite alternate;pointer-events:none}
+@keyframes frAnimalHop{to{transform:translateY(-5px)}}
+#cxFireView .frAidBtn{position:absolute;right:4%;bottom:6%;z-index:10;min-height:48px;min-width:110px;max-width:45%;border:2px solid #fff;background:#e94f65;color:white;font-size:clamp(14px,2.4vw,20px);border-radius:18px;padding:7px 12px;box-shadow:0 5px 0 #98334f;touch-action:manipulation}
+#cxFireView .frAmbulance{position:absolute;right:9%;bottom:9%;font-size:clamp(55px,11vw,125px);z-index:4;filter:drop-shadow(0 4px 3px #5555);animation:frAmbulanceArrive .65s ease-out both;pointer-events:none}
+@keyframes frAmbulanceArrive{from{transform:translateX(150%)}to{transform:translateX(0)}}
+#cxFireView .frAidPanel{position:absolute;inset:5%;z-index:15;background:#fff8eeef;border:2px solid white;box-shadow:0 8px 30px #2d536c66;border-radius:25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;text-align:center;touch-action:manipulation}
+#cxFireView .frAidPanel strong{font-size:clamp(16px,2.8vw,26px);max-width:530px}
+#cxFireView .frAidArt{font-size:clamp(45px,9vw,90px)}
+#cxFireView .frTravelBanner,#cxFireView .frTravelNext{position:absolute;left:50%;transform:translateX(-50%);background:#133d53ee;color:white;border-radius:18px;padding:14px 22px;box-shadow:0 4px 0 #0c263c;font-size:clamp(19px,3vw,30px);white-space:nowrap}
+#cxFireView .frTravelBanner{top:12%;background:#20805c}
+#cxFireView .frTravelNext{top:37%}
+#cxFireView .frRelocateTruck{left:15%;animation:frMoveDistrict 1.8s ease-in-out forwards}
+@keyframes frMoveDistrict{to{left:110%}}
+/* True immersion: hide duplicate instructional chrome when playing. Keep the exit/sound bar, map and physical controls. */
+body.cxGameFullBody #cxFireView.cxGameExpanded.active:has(.frControls){padding:4px max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))!important;gap:4px!important;background:#12384c!important}
+body.cxGameFullBody #cxFireView.cxGameExpanded.active:has(.frControls) #cxFireTitle{display:none!important}
+body.cxGameFullBody #cxFireView.cxGameExpanded.active:has(.frControls) .frTop{justify-content:space-between;min-height:44px!important;gap:5px!important}
+body.cxGameFullBody #cxFireView.cxGameExpanded.active:has(.frControls) .frTop button{font-size:13px!important;min-height:44px!important;white-space:nowrap}
+body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls){position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto!important;gap:5px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;align-items:stretch!important}
+body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) :is(.frStoryStrip,.frProgress,.frStatus,.frLiveHud){display:none!important}
+body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frScene{grid-column:1!important;grid-row:1!important;min-height:0!important;height:100%!important;max-height:none!important;width:100%!important;border:0!important;border-radius:16px!important;box-sizing:border-box!important}
+body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frControls{grid-column:1!important;grid-row:2!important;display:flex!important;align-items:center!important;justify-content:space-between!important;padding:4px 8px 6px!important;gap:6px!important}
+body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frDpad{--cell:clamp(42px,12vw,68px)!important;background:#d6e5e99c}
+body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frSprayHold{width:clamp(100px,23vw,160px)!important;height:clamp(102px,23vw,160px)!important;min-width:100px!important}
+@media (orientation:landscape) and (min-width:600px){
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls){grid-template-rows:minmax(0,1fr)!important}
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frControls{position:absolute!important;bottom:4px;left:0;right:0;z-index:11;pointer-events:none;grid-row:1!important;align-self:end!important}
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frDpad{--cell:clamp(42px,8vh,64px)!important;pointer-events:auto}
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frSprayHold{width:clamp(98px,19vh,150px)!important;height:clamp(100px,22vh,155px)!important;pointer-events:auto}
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frAidBtn{bottom:10px;right:50%;transform:translateX(50%);z-index:12}
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frAidPanel) .frControls{visibility:hidden!important}
+}
+@media(max-height:510px) and (orientation:landscape){#cxFireView .frScene[data-phase=radio]{min-height:0}.frRadioPanel{gap:4px!important;padding:7px!important}.frRadioAvatar{display:none}.frRadioCaller,.frRadioReply{padding:5px!important}.frRadioTalk,.frRadioDone{min-height:44px!important}}
+@media(prefers-reduced-motion:reduce){#cxFireView :is(.frCrewMember,.frRelocateTruck,.frAmbulance,.frAidAnimal){animation:none!important}}
+
+</style>
+<style id="cx-fire-crew-patrol-v36">
+#cxFireView .frCrewA{--walkX:18vw;--walkY:-4vh}
+#cxFireView .frCrewB{--walkX:-13vw;--walkY:-3vh}
+#cxFireView .frCrewC{--walkX:11vw;--walkY:-2vh}
+@keyframes frCrewWalk{0%{transform:translate(0,0) rotate(-4deg)}45%{transform:translate(calc(var(--walkX)*.45),var(--walkY)) rotate(4deg)}100%{transform:translate(var(--walkX),0) rotate(-3deg)}}
+#cxFireView #cxFireContent:has(.frAidPanel) .frControls{visibility:hidden!important}
+</style><style id="cx-fire-landscape-v36">
+#cxFireView .frRotateHint{display:none}
+@media (orientation:portrait){
+ body.cxGameFullBody #cxFireView.cxGameExpanded .frRotateHint{display:block;position:absolute;top:52px;left:50%;transform:translateX(-50%);z-index:9;background:#10384dc7;color:#fff;border-radius:14px;padding:5px 9px;font-weight:700;font-size:12px;white-space:nowrap;pointer-events:none}
+}
+@media (orientation:landscape){
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls){gap:0!important}
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frScene{border-radius:12px!important}
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frDpad{background:#0e294d9e!important;box-shadow:0 5px 16px #12283e65!important;border:1px solid #ecf5ff65!important}
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frSprayHold{border:2px solid #cbf9ff!important;box-shadow:0 7px 0 #07508b,0 8px 20px #102e5b80!important}
+ body.cxGameFullBody #cxFireView.cxGameExpanded #cxFireContent:has(.frControls) .frZoneHud{left:14px;right:14px;top:12px}
+}
+</style></head>
 <body class="brain-app">
   <div class="app-shell">
     <header class="top-bar">
@@ -5304,11 +5385,12 @@ body.cxGameFullBody #cxFireView.cxGameExpanded .frScene{
     </header>
     <div id="v25VersionRibbon" aria-label="버전 및 변경 안내">
       <div id="v25RibbonMain">
-        <span id="v25VerBadge">v12.29.35.0512-gpt</span>
-        <span id="v25VerSummary">12.29.35.0512-gpt · 소방대 진입 및 출동 멈춤 긴급 수정</span>
+        <span id="v25VerBadge">v12.29.36.0801-gpt</span>
+        <span id="v25VerSummary">12.29.36.0801-gpt · 소방대 가로형 3구역 · 신고 대화 · 동물 구조</span>
         <button type="button" id="v25VerToggleBtn" aria-expanded="false">이력 ▾</button>
       </div>
       <ul id="v25VerHistory" hidden>
+<li><b>12.29.36.0801-gpt</b> : 가로 몰입형 소방대·신고 대화·3구역·구급차와 동물 구조</li>
 <li><b>12.29.35.0512-gpt</b> : 소방대 진행판·출동 애니메이션 MutationObserver 무한 반복 제거</li>
 <li><b>12.29.34-0458-gemeni</b> (12/29 04:58 JST): 빌드번호에 작업 시간(HHMM JST) 표기 추가 · gpt.12.29.33 전체 안정화 기준본 계승</li>
 <li><b>12.29.33-gpt</b>: 소꿉놀이 진입 무한반복 제거 및 GPT31 회귀 방지 복원</li>
@@ -10216,7 +10298,7 @@ body.cxGameFullBody #cxFireView.cxGameExpanded .frScene{
     }
   })();
 // ===== 12.26.10-chatgpt / cx.village-reward.v1 =====
-const CX_VERSION='12.29.35.0512-gpt';window.BANJJAK_VERSION=CX_VERSION;
+const CX_VERSION='12.29.36.0801-gpt';window.BANJJAK_VERSION=CX_VERSION;
 const CX_DICT={"다음 칸에 올 그림은 무엇일까?": ["つぎに くる えは どれかな？", "Which picture comes next?"], "혼자만 다른 그림을 콕 눌러줘!": ["ひとつだけ ちがう えを えらんでね！", "Tap the one that is different!"], "과일이 모두 몇 개일까?": ["くだものは ぜんぶで いくつ？", "How many fruits are there?"], "반짝이는 순서를 보고 똑같이 눌러줘!": ["ひかる じゅんばんを おぼえて おしてね！", "Watch the lights, then copy the order!"], "검은 그림자는 누구일까?": ["くろい かげは だれかな？", "Who is in the shadow?"], "어느 바구니에 과일이 더 많을까?": ["どちらの かごに くだものが おおいかな？", "Which basket has more fruit?"], "버튼을 눌러 세 나라 말을 들어보자!": ["ボタンを おして 3つの ことばを きこう！", "Tap to hear three languages!"], "반짝이는 건반을 따라 딩동댕 연주해 봐!": ["ひかる けんばんを おして ひいてみよう！", "Follow the glowing keys!"], "들려주는 친구는 누구일까?": ["きこえた ことばの えは どれかな？", "Which picture matches the word?"], "제일 작은 친구부터 순서대로 눌러볼까?": ["ちいさい ものから じゅんばんに おそう！", "Tap from smallest to biggest!"], "제일": ["いちばん", "The"], "작은 친구": ["ちいさい もの", "smallest"], "부터 순서대로 눌러줘!": ["から じゅんばんに おしてね！", "first, then in order!"], "장볼 것을 기억해 줘!": ["かう ものを おぼえてね！", "Remember the shopping list!"], "마트에 출발!": ["おみせへ いこう！", "Let's go shopping!"], "바구니에 담아줘!": ["かごに いれてね！", "Put them in the basket!"], "ㄱ·ㄴ·ㄷ과 ㅏ·ㅗ를 합쳐서 글자를 만들어 봐!": ["ㄱ・ㄴ・ㄷ と ㅏ・ㅗ を あわせて もじを つくろう！", "Combine ㄱ, ㄴ, ㄷ and ㅏ, ㅗ to make letters!"], "손가락과 스탬프로 반짝반짝 그림을 그려 봐!": ["ゆびと スタンプで おえかきしよう！", "Draw with your finger and stamps!"], "서두르는 산타와 딩동댕 연주해요!": ["サンタさんと リズムで あそぼう！", "Play a rhythm with Santa!"], "들리는 한글 단어는 무엇일까?": ["きこえた かんこくごの ことばは どれ？", "Which Korean word did you hear?"], "이 소리로 시작하는 친구는 누구일까?": ["この おとで はじまる えは どれ？", "Which picture starts with this sound?"], "다시 보기": ["もういちど みる", "Watch again"], "다시 듣기": ["もういちど きく", "Listen again"], "소리 다시 듣기": ["おとを もういちど きく", "Hear the sound again"], "소리 듣기": ["おとを きく", "Hear the sound"], "문제 듣기": ["もんだいを きく", "Hear the question"], "세 나라 말 차례로 듣기": ["3つの ことばを じゅんばんに きく", "Hear all three languages"], "다음 친구 만나기": ["つぎの ともだち", "Next friend"], "쟁반이 비어 있어요": ["トレーは からっぽだよ", "The tray is empty"], "담기": ["いれる", "Add"], "배달하기!": ["おとどけ！", "Deliver!"], "을 찾아 콕 눌러줘!": ["を さがして おしてね！", "— tap this color!"], "연주 끝내기": ["えんそう おしまい", "Finish playing"], "의": ["の", "What is the"], "반댓말": ["はんたいの ことば", "opposite"], "은?": ["は？", "?"], "한글 놀이 완료": ["ハングルあそび おしまい", "Finish Hangul play"], "천천히 눌러도 괜찮아! 한글 소리도 들어보자!": ["ゆっくりで いいよ！ハングルの おとを きこう！", "Take your time! Listen to Korean sounds!"], "한글 소리 퀴즈 도전!": ["ハングル おとクイズ！", "Hangul sound quiz!"], "지우기": ["けす", "Clear"], "다 그렸어요!": ["かけたよ！", "All done!"], "현지 말 미리 듣기": ["その くにの ことばを きく", "Hear the local language"], "영상통화 연결됨!": ["でんわが つながったよ！", "Video call connected!"], "신나는 리듬!": ["たのしい リズム！", "Fun rhythm!"], "징글벨": ["ジングルベル", "Jingle Bells"], "반짝별": ["きらきらぼし", "Twinkle Star"], "비행기": ["ひこうき", "Airplane"], "박자 반짝:": ["リズム:", "Beats:"], "딸랑딸랑 종!": ["リンリン ベル！", "Ringing bell!"], "둥둥 북소리!": ["ドンドン たいこ！", "Booming drum!"], "반짝 실로폰!": ["キラキラ もっきん！", "Sparkly xylophone!"], "호호호 산타!": ["ホッホッホ サンタ！", "Ho ho ho, Santa!"], "비밀 열어보기!": ["ひみつを みる！", "Reveal the secret!"], "다음 궁금증": ["つぎの ふしぎ", "Next question"], "전체": ["すべて", "All"], "과일": ["くだもの", "Fruit"], "동물": ["どうぶつ", "Animals"], "빵집": ["パンやさん", "Bakery"], "탈것": ["のりもの", "Vehicles"], "날씨": ["てんき", "Weather"], "친구가 선물을 받았어요! 어떤 표정일까요?": ["プレゼントを もらったよ！どんな かおかな？", "A friend got a present! How might they feel?"], "장난감이 망가졌어요. 어떤 마음일까요?": ["おもちゃが こわれたよ。どんな きもちかな？", "A toy broke. How might they feel?"], "밤이 깊어 졸려요. 어떤 표정일까요?": ["よるに なって ねむいよ。どんな かおかな？", "It's late and they're sleepy. Which face?"], "누군가 소리를 크게 질러서 깜짝 놀랐어요!": ["おおきな おとに びっくりしたよ！", "A loud sound surprised them!"], "친구가 내 블록을 무너뜨려 속상하고 화가 났어요.": ["つみきを こわされて かなしくて おこったよ。", "Someone knocked down the blocks and they feel upset."], "엄마·아빠가 꼬옥 안아주셨어요! 어떤 기분일까요?": ["ママと パパが ぎゅっと してくれたよ！", "A parent gave a big hug! How might they feel?"], "맛있는 딸기 케이크를 한 입 먹었어요!": ["おいしい いちごケーキを ひとくち！", "A bite of delicious strawberry cake!"], "무릎을 쿵 부딪혀서 눈물이 났어요.": ["ひざを ぶつけて なみだが でたよ。", "They bumped their knee and cried."], "처음 보는 친구에게 인사하려니 조금 쑥스러워요.": ["はじめての ともだちに あいさつするのは てれるね。", "They feel shy greeting a new friend."], "어려운 퍼즐을 스스로 다 맞혔어요!": ["むずかしい パズルが ひとりで できたよ！", "They finished a tricky puzzle!"], "재미있는 산타 노래를 들으며 춤추고 있어요!": ["たのしい サンタの うたで おどっているよ！", "They're dancing to a fun song!"], "하늘에서 첫눈이 펑펑 내리는 걸 보고 있어요.": ["はつゆきが たくさん ふっているよ。", "They're watching the first snowfall."], "멍멍! 왈왈! 소리를 내는 친구는 누구일까?": ["ワンワン！ なくのは だれかな？", "Woof woof! Who makes this sound?"], "야옹~ 하고 우는 귀여운 친구는 누구일까?": ["ニャー！ なくのは だれかな？", "Meow! Who makes this sound?"], "삐약삐약! 노란 병아리 친구를 찾아줘!": ["ピヨピヨ！ きいろい ひよこを さがそう！", "Peep peep! Find the little yellow chick!"], "어흥~! 멋진 갈기를 가진 동물은 누구일까?": ["ガオー！ たてがみが あるのは だれ？", "Roar! Who has a mane?"], "개굴개굴! 연못에서 폴짝 뛰는 친구는?": ["ケロケロ！ いけで はねるのは だれ？", "Ribbit! Who hops by the pond?"], "음메~! 맛있는 우유를 주는 친구는 누구일까?": ["モー！ ミルクを くれるのは だれ？", "Moo! Who gives us milk?"], "꿀꿀! 분홍색 코가 귀여운 친구는?": ["ブーブー！ ピンクの はなの どうぶつは？", "Oink! Who has a pink snout?"], "꼬끼오~! 아침을 깨워주는 친구는?": ["コケコッコー！ あさに なくのは？", "Cock-a-doodle-doo! Who calls in the morning?"], "꽥꽥! 물 위를 동동 떠다니는 친구는?": ["ガーガー！ みずに うかぶのは？", "Quack! Who floats on water?"], "끼끼~! 바나나를 좋아하는 나무 친구는?": ["キーキー！ きのうえで あそぶのは？", "Ooh ooh! Who plays in trees?"], "밥 먹기 전에는 무엇을 해야 할까?": ["ごはんの まえに なにを する？", "What do we do before eating?"], "코~ 자기 전에는 무엇을 할까?": ["ねる まえに なにを する？", "What do we do before bed?"], "신나게 놀고 난 뒤에는 무엇을 할까?": ["あそんだ あとは なにを する？", "What do we do after playing?"], "밖에 놀러 나갈 때 비가 와요! 무엇을 챙길까?": ["そとに あめが ふっているよ！ なにを もつ？", "It's raining outside! What should we take?"], "재채기가 나올 것 같아요! 무엇을 대고 할까?": ["くしゃみが でそう！ なにで おおう？", "A sneeze is coming! How can we cover it?"], "아침에 일어나면 가장 먼저 뭐라고 할까?": ["あさ おきたら なんて いう？", "What can we say in the morning?"], "목을 말라요! 건강한 음료는 무엇일까?": ["のどが かわいたよ！ なにを のむ？", "I'm thirsty! What can I drink?"], "밖에서 들어오면 신발은 어디에 둘까?": ["おうちに かえったら くつは どうする？", "What do we do with shoes when we get home?"], "밤이 늦어 졸릴 때는 어디로 갈까?": ["よる ねむくなったら どこへ いく？", "Where do we go when sleepy at night?"], "친구에게 장난감을 빌렸을 때 어떻게 할까?": ["おもちゃを かりたら なんて いう？", "What can we say after borrowing a toy?"], "추운 겨울에 밖에 나갈 때는 무엇을 입을까?": ["さむい ふゆに そとへ いくとき なにを きる？", "What should we wear outside in cold winter?"], "쓰레기를 버릴 때는 어디에 쏙 넣을까?": ["ごみは どこに すてる？", "Where does rubbish go?"], "오늘의 15분 놀이 완료!": ["きょうの 15ふん おしまい！", "Today's 15 minutes are done!"], "눈을 반짝 쉬게 해줄 시간이에요. 물 한 모금 마시고 꼬옥 안아주세요! 내일 또 만나자": ["おめめを やすめて おみずを のもう。 また あした！", "Rest your eyes and have some water. See you tomorrow!"], "알겠어요, 내일 만나요!": ["また あした！", "See you tomorrow!"], "다음 놀이 고르기": ["ホームへ", "Back home"], "나의 반짝 스티커북": ["わたしの シールブック", "My sticker book"], "나의 첫 상상여행": ["はじめての そうぞうりょこう", "My dream trip"], "정답도 점수도 없어요! 가보고 싶은 도시를 골라볼까요?": ["せいかいも てんすうも ないよ！ まちを えらぼう！", "No scores or wrong answers! Pick a city."], "홈으로 돌아가기": ["ホームへ もどる", "Back home"]};
 const CX_WORDS={"우유": ["ぎゅうにゅう", "milk"], "딸기": ["いちご", "strawberry"], "빵": ["パン", "bread"], "사과": ["りんご", "apple"], "바나나": ["バナナ", "banana"], "달걀": ["たまご", "egg"], "치즈": ["チーズ", "cheese"], "당근": ["にんじん", "carrot"], "토마토": ["トマト", "tomato"], "포도": ["ぶどう", "grapes"], "멜론": ["メロン", "melon"], "귤": ["みかん", "orange"], "주먹밥": ["おにぎり", "rice ball"], "주스": ["ジュース", "juice"], "아이스크림": ["アイス", "ice cream"], "크루아상": ["クロワッサン", "croissant"], "컵케이크": ["カップケーキ", "cupcake"], "도넛": ["ドーナツ", "donut"], "식빵": ["しょくパン", "bread"], "바게트": ["バゲット", "baguette"], "프레첼": ["プレッツェル", "pretzel"], "딸기 케이크": ["いちごケーキ", "strawberry cake"], "팬케이크": ["パンケーキ", "pancake"], "쿠키": ["クッキー", "cookie"], "베이글": ["ベーグル", "bagel"], "토끼": ["うさぎ", "rabbit"], "강아지": ["いぬ", "dog"], "고양이": ["ねこ", "cat"], "곰": ["くま", "bear"], "판다": ["パンダ", "panda"], "사자": ["ライオン", "lion"], "개구리": ["かえる", "frog"], "병아리": ["ひよこ", "chick"], "여우": ["きつね", "fox"], "코알라": ["コアラ", "koala"], "돼지": ["ぶた", "pig"], "원숭이": ["さる", "monkey"], "크다": ["おおきい", "big"], "작다": ["ちいさい", "small"], "낮": ["ひる", "day"], "밤": ["よる", "night"], "뜨겁다": ["あつい", "hot"], "차갑다": ["つめたい", "cold"], "빠르다": ["はやい", "fast"], "느리다": ["おそい", "slow"], "길다": ["ながい", "long"], "짧다": ["みじかい", "short"], "높다": ["たかい", "high"], "낮다": ["ひくい", "low"], "많다": ["おおい", "many"], "적다": ["すくない", "few"], "무겁다": ["おもい", "heavy"], "가볍다": ["かるい", "light"], "밝다": ["あかるい", "bright"], "어둡다": ["くらい", "dark"], "열다": ["あける", "open"], "닫다": ["しめる", "close"], "올라가다": ["のぼる", "go up"], "내려가다": ["おりる", "go down"], "기쁘다": ["うれしい", "happy"], "슬프다": ["かなしい", "sad"], "시끄럽다": ["うるさい", "loud"], "조용하다": ["しずか", "quiet"], "앞": ["まえ", "front"], "뒤": ["うしろ", "back"], "젖다": ["ぬれる", "wet"], "마르다": ["かわく", "dry"], "시작": ["はじめ", "start"], "끝": ["おわり", "end"], "빨강": ["あか", "red"], "별": ["ほし", "star"], "버스": ["バス", "bus"], "꽃": ["はな", "flower"], "기차": ["でんしゃ", "train"], "구름": ["くも", "cloud"], "모자": ["ぼうし", "hat"], "비행기": ["ひこうき", "plane"], "하트": ["ハート", "heart"], "의자": ["いす", "chair"], "나비": ["ちょうちょ", "butterfly"], "양말": ["くつした", "socks"], "사탕": ["あめ", "candy"], "시계": ["とけい", "clock"], "수박": ["すいか", "watermelon"], "책": ["ほん", "book"], "드럼": ["ドラム", "drum"], "케이크": ["ケーキ", "cake"], "컵": ["コップ", "cup"], "우산": ["かさ", "umbrella"], "풍선": ["ふうせん", "balloon"], "신발": ["くつ", "shoes"], "빨간색": ["あか", "red"], "노란색": ["きいろ", "yellow"], "초록색": ["みどり", "green"], "파란색": ["あお", "blue"], "보라색": ["むらさき", "purple"], "주황색": ["オレンジ", "orange"], "김밥": ["キンパ", "gimbap"], "오니기리": ["おにぎり", "onigiri"], "한복": ["ハンボク", "hanbok"], "유카타": ["ゆかた", "yukata"], "떡국": ["トックク", "rice cake soup"], "당고": ["おだんご", "dango"], "세종대왕님": ["セジョンおう", "King Sejong"], "벚꽃": ["さくら", "cherry blossoms"], "반갑게 인사하기": ["あいさつ", "greeting"], "호떡": ["ホットク", "hotteok"], "피자": ["ピザ", "pizza"], "햄버거": ["ハンバーガー", "hamburger"], "장화": ["ながぐつ", "boots"], "야구 모자": ["ぼうし", "baseball cap"], "겨울 장갑": ["てぶくろ", "gloves"], "수영 안경": ["ゴーグル", "goggles"], "막대사탕": ["キャンディ", "lollipop"], "타코": ["タコス", "taco"], "공룡": ["きょうりゅう", "dinosaur"], "로봇": ["ロボット", "robot"], "선인장": ["サボテン", "cactus"], "단풍": ["もみじ", "maple leaves"], "화내기": ["おこる", "getting angry"], "도망가기": ["にげる", "running away"], "얼음 조각": ["こおり", "ice"], "오이": ["きゅうり", "cucumber"]};
 function cxLang(){return ['ko','ja','en'].includes(APP_STATE.settings.default_lang)?APP_STATE.settings.default_lang:'ko'}
@@ -19734,10 +19816,13 @@ const ID='cx.fire-rescue',SCHEMA=1,$=id=>document.getElementById(id),T=(...a)=>t
 const name=()=>T('반짝 소방대','きらきら しょうぼうたい','Sparkle Fire Crew');
 const missions=[
  {icon:'🏠',name:['작은 집','ちいさな おうち','Little house'],spots:[[53,47],[79,47],[66,19],[34,42]],initial:2,spreadEvery:7,growth:.12},
- {icon:'🌳',name:['마을 정원','むらの にわ','Village garden'],spots:[[30,48],[57,58],[85,48],[43,24],[74,24]],initial:3,spreadEvery:5.5,growth:.17}
+ {icon:'🌳',name:['마을 정원','むらの にわ','Village garden'],spots:[[30,48],[57,58],[85,48],[43,24],[74,24]],initial:3,spreadEvery:5.5,growth:.17},
+ {icon:'🏘️',name:['마을 광장','むらの ひろば','Village square'],spots:[[27,36],[49,27],[73,42],[83,19],[43,51]],initial:3,spreadEvery:7,growth:.10}
 ];
 const guide={
  call:['장난감 마을 소방대 놀이야. 진짜 불은 어른에게 알리고 안전한 곳으로 가요. 띠리링! 가상 전화를 받아 볼까?','おもちゃの まちの しょうぼうたいごっこだよ。ほんとうの ひは おとなに しらせて あんぜんな ところへ。りんりん！ごっこの でんわに でよう。','Let’s play fire crew in our toy village. For real fire, tell a grown-up and move somewhere safe. Ring ring! Answer the pretend call.'],
+ radio:['','', ''],
+ relocate:['좋아! 옆 구역으로 이동해요!','やったね！となりの ばしょへ いこう！','Great! On to the next block!'],
  choose:['어디로 출동할까?','どこへ しゅつどうする？','Where shall we go?'],
  drive:['소방차에 타고 출동! 출발 버튼을 눌러요.','しょうぼうしゃで しゅつどう！ボタンを おしてね。','Hop in the fire engine! Tap to go.'],
  arrived:['왼쪽 방향키로 조준하고 오른쪽 물 버튼을 꾹 눌러요!','ひだりの ボタンで ねらって、みぎの みずボタンを ながおし！','Aim with the left arrows and hold the water button on the right!'],
@@ -19748,18 +19833,25 @@ const guide={
 const node=(tag,cl,txt)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt!=null)e.textContent=txt;return e};
 function button(txt,fn,cl='frBtn'){const b=node('button',cl,txt);b.type='button';b.addEventListener('click',fn);return b}
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-function state(){return {phase:'call',mission:0,drive:0,fire:[],aim:{x:45,y:65},spread:0,cleared:0,message:'call',done:false,started:0,lastTime:0,elapsed:0}}
-function beginHose(s){const m=missions[s.mission];s.fire=m.spots.map((p,i)=>({x:p[0],y:p[1],heat:i<m.initial?1:0,status:i<m.initial?'burning':'dormant',dry:0}));s.aim={x:45,y:66};s.spread=0;s.cleared=0;s.phase='hose';s.message='arrived'}
+function state(){return {phase:'call',mission:0,route:[0,1,2],zone:0,drive:0,fire:[],aim:{x:45,y:65},spread:0,cleared:0,aidStage:0,aidOpen:false,radioStatus:'idle',message:'call',done:false,started:0,lastTime:0,elapsed:0}}
+function beginHose(s){const m=missions[s.mission];s.fire=m.spots.map((p,i)=>({x:p[0],y:p[1],heat:i<m.initial?1:0,status:i<m.initial?'burning':'dormant',dry:0}));s.aim={x:45,y:66};s.spread=0;s.aidStage=0;s.aidOpen=false;s.phase='hose';s.message='arrived'}
 function transition(s,event,value){
  if(s.done)return false;
- if(s.phase==='call'&&event==='answer'){s.phase='choose';s.message='choose';return true}
- if(s.phase==='choose'&&event==='select'&&Number.isInteger(value)&&missions[value]){s.mission=value;s.phase='drive';s.message='drive';return true}
+ if(s.phase==='call'&&event==='answer'){s.phase='radio';s.message='radio';return true}
+ if(s.phase==='radio'&&(event==='reply'||event==='skip')){s.phase='drive';s.message='drive';return true}
+ if(s.phase==='relocate'&&event==='next'){s.zone++;s.mission=s.route[s.zone];beginHose(s);return true}
+ if(s.phase==='hose'&&event==='aid'&&s.aidStage===1){s.aidOpen=true;return true}
+ if(s.phase==='hose'&&event==='ambulance'&&s.aidOpen&&s.aidStage===1){s.aidStage=2;return true}
+ if(s.phase==='hose'&&event==='bandage'&&s.aidOpen&&s.aidStage===2){s.aidStage=3;return true}
+ if(s.phase==='hose'&&event==='comfort'&&s.aidOpen&&s.aidStage===3){s.aidStage=4;s.aidOpen=false;finishZone(s);return true}
+ if(s.phase==='hose'&&event==='closeAid'&&s.aidOpen){s.aidOpen=false;return true}
  if(s.phase==='drive'&&event==='go'){s.drive++;if(s.drive===3)beginHose(s);return true}
  return false
 }
 // Deterministic real-time fictional game model. dt in seconds; no wall-clock growth between frames.
+function finishZone(s){if(s.phase==='hose'&&s.aidStage===4&&!s.fire.some(f=>f.status==='burning')){s.phase=s.zone<s.route.length-1?'relocate':'complete';s.message=s.phase==='relocate'?'relocate':'complete'}}
 function tickModel(s,input,dt){
- if(s.done||s.phase!=='hose'||!Number.isFinite(dt)||dt<=0)return {hit:-1,newFire:false,cleared:false};
+ if(s.done||s.phase!=='hose'||s.aidOpen||!Number.isFinite(dt)||dt<=0)return {hit:-1,newFire:false,cleared:false};
  dt=Math.min(.1,dt);
  const dx=clamp(Number(input?.dx)||0,-1,1),dy=clamp(Number(input?.dy)||0,-1,1),mag=Math.hypot(dx,dy)||1;
  s.aim.x=clamp(s.aim.x+dx/mag*38*dt,5,95);s.aim.y=clamp(s.aim.y+dy/mag*45*dt,8,91);
@@ -19768,84 +19860,125 @@ function tickModel(s,input,dt){
  const m=missions[s.mission];
  s.fire.forEach((f,i)=>{
   if(f.status!=='burning')return;
-  if(i===hit){f.dry=0;f.heat=Math.max(0,f.heat-dt*.76);if(f.heat<=.0001){f.heat=0;f.status='out';s.cleared++;cleared=true}}
+  if(i===hit){f.dry=0;f.heat=Math.max(0,f.heat-dt*.76);if(f.heat<=.0001){f.heat=0;f.status='out';s.cleared++;cleared=true;if(s.aidStage===0)s.aidStage=1}}
   else {f.dry+=dt;if(f.dry>.65)f.heat=Math.min(1,f.heat+m.growth*dt)}
  });
- if(!s.fire.some(f=>f.status==='burning')){s.phase='complete';s.message='complete';return {hit,newFire,cleared}}
+ if(!s.fire.some(f=>f.status==='burning')){finishZone(s);return {hit,newFire,cleared}}
  // Bounded spread: previously dormant locations may ignite, but cleared locations stay extinguished.
  s.spread+=dt;
  if(s.spread>=m.spreadEvery){s.spread=0;const f=s.fire.find(f=>f.status==='dormant');if(f){f.status='burning';f.heat=.62;f.dry=0;newFire=true}}
  return {hit,newFire,cleared}
 }
-let S=state(),epoch=0,timer=0,frameTimer=0,frameAt=0,initialized=false,refs=null;
+let S=state(),epoch=0,timer=0,frameTimer=0,frameAt=0,initialized=false,refs=null,moveTimer=0,recognition=null,listenTimer=0;
 let inputFocused=true;
 const pointers=new Map(),keys=new Set();
 function clearInput(){pointers.clear();keys.clear()}
 function currentInput(){const a=new Set([...pointers.values(),...keys]);return {dx:Number(a.has('right'))-Number(a.has('left')),dy:Number(a.has('down'))-Number(a.has('up')),spray:a.has('spray')}}
 function stopFrames(){clearInterval(frameTimer);frameTimer=0;frameAt=0;refs=null;clearInput()}
-function startFrames(){if(frameTimer)return;frameAt=Date.now();frameTimer=setInterval(()=>{if(!active()||S.done||S.phase!=='hose'||document.hidden||!inputFocused){frameAt=Date.now();clearInput();return}const now=Date.now(),dt=Math.min(.1,Math.max(0,(now-frameAt)/1000));frameAt=now;const input=currentInput(),result=tickModel(S,input,dt);paintHose(input,result);if(S.phase==='complete'){stopFrames();render();say()}},40)}
-function text(){return T(...guide[S.message])}
+function startFrames(){if(frameTimer)return;frameAt=Date.now();frameTimer=setInterval(()=>{if(!active()||S.done||S.phase!=='hose'||S.aidOpen||document.hidden||!inputFocused){frameAt=Date.now();clearInput();return}const now=Date.now(),dt=Math.min(.1,Math.max(0,(now-frameAt)/1000));frameAt=now;const input=currentInput(),result=tickModel(S,input,dt);paintHose(input,result);if(S.phase!=='hose'){stopFrames();render();say();scheduleMove()}},40)}
+function caller(){const n=missions[S.mission].name;return T('여보세요? '+n[0]+'에 장난감 불이 났어요! 도와주세요!','もしもし？'+n[1]+'で おもちゃの ひが でたよ！たすけて！','Hello? There is a pretend fire at the '+n[2].toLowerCase()+'! Please help!')}
+function replyText(){return T('알았어요! 곧바로 출동할게요!','わかりました！すぐ しゅつどうします！','Okay! We are on our way!')}
+function text(){return S.phase==='radio'?caller():T(...guide[S.message])}
+function matchesReply(t,l){const x=String(t||'').toLowerCase().replace(/[\s。、!?！？.,]/g,'');return l==='ja'?/わか(った|りました|りましたよ)|分か(った|りました)|出動|しゅつどう|すぐいく|すぐ行く/.test(x):l==='en'?/okay|ok|onmyway|onourway|coming|wewillhelp|dispatch|gotit/.test(x):/알았|알겠|출동|갈게|갈께|도와줄/.test(x)}
+function cancelRadio(){clearTimeout(listenTimer);listenTimer=0;if(recognition){const r=recognition;recognition=null;try{r.abort()}catch(_){}}}
+function scheduleMove(){clearTimeout(moveTimer);moveTimer=0;if(S.phase!=='relocate')return;const s=S;moveTimer=setTimeout(()=>{if(active()&&S===s&&S.phase==='relocate')go('next')},1800)}
+function radioSay(t){try{if(typeof speakText_==='function')speakText_(t,cxLang())}catch(_){}}
+async function speakReply(e,feedback,done,buttonEl){
+ if(e!==epoch||!active()||S.phase!=='radio'||S.radioStatus==='checking'||S.radioStatus==='listening')return;
+ const st=S,valid=()=>S===st&&e===epoch&&active()&&S.phase==='radio';const lang=typeof cxLang==='function'?cxLang():'ko',code=lang==='ja'?'ja-JP':lang==='en'?'en-US':'ko-KR';
+ const C=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const fallback=()=>{if(!valid())return;cancelRadio();S.radioStatus='practice';feedback.textContent=T('따라 말한 뒤 아래 버튼을 눌러요. 음성은 확인하지 않아요.','まねして いったら ボタンを おしてね。おとは かくにんしないよ。','Say the reply, then tap below. Your voice is not checked.');done.hidden=false;buttonEl.disabled=false;radioSay(replyText())};
+ S.radioStatus='checking';buttonEl.disabled=true;feedback.textContent=T('말하기 준비 중…','おはなしの じゅんび…','Getting ready…');
+ // Only on-device recognition with an already installed language pack; never use cloud recognition.
+ if(!C||typeof C.available!=='function'){fallback();return}
+ listenTimer=setTimeout(fallback,4500);
+ try{const available=await C.available({langs:[code],processLocally:true});if(!valid()||S.radioStatus!=='checking')return;clearTimeout(listenTimer);if(available!=='available'){fallback();return}
+ const r=new C();if(!('processLocally' in r)){fallback();return}r.processLocally=true;r.lang=code;r.continuous=false;r.interimResults=false;
+ if(typeof cxStopAudio_==='function')cxStopAudio_();recognition=r;S.radioStatus='listening';feedback.textContent=T('🎙️ 지금 말해 보세요!','🎙️ いま いってみよう！','🎙️ Speak now!');
+ r.onresult=ev=>{if(!valid()||recognition!==r)return;const t=ev.results?.[0]?.[0]?.transcript||'';cancelRadio();if(matchesReply(t,lang)){go('reply')}else{S.radioStatus='idle';feedback.textContent=T('좋아! 한 번 더 말해 볼까?','いいね！もういちど いってみよう！','Nice try! Let’s say it once more!');buttonEl.disabled=false;radioSay(replyText())}};
+ r.onerror=()=>{if(valid()&&recognition===r)fallback()};r.onend=()=>{if(valid()&&recognition===r)fallback()};r.start();listenTimer=setTimeout(()=>{if(valid())fallback()},10000);
+ }catch(_){fallback()}
+}
+
 function say(){try{if(typeof speakText_==='function')speakText_(text(),cxLang())}catch(_){}}
 function active(){return !!$('cxFireView')?.classList.contains('active')}
-function stop(){clearInterval(timer);timer=0;stopFrames()}
+function stop(){clearInterval(timer);timer=0;clearTimeout(moveTimer);moveTimer=0;cancelRadio();stopFrames()}
 function account(){if(S.started&&S.lastTime){const now=Date.now();if(!document.hidden)S.elapsed+=Math.max(0,Math.min(2,(now-S.lastTime)/1000));S.lastTime=now}}
 function recordExit(){stop();if(S.started&&!S.done){account();try{addLocalDailySeconds_(S.elapsed)}catch(_){}S.done=true}S.started=0;epoch++}
 function limit(extra=0){const why=typeof cxLimitReason_==='function'?cxLimitReason_(extra):'';if(!why)return false;try{cxRenderRest(why)}catch(_){}if($('restStopModal'))$('restStopModal').hidden=false;return true}
 function exit(){recordExit();APP_STATE.activeGame=null;showView_('homeView');renderHome_()}
-function start(){if(limit())return;recordExit();S=state();APP_STATE.activeGame=null;showView_('cxFireView');S.started=S.lastTime=Date.now();timer=setInterval(()=>{if(!active()||S.done)return;account();if(limit(S.elapsed/60))exit()},1000);render();say()}
+function start(){if(limit())return;recordExit();S=state();S.mission=Math.random()<.5?0:1;S.route=[S.mission,1-S.mission,2];APP_STATE.activeGame=null;showView_('cxFireView');S.started=S.lastTime=Date.now();timer=setInterval(()=>{if(!active()||S.done)return;account();if(limit(S.elapsed/60))exit()},1000);render();say()}
 function updateBanner(){const home=$('cxFireHome');home.querySelector('strong').textContent=name();home.querySelector('small').textContent=T('전화 받고 소방차로 출동해요','でんわを うけて しゅつどう！','Answer the call and drive out!');home.setAttribute('aria-label',name());$('cxFireTitle').textContent=name();$('cxFireBack').textContent=T('🏠 홈','🏠 ホーム','🏠 Home')}
-function finish(){if(!active()||S.done||S.phase!=='complete')return;account();S.done=true;stop();const praise=T('끝까지 물을 뿌려서 마을을 도왔네!','さいごまで おみずを かけて まちを たすけたね！','You sprayed all the pretend flames and helped the village!');
+function finish(){if(!active()||S.done||S.phase!=='complete')return;account();S.done=true;stop();try{if(window.CX_MARIO_TICKETS)window.CX_MARIO_TICKETS.add(1)}catch(_){}const praise=T('끝까지 물을 뿌려서 마을을 도왔네!','さいごまで おみずを かけて まちを たすけたね！','You sprayed all the pretend flames and helped the village!');
  APP_STATE.activeGame={id:ID,name:name(),area:T('직업 체험','おしごと','Role play'),level:1,stars:2,praise};APP_STATE.currentLevel=1;APP_STATE.correctCount=S.cleared;APP_STATE.gameStartTime=Date.now()-Math.max(1000,Math.round(S.elapsed*1000));APP_STATE._cxAccountAt=null;APP_STATE._finishing=false;finishActiveGame_();if($('rewardTitle'))$('rewardTitle').textContent=praise;const row=$('rewardActionRow_122612');if(row)row.replaceChildren(button(T('🚒 다시 출동','🚒 もういちど','🚒 Play again'),()=>{$('rewardModal').hidden=true;start()},'primary-big-btn'))}
-function go(event,value){if(!active()||S.done)return;if(transition(S,event,value)){render();say()}}
+function go(event,value){if(!active()||S.done)return;const before=S.phase;if(transition(S,event,value)){if(before==='radio'&&S.phase!=='radio')cancelRadio();if(before==='hose'&&S.phase!=='hose')stopFrames();render();if(event==='ambulance')radioSay(T('구급차가 도착했어요! 장난감 반창고를 건네줘요.','きゅうきゅうしゃが きたよ！おもちゃの ばんそうこうを わたしてね。','The ambulance is here! Give the pretend bandage to the medic.'));else if(event==='bandage')radioSay(T('잘했어요! 이제 친구를 안심시켜 줘요.','よくできたね！ともだちを あんしんさせてね。','Well done! Now comfort our friend.'));else if(event==='comfort'&&S.phase==='hose')radioSay(T('구급대원이 돌봐줬어요! 이제 다시 불을 꺼볼까?','きゅうきゅうたいが おせわしたよ！つぎは ひを けそう！','The medics helped! Let’s return to the flames.'));else say();scheduleMove()}}
 function render(){
- const root=$('cxFireContent');clearInput();refs=null;root.replaceChildren();updateBanner();const e=++epoch;
+ const root=$('cxFireContent');clearInput();refs=null;cancelRadio();root.replaceChildren();updateBanner();const e=++epoch;
  const guard=fn=>()=>{if(e===epoch&&active()&&!S.done)fn()};
- const step=S.phase==='call'||S.phase==='choose'?0:S.phase==='drive'?1:S.phase==='hose'?2:3;
+ const step=S.phase==='call'||S.phase==='radio'?0:S.phase==='drive'?1:(S.phase==='hose'||S.phase==='relocate')?2:3;
  const progress=node('div','frProgress');progress.setAttribute('role','list');progress.setAttribute('aria-label',T('소방대 놀이 진행','しょうぼうたいごっこの ながれ','Fire crew play progress'));const stepNames=[['신고','つうほう','Call'],['출동','しゅつどう','Drive'],['물 뿌리기','みず','Spray'],['완료','おしまい','Done']];['☎️','🚒','💧','⭐'].forEach((icon,i)=>{const p=node('span','frStep'+(i===step?' current':i<step?' done':''));p.setAttribute('role','listitem');p.setAttribute('aria-label',T(...stepNames[i])+' · '+T(i<step?'마쳤어요':i===step?'지금 하는 놀이':'다음 놀이',i<step?'おわったよ':i===step?'いまの あそび':'つぎの あそび',i<step?'Finished':i===step?'Current play':'Coming next'));const pi=node('span','frStepIcon',i<step?'✓':icon);pi.setAttribute('aria-hidden','true');p.append(pi);if(i===step){p.setAttribute('aria-current','step');p.append(node('span','frStepName',T(...stepNames[i])))}progress.append(p)});root.append(progress);
  const status=node('div','frStatus');const line=node('strong','frSpeech',text());line.setAttribute('aria-live','polite');status.append(line,button('🔊',guard(say),'frListen'));status.lastChild.setAttribute('aria-label',T('다시 듣기','もういちど きく','Listen again'));root.append(status);
- const scene=node('div','frScene');scene.setAttribute('data-phase',S.phase);root.append(scene);
+ const scene=node('div','frScene');scene.setAttribute('data-phase',S.phase);scene.setAttribute('data-zone',String(S.mission));root.append(scene);
  if(S.phase==='call'){scene.append(node('div','frStation','🚨'));const phone=button('☎️',guard(()=>go('answer')),'frPhone');phone.setAttribute('aria-label',T('전화 받기','でんわに でる','Answer call'));scene.append(phone);root.append(button(T('☎️ 전화 받기','☎️ でんわに でる','☎️ Answer call'),guard(()=>go('answer')),'frPrimary'))}
- else if(S.phase==='choose'){const cards=node('div','frCards');missions.forEach((m,i)=>{const b=button('',guard(()=>go('select',i)),'frCard');b.append(node('span','frMissionArt frMissionArt'+i),node('span','frMissionLabel',m.icon+' '+T(...m.name)));cards.append(b)});scene.append(cards)}
+ else if(S.phase==='radio'){
+  S.radioStatus='idle';const panel=node('div','frRadioPanel');panel.append(node('div','frRadioAvatar','☎️'),node('strong','frRadioCaller',caller()),node('div','frRadioReply',replyText()));
+  const feedback=node('div','frRadioFeedback',T('말하기 버튼을 누르고 대답해 봐요!','おはなし ボタンを おして こたえよう！','Tap the talk button and reply!'));feedback.setAttribute('aria-live','polite');
+  const done=button(T('✓ 말했어요','✓ いったよ','✓ I said it'),guard(()=>go('reply')),'frRadioDone');done.hidden=true;
+  const talk=button(T('🎙️ 말하기','🎙️ おはなし','🎙️ Talk'),()=>speakReply(e,feedback,done,talk),'frRadioTalk');
+  panel.append(feedback,talk,done,button(T('건너뛰기 ›','スキップ ›','Skip ›'),guard(()=>go('skip')),'frRadioSkip'));scene.append(panel)
+ }
  else if(S.phase==='drive'){const truck=node('div','frTruck'+(S.drive?' frDriving':''),'🚒');truck.style.left=(17+S.drive*27)+'%';scene.append(node('div','frDestination',missions[S.mission].icon),truck);const road=node('div','frRoad');for(let i=0;i<3;i++)road.append(node('span','frRoadDot'+(i<S.drive?' reached':''),i<S.drive?'✓':'•'));road.append(node('span','frRoadEnd',missions[S.mission].icon));root.append(road,button(S.drive?T('🚒 앞으로!','🚒 すすもう！','🚒 Keep going!'):T('🚒 출발!','🚒 しゅっぱつ！','🚒 Go!'),guard(()=>go('go')),'frPrimary'))}
  else if(S.phase==='hose'){buildHose(scene,root,e);startFrames()}
+ else if(S.phase==='relocate'){scene.append(node('div','frTravelBanner','✓ '+T(...missions[S.mission].name)+' · '+T('안전!','あんぜん！','Safe!')),node('span','frTruck frRelocateTruck','🚒'),node('div','frTravelNext',missions[S.route[S.zone+1]].icon+' '+T(...missions[S.route[S.zone+1]].name)+' →'));root.append(button(T('🚒 다음 구역','🚒 つぎの ばしょ','🚒 Next block'),guard(()=>go('next')),'frPrimary'))}
  else if(S.phase==='complete'){scene.append(node('span','frTruck frParked','🚒'));S.fire.filter(f=>f.status==='out').forEach(f=>{const mark=node('span','frOut','✨');mark.style.left=f.x+'%';mark.style.top=f.y+'%';scene.append(mark)});scene.append(node('div','frCheer','🐻 🐰 💛'));root.append(button(T('⭐ 임무 완료','⭐ おしまい','⭐ Finish mission'),guard(finish),'frPrimary'))}
 }
 function pressControl(b,action,e){
- b.addEventListener('pointerdown',ev=>{if(e!==epoch||!active()||S.phase!=='hose'||S.done)return;ev.preventDefault();pointers.set(ev.pointerId,action);try{b.setPointerCapture(ev.pointerId)}catch(_){}});
- const release=ev=>{pointers.delete(ev.pointerId)};
+ b.addEventListener('pointerdown',ev=>{if(e!==epoch||!active()||document.hidden||!inputFocused||S.aidOpen||S.phase!=='hose'||S.done||(ev.pointerType==='mouse'&&ev.button!==0))return;ev.preventDefault();pointers.set(ev.pointerId,action);try{b.setPointerCapture(ev.pointerId)}catch(_){}});
+ const release=ev=>{if(e===epoch)pointers.delete(ev.pointerId)};
  for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,release);
 }
 function buildHose(scene,root,e){
- scene.append(node('span','frTruck frParked','🚒'));scene.setAttribute('aria-label',T('장난감 마을 조준 화면','おもちゃの まちの あそびば','Toy village aiming scene'));
+ scene.append(node('span','frTruck frParked','🚒'));const crew=node('div','frCrew');crew.append(node('span','frCrewMember frCrewA','👩‍🚒'),node('span','frCrewMember frCrewB','👨‍🚒'),node('span','frCrewMember frCrewC','👩‍🚒'));scene.append(crew);scene.setAttribute('aria-label',T('장난감 마을 조준 화면','おもちゃの まちの あそびば','Toy village aiming scene'));
  const targets=S.fire.map((f,i)=>{const el=node('div','frLiveFire');el.style.left=f.x+'%';el.style.top=f.y+'%';el.setAttribute('data-target',String(i));el.setAttribute('aria-hidden','true');
  const art=node('span','frLiveFlame','🔥'),bar=node('span','frHeatBar'),fill=node('span','frHeatFill');bar.append(fill);el.append(art,bar);scene.append(el);return {el,art,fill}});
  const beam=node('span','frContinuousBeam'),reticle=node('span','frReticle','⊕'),splash=node('span','frContinuousSplash','💦');
  beam.setAttribute('aria-hidden','true');reticle.setAttribute('aria-hidden','true');splash.setAttribute('aria-hidden','true');scene.append(beam,splash,reticle);
  const hud=node('div','frLiveHud'),left=node('span','frLiveCounter'),info=node('span','frLiveHint');hud.append(left,info);root.append(hud);
+ const zoneHud=node('div','frZoneHud');zoneHud.append(node('span','frZoneName',missions[S.mission].icon+' '+T(...missions[S.mission].name)),node('span','frZoneCount','🚒 '+(S.zone+1)+' / '+S.route.length),node('span','frZoneFire','🔥 '+S.fire.filter(f=>f.status==='burning').length));scene.append(zoneHud);
+ const zoneFire=zoneHud.lastChild;scene.append(node('span','frRotateHint',T('↻ 가로로 돌려 넓게 보기','↻ よこにして あそぼう','↻ Turn sideways for a wider view')));
+ const aidBtn=button(T('🚑 친구 도와줘','🚑 たすけて','🚑 Help friend'),()=>{if(e===epoch)go('aid')},'frAidBtn');aidBtn.hidden=S.aidStage!==1;scene.append(aidBtn);
+ const animal=node('span','frAidAnimal',['🐰','🐱','🐶'][S.zone]);animal.hidden=S.aidStage!==1&&S.aidStage!==2;scene.append(animal);
+ if(S.aidOpen){const panel=node('div','frAidPanel');panel.append(node('div','frAidArt',S.aidStage===1?'🐾 '+animal.textContent:S.aidStage===2?'🚑 🩹 '+animal.textContent:'💗 '+animal.textContent),node('strong','',S.aidStage===1?T('친구가 아파요. 구급차를 불러요!','ともだちが いたいよ。きゅうきゅうしゃを よぼう！','Our friend is hurt. Call the ambulance!'):S.aidStage===2?T('구급대원에게 장난감 반창고를 건네줘요!','きゅうきゅうたいに おもちゃの ばんそうこうを わたしてね！','Give the pretend bandage to the medic!'):T('구급대원이 돌봐주고 있어요. 친구를 안심시켜 줘요!','きゅうきゅうたいが おせわしているよ。あんしんさせてね！','The medics are helping. Comfort our friend!')),button(S.aidStage===1?T('🚑 구급차 부르기','🚑 きゅうきゅうしゃ','🚑 Call ambulance'):S.aidStage===2?T('🩹 반창고 건네기','🩹 ばんそうこう','🩹 Give bandage'):T('💗 괜찮아, 친구야!','💗 だいじょうぶ！','💗 You’re safe, friend!'),()=>{if(e===epoch)go(S.aidStage===1?'ambulance':S.aidStage===2?'bandage':'comfort')},'frAidAction'));scene.append(panel)}
+ if(S.aidStage>=2){const amb=node('span','frAmbulance','🚑');scene.append(amb)}
+
  const controls=node('div','frControls'),pad=node('div','frDpad');pad.setAttribute('role','group');pad.setAttribute('aria-label',T('조준 방향','ねらう ほうこう','Aim direction'));
  const dirs=[['up','▲',T('위','うえ','Up')],['left','◀',T('왼쪽','ひだり','Left')],['right','▶',T('오른쪽','みぎ','Right')],['down','▼',T('아래','した','Down')]],buttons={};
  dirs.forEach(([id,icon,label])=>{const b=node('button','frDir frDir-'+id,icon);b.type='button';b.setAttribute('aria-label',label);b.setAttribute('data-control',id);pressControl(b,id,e);buttons[id]=b;pad.append(b)});
  const center=node('span','frPadCenter','⊕');pad.append(center);controls.append(pad);
  const water=node('button','frSprayHold');water.type='button';water.setAttribute('data-control','spray');water.setAttribute('aria-label',T('길게 눌러 물 뿌리기','ながく おして みずを かける','Hold to spray water'));water.append(node('span','frSprayIcon','💦'),node('strong','frSprayLabel',T('물 뿌리기','みずを かける','Spray water')),node('small','frHoldHint',T('꾹 누르기','ながおし','Hold')));pressControl(water,'spray',e);buttons.spray=water;controls.append(water);root.append(controls);
  // Optional direct aiming by touch or mouse; never sprays without the dedicated hold control.
- const aim=ev=>{if(e!==epoch||S.phase!=='hose')return;const r=scene.getBoundingClientRect();if(r.width&&r.height){S.aim.x=clamp((ev.clientX-r.left)/r.width*100,5,95);S.aim.y=clamp((ev.clientY-r.top)/r.height*100,8,91)}};
- scene.addEventListener('pointerdown',ev=>{ev.preventDefault();try{scene.setPointerCapture(ev.pointerId)}catch(_){}aim(ev)});
- scene.addEventListener('pointermove',ev=>{if(ev.buttons||ev.pointerType==='touch'&&scene.hasPointerCapture?.(ev.pointerId))aim(ev)});
- refs={targets,beam,reticle,splash,left,info,buttons};paintHose(currentInput(),{hit:-1})
+ const aim=ev=>{if(e!==epoch||!active()||S.done||S.aidOpen||document.hidden||!inputFocused||(ev.pointerType==='mouse'&&ev.button>0)||S.phase!=='hose')return;const r=scene.getBoundingClientRect();if(r.width&&r.height){S.aim.x=clamp((ev.clientX-r.left)/r.width*100,5,95);S.aim.y=clamp((ev.clientY-r.top)/r.height*100,8,91)}};
+ scene.addEventListener('pointerdown',ev=>{if(ev.target?.closest?.('button,.frAidPanel')||S.aidOpen)return;ev.preventDefault();try{scene.setPointerCapture(ev.pointerId)}catch(_){}aim(ev)});
+ scene.addEventListener('pointermove',ev=>{if(!ev.target?.closest?.('button,.frAidPanel')&&(ev.buttons||ev.pointerType==='touch'&&scene.hasPointerCapture?.(ev.pointerId)))aim(ev)});
+ refs={targets,beam,reticle,splash,left,info,buttons,zoneFire,aidBtn,animal};paintHose(currentInput(),{hit:-1})
 }
-function paintHose(input,result){if(!refs)return;const {targets,beam,reticle,splash,left,info,buttons}=refs;
+function paintHose(input,result){if(!refs)return;const {targets,beam,reticle,splash,left,info,buttons,zoneFire,aidBtn,animal}=refs;
  S.fire.forEach((f,i)=>{const x=targets[i];x.el.hidden=f.status==='dormant';x.el.className='frLiveFire '+(f.status==='out'?'frLiveOut':result.hit===i?'frLiveHit':'');x.el.style.setProperty('--heat',Math.max(.18,f.heat));x.art.textContent=f.status==='out'?'✨':'🔥';x.fill.style.width=(f.heat*100)+'%'});
  const x=S.aim.x+'%',y=S.aim.y+'%';reticle.style.left=x;reticle.style.top=y;beam.style.setProperty('--end-x',x);beam.style.setProperty('--end-y',y);beam.hidden=!input.spray;splash.style.left=x;splash.style.top=y;splash.hidden=!input.spray;
- const remaining=S.fire.filter(f=>f.status==='burning').length;left.textContent='🔥 '+remaining;info.textContent=input.spray?T('💧 물 분사 중','💧 みずが でてるよ','💧 Spraying'):T('방향키 + 물 버튼','やじるし + みず','Arrows + water');reticle.className='frReticle'+(result.hit>=0?' frReticleHit':'');
+ const remaining=S.fire.filter(f=>f.status==='burning').length;left.textContent='🔥 '+remaining;if(zoneFire.textContent!=='🔥 '+remaining)zoneFire.textContent='🔥 '+remaining;aidBtn.hidden=S.aidStage!==1;animal.hidden=S.aidStage!==1&&S.aidStage!==2;info.textContent=input.spray?T('💧 물 분사 중','💧 みずが でてるよ','💧 Spraying'):T('방향키 + 물 버튼','やじるし + みず','Arrows + water');reticle.className='frReticle'+(result.hit>=0?' frReticleHit':'');
  const held=new Set([...pointers.values(),...keys]);Object.entries(buttons).forEach(([k,b])=>b.setAttribute('aria-pressed',String(held.has(k))));
 }
 
-function init(){if(initialized)return;initialized=true;updateBanner();$('cxFireHome').addEventListener('click',start);$('cxFireBack').addEventListener('click',exit);document.addEventListener('cx:ui-language',()=>{updateBanner();if(active())render()});new MutationObserver(()=>{if(!active())recordExit()}).observe($('cxFireView'),{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',()=>{S.lastTime=Date.now();frameAt=Date.now();clearInput()});window.addEventListener('blur',()=>{inputFocused=false;clearInput();frameAt=Date.now()});window.addEventListener('focus',()=>{inputFocused=true;clearInput();frameAt=Date.now()});window.addEventListener('pagehide',()=>{inputFocused=false;clearInput()});window.addEventListener('pageshow',()=>{inputFocused=true;clearInput();frameAt=Date.now()});
+function init(){if(initialized)return;initialized=true;updateBanner();$('cxFireHome').addEventListener('click',start);$('cxFireBack').addEventListener('click',exit);document.addEventListener('cx:ui-language',()=>{updateBanner();if(active()){render();if(S.phase==='radio')say();scheduleMove()}});new MutationObserver(()=>{if(!active())recordExit()}).observe($('cxFireView'),{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelRadio();else if(active()&&S.phase==='radio')render();S.lastTime=Date.now();frameAt=Date.now();clearInput()});window.addEventListener('blur',()=>{inputFocused=false;clearInput();frameAt=Date.now()});window.addEventListener('focus',()=>{inputFocused=true;clearInput();frameAt=Date.now()});window.addEventListener('pagehide',()=>{inputFocused=false;cancelRadio();clearInput()});window.addEventListener('pageshow',()=>{inputFocused=true;clearInput();frameAt=Date.now()});
  const keyMap={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',' ':'spray'};
- document.addEventListener('keydown',ev=>{if(active()&&!document.hidden&&inputFocused&&S.phase==='hose'&&keyMap[ev.key]){ev.preventDefault();keys.add(keyMap[ev.key])}});
+ document.addEventListener('keydown',ev=>{if(active()&&!document.hidden&&inputFocused&&S.phase==='hose'&&!S.aidOpen&&keyMap[ev.key]){ev.preventDefault();keys.add(keyMap[ev.key])}});
  document.addEventListener('keyup',ev=>{if(keyMap[ev.key]){keys.delete(keyMap[ev.key]);if(active()&&S.phase==='hose')ev.preventDefault()}});
  document.addEventListener('pointerup',ev=>pointers.delete(ev.pointerId));document.addEventListener('pointercancel',ev=>pointers.delete(ev.pointerId))}
-window.CX_FIRE_RESCUE={activityId:ID,schemaVersion:SCHEMA,createState:state,transition,tickModel,open:start,missions};
+// Scoped orientation request: only a native fullscreen firefighter view may lock.
+let orientationOwned=false,orientationPending=false;
+function fireOrientation(){const el=document.fullscreenElement||document.webkitFullscreenElement;const o=window.screen?.orientation;const on=!!el&&active()&&$('cxFireView').classList.contains('cxGameExpanded');if(!on){if(orientationOwned){orientationOwned=false;try{o?.unlock?.()}catch(_){}}return}if(!o||typeof o.lock!=='function'||orientationOwned||orientationPending)return;orientationPending=true;Promise.resolve().then(()=>o.lock('landscape')).then(()=>{orientationOwned=true;if(!(document.fullscreenElement||document.webkitFullscreenElement)||!active()||!$('cxFireView').classList.contains('cxGameExpanded'))fireOrientation()}).catch(()=>{}).finally(()=>{orientationPending=false})}
+document.addEventListener('fullscreenchange',fireOrientation);document.addEventListener('webkitfullscreenchange',fireOrientation);
+window.CX_FIRE_RESCUE={activityId:ID,schemaVersion:SCHEMA,createState:state,transition,tickModel,open:start,missions,matchesReply};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
@@ -20181,11 +20314,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       lastScene=sc;
       const phase=sc.getAttribute('data-phase');
       if(phase==='drive'){animateTruck(v);}
-      if(phase==='hose'){
-        if(timedOut)showTimeUp(v);
-        else if(inHose)renderTimer(v);
-        else{animateTruck(v);startTimer(v);}
-      }else{stopTimer();timedOut=false;}
+      if(phase==='hose'){stopTimer();timedOut=false;}else{stopTimer();timedOut=false;}
     });
     obs.observe(v,{subtree:true,childList:true,attributes:true,attributeFilter:['class','data-phase']});
   }
@@ -20386,9 +20515,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
         chapter=1;gearDone=false;roadDone=false;rescueDone=false;}
       else if((ph==='drive'||ph==='hose')&&!gearDone){openGearModal();}
       else if(ph==='hose'&&gearDone&&roadDone){chapter=4;}
-      if(ph==='complete'&&!rescueDone&&!rescueTimer){
-        const token=session;rescueTimer=setTimeout(()=>{rescueTimer=0;if(active()&&token===session)openRescueModal();},900);
-      }
+      if(ph==='complete'){chapter=5;rescueDone=true;} // Three zone rescues already occurred; finish via host once.
       renderStrip();
     };
     const obs=new MutationObserver(sync);
