@@ -4756,6 +4756,68 @@ body.cxGameFullBody .modal-backdrop{z-index:999!important}
 .cxAdvRewardBtns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%}
 </style>
 <style id="cx-adv-touch-v17">#cxAdvView .cxAdvControl{touch-action:none;-webkit-user-select:none;user-select:none;padding:6px 10px!important}#cxAdvView .cxAdvControl.pressed{transform:translateY(3px) scale(.97)!important;filter:brightness(.96)}</style>
+<style id="cx-pretend-game-v2">
+#cxPretendView .pgHud{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+#cxPretendView .pgTabs{display:flex;gap:6px;background:rgba(255,255,255,.85);padding:4px;border-radius:999px;box-shadow:0 4px 12px rgba(90,50,30,.1)}
+#cxPretendView .pgTab{border:none;border-radius:999px;padding:7px 14px;font-weight:900;font-size:13px;background:transparent;color:#7c5a46;cursor:pointer;transition:all .14s ease}
+#cxPretendView .pgTab.active{background:linear-gradient(135deg,#ff9a62,#ff6b6b);color:#fff;box-shadow:0 3px 8px rgba(255,107,107,.35)}
+#cxPretendView .pgStats{display:flex;flex-wrap:wrap;gap:6px}
+#cxPretendView .pgStatPill{padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.92);border:2px solid #ffe4c7;color:#6c3d1e;font-weight:900;font-size:12.5px;box-shadow:0 2px 6px rgba(90,50,30,.08)}
+#cxPretendView .pgStage{border-radius:28px;padding:16px;background:linear-gradient(180deg,#fff6e8 0%,#ffe8d1 65%,#f7d6b5 100%);border:3px solid #fff;box-shadow:0 8px 0 #e6b98a,0 16px 32px rgba(120,65,20,.16)}
+#cxPretendView .pgStage.shake{animation:pgShake .32s ease}
+@keyframes pgShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#cxPretendView .pgTopRow{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+#cxPretendView .pgPetWrap{position:relative;flex-shrink:0;width:102px;height:108px;border-radius:26px;background:linear-gradient(160deg,#fff,#fff0e0);border:3px solid #ffd2a8;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 6px 0 #e6b892}
+#cxPretendView .pgPetEmo{font-size:56px;line-height:1}
+#cxPretendView .pgPetName{font-size:12px;font-weight:900;color:#7a4b2a;margin-top:2px}
+#cxPretendView .pgPetWrap.hop{animation:pgHop .42s ease}
+#cxPretendView .pgPetWrap.bounce{animation:pgBounce .3s ease}
+#cxPretendView .pgPetWrap.party{animation:pgParty .55s ease infinite alternate}
+@keyframes pgHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pgBounce{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes pgParty{from{transform:rotate(-5deg) scale(1.04)}to{transform:rotate(5deg) scale(1.1)}}
+#cxPretendView .pgBurst{position:absolute;top:-14px;right:-10px;font-size:32px;animation:pgPop .6s ease}
+@keyframes pgPop{0%{transform:scale(.4) translateY(10px);opacity:0}50%{transform:scale(1.3);opacity:1}100%{transform:scale(1) translateY(-10px);opacity:0}}
+#cxPretendView .pgBubble{flex:1;background:#fff;border-radius:22px;padding:12px 14px;border:2.5px solid #ffd6a5;box-shadow:0 5px 14px rgba(120,65,20,.1)}
+#cxPretendView .pgBubbleTitle{font-size:clamp(16px,3.2vw,20px);font-weight:900;color:#4a2511;margin-bottom:8px}
+#cxPretendView .pgNeeds{display:flex;flex-wrap:wrap;gap:6px}
+#cxPretendView .pgNeedChip{padding:5px 10px;border-radius:999px;background:#fff4e6;border:2px solid #ffc078;font-size:13px;font-weight:800;color:#7f3b0d}
+#cxPretendView .pgNeedChip.got{background:#dcfce7;border-color:#40c057;color:#1b5e20;text-decoration:line-through;opacity:.85}
+#cxPretendView .pgCounter{background:rgba(255,255,255,.88);border-radius:24px;padding:14px;border:2.5px solid #fff;box-shadow:inset 0 2px 0 #fff,0 6px 16px rgba(120,65,20,.1);text-align:center}
+#cxPretendView .pgCounterMsg{font-size:14px;font-weight:900;color:#5c3018;margin-bottom:10px}
+#cxPretendView .pgBowl{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:#fff7ed;border:2.5px dashed #f59f00;margin-bottom:12px;min-height:48px}
+#cxPretendView .pgBowlIcon{font-size:28px}
+#cxPretendView .pgBowlEmpty{font-size:12.5px;font-weight:800;color:#9a7b66}
+#cxPretendView .pgBowlItem{font-size:28px;animation:pgPop .3s ease}
+#cxPretendView .pgTray{display:grid;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:9px}
+#cxPretendView .pgIng{border:2.5px solid #ffe0b5;border-radius:20px;background:linear-gradient(180deg,#fff,#fff5e8);padding:10px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;box-shadow:0 5px 0 #e5c39c;transition:transform .08s ease}
+#cxPretendView .pgIng:active{transform:translateY(3px);box-shadow:0 2px 0 #e5c39c}
+#cxPretendView .pgIng.used{opacity:.42;filter:grayscale(.6)}
+#cxPretendView .pgIngEmo{font-size:32px;line-height:1}
+#cxPretendView .pgIngLbl{font-size:12px;font-weight:900;color:#5c3018}
+#cxPretendView .pgPotBtn{width:100%;max-width:300px;margin:0 auto 12px;padding:18px;border:3px solid #ffa94d;border-radius:28px;background:linear-gradient(180deg,#fff9db,#ffe8cc);box-shadow:0 8px 0 #e8590c;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:16px;color:#7f2a00}
+#cxPretendView .pgPotBtn:active{transform:translateY(4px) scale(.98);box-shadow:0 4px 0 #e8590c}
+#cxPretendView .pgSteam{font-size:28px;animation:pgHop .55s infinite}
+#cxPretendView .pgPotEmo{font-size:66px;line-height:1}
+#cxPretendView .pgBar{width:100%;height:18px;border-radius:999px;background:#e9ecef;overflow:hidden;border:2px solid #fff;box-shadow:inset 0 2px 4px rgba(0,0,0,.12)}
+#cxPretendView .pgBarFill{height:100%;border-radius:999px;transition:width .2s ease}
+#cxPretendView .pgBarFill.cook{background:linear-gradient(90deg,#51cf66,#ffd43b,#ff6b6b)}
+#cxPretendView .pgBarFill.care{background:linear-gradient(90deg,#ff8787,#ff4d6d)}
+#cxPretendView .pgServeBtn{width:100%;max-width:300px;margin:8px auto;padding:20px;border:3px solid #40c057;border-radius:28px;background:linear-gradient(180deg,#ebfbee,#c3fae8);box-shadow:0 8px 0 #2b8a3e;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:16px;color:#087f5b}
+#cxPretendView .pgServeBtn:active{transform:translateY(4px);box-shadow:0 4px 0 #2b8a3e}
+#cxPretendView .pgDishEmo{font-size:74px;line-height:1;animation:pgHop .7s infinite}
+#cxPretendView .pgClearCard{padding:12px 6px}
+#cxPretendView .pgClearEmo{font-size:48px}
+#cxPretendView .pgClearCard h3{margin:6px 0 4px;font-size:22px;font-weight:900;color:#4a2511}
+#cxPretendView .pgClearBtns{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+#cxPretendView .pgPrimaryBtn{border:none;border-radius:999px;padding:11px 18px;background:linear-gradient(135deg,#ff922b,#ff6b6b);color:#fff;font-weight:900;font-size:14px;box-shadow:0 4px 0 #d9480f;cursor:pointer}
+#cxPretendView .pgSoftBtn{border:2px solid #ffd2a8;border-radius:999px;padding:10px 16px;background:#fff;color:#6c3d1e;font-weight:900;font-size:14px;cursor:pointer}
+#cxPretendView .pgCareGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+#cxPretendView .pgCareBtn{border:2.5px solid #ffd6e0;border-radius:22px;background:linear-gradient(180deg,#fff,#fff0f6);padding:14px 8px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 5px 0 #f7a8b8;cursor:pointer;color:#6b2139;font-size:13px}
+#cxPretendView .pgCareBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #f7a8b8}
+#cxPretendView .pgCareEmo{font-size:36px;line-height:1}
+#cxPretendView .pgCareFoot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+</style>
 </head>
 <body class="brain-app">
   <div class="app-shell">
@@ -4778,11 +4840,11 @@ body.cxGameFullBody .modal-backdrop{z-index:999!important}
     </header>
     <div id="v25VersionRibbon" aria-label="버전 및 변경 안내">
       <div id="v25RibbonMain">
-        <span id="v25VerBadge">v12.28.19-gemeni</span>
-        <span id="v25VerSummary">12.28.19-gemeni: [긴급 수정] 반짝 친구의 대모험 클릭 먹통(FLOOR TDZ) + 부스트패드/스타링 렌더 위치 오류 수정 & E2E 전수 통과</span>
+        <span id="v25VerBadge">v12.28.20-gemeni</span>
+        <span id="v25VerSummary">12.28.20-gemeni: 반짝 소꿉놀이 전면 게임화(손님 주문·6종 레시피·보글보글 조리 게이지·콤보/레벨업·자유 돌보기 탭)</span>
         <button type="button" id="v25VerToggleBtn" aria-expanded="false">이력 ▾</button>
       </div>
-      <ul id="v25VerHistory" hidden><li><b>12.28.19-gemeni</b> — [긴급 수정] <code>expandWorld()</code> <code>FLOOR</code> 초기화 순서 오류(TDZ) 및 <code>physics()</code> 내 부스트패드·스타링 렌더 코드 오배치 수정 + Node E2E 전수 검증 통과</li><li><b>12.28.18-gemeni</b> — 부모 설정 내 <b>음성 스튜디오</b> 추가(기기 보이스 직접 선택·속도/톤 프리셋·신경망 품질 뱃지) + 쉼표 숨고르기 억양 보정 & Safari cancel() 안정화</li><li><b>12.28.17-gemeni</b> — 모바일 음성 비동기 로딩/멈춤(resume) 안정화, 퀴즈 보기 중복 방지, 유아 엄지 터치 영역 확장, 무료 edge-tts Neural MP3 생성기 연동 준비</li><li><b>12.28.16-gemeni</b> — 무료 고품질 음성 개선: 이모지 자동 제거, Neural/Natural/Enhanced 보이스 우선순위 강화, 언어별 유아 친화 속도·톤 보정, 외부 <code>audio/</code> MP3 자동 연동 훅</li><li><b>12.28.15-gemeni</b> — 퀴즈/낙하 실수 누적 시 원점 재도전 학습 규칙(쉬움3·보통2·도전1), 5월드 맞춤 유아 학습 퀴즈(색/모양/수/글자/더하기/규칙), 클리어 시 5월드 스티커 여정 & 다음 스테이지 예고 카드</li><li><b>12.28.14-gemeni</b> — 플레이 중·클리어 화면에 🗺️ 맵·난이도 선택 버튼 추가, 난이도별 클리어 왕관/최고점수 저장, ⚡ 부스트 패드 & ⭕ 스타 링 기믹</li><li><b>12.28.13-gemeni</b> — 대모험 난이도 선택(쉬움·보통·도전), 1.45배 확장 맵(64~102m), 중간 체크포인트, 하늘 보너스 데크, 세련된 글래스 UI & 그랜드 성 디자인</li><li><b>12.28.12-gemeni</b>: 회전 3D 금화, 연속 밟기 콤보 배율(×2/×3), 몽글 구름 발판, 통과 깃발(✓), 깃대 높이 보너스</li><li><b>12.28.11-gemeni</b>: 5개 월드 전용 랜드마크(무지개·종유석·돛단배·나비/낙엽)·꽃 잔디·3D 벽돌·수작업 골인 성</li><li><b>12.28.10-gemeni</b>: 모바일 가로 전체화면 오버레이 수정(상단 잘림 0) · 버전 표기/이력 동기화</li><li><b>12.28.8-gemeni</b>: 마리오풍 다중 패럴랙스 광선·산맥·3D ?블록·글래스 HUD·잔상</li><li><b>12.28.7-gemeni</b>: 칩튠 BGM(토글)·슈퍼 벽돌파괴·코인 15개 1UP·타격감</li><li><b>12.28.6-gemeni</b>: 슈퍼 마리오풍(?블록·버섯·무적별·토관·골인성·관성 점프)</li><li><b>12.28.5-gemeni</b>: 양손 조작(직접 기본값)·2단 점프·함정 재시작·긴 맵</li><li><b>12.28.4-gpt</b>: 반짝 소꿉집 자유놀이, 동화풍 배경, 터치 상호작용</li><li><b>12.27.32-gpt</b>: 반짝 소꿉놀이(요리·아기 친구 돌보기), 기존 게임 전체 화면 버튼</li><li><b>12.27.30-gemeni</b>: gpt.12.27.29(대모험 전체화면·홈 카드 유지) 기반 위에 ① 홈 보상 놀이터(반짝 마을) 전면 개편(낮/노을/밤·풍선 터뜨리기·간식 비·다 같이 춤·축제 폭죽·친구 점프/하트) ② 생활습관(G-16) 10문제 동화 카드 퀴즈 + 홈 도장판 추가 ③ 숨은그림 찾기(G-03) Lv.1~5 초고난도(반전·회전·흑백·좌표 100% 보정) 병합. 기존 음성 214개·대모험·PIN 해제 100% 유지.</li>
+      <ul id="v25VerHistory" hidden><li><b>12.28.20-gemeni</b> — <b>반짝 소꿉놀이 전면 게임화</b>: 동물 손님 주문 말풍선, 6종 레시피 매칭, 보글보글 탭 조리 게이지·파티클, 콤보/별/셰프 레벨업(Lv.1~3), 자유 돌보기 모드, WebAudio 요리 효과음</li><li><b>12.28.19-gemeni</b> — [긴급 수정] <code>expandWorld()</code> <code>FLOOR</code> 초기화 순서 오류(TDZ) 및 <code>physics()</code> 내 부스트패드·스타링 렌더 코드 오배치 수정 + Node E2E 전수 검증 통과</li><li><b>12.28.18-gemeni</b> — 부모 설정 내 <b>음성 스튜디오</b> 추가(기기 보이스 직접 선택·속도/톤 프리셋·신경망 품질 뱃지) + 쉼표 숨고르기 억양 보정 & Safari cancel() 안정화</li><li><b>12.28.17-gemeni</b> — 모바일 음성 비동기 로딩/멈춤(resume) 안정화, 퀴즈 보기 중복 방지, 유아 엄지 터치 영역 확장, 무료 edge-tts Neural MP3 생성기 연동 준비</li><li><b>12.28.16-gemeni</b> — 무료 고품질 음성 개선: 이모지 자동 제거, Neural/Natural/Enhanced 보이스 우선순위 강화, 언어별 유아 친화 속도·톤 보정, 외부 <code>audio/</code> MP3 자동 연동 훅</li><li><b>12.28.15-gemeni</b> — 퀴즈/낙하 실수 누적 시 원점 재도전 학습 규칙(쉬움3·보통2·도전1), 5월드 맞춤 유아 학습 퀴즈(색/모양/수/글자/더하기/규칙), 클리어 시 5월드 스티커 여정 & 다음 스테이지 예고 카드</li><li><b>12.28.14-gemeni</b> — 플레이 중·클리어 화면에 🗺️ 맵·난이도 선택 버튼 추가, 난이도별 클리어 왕관/최고점수 저장, ⚡ 부스트 패드 & ⭕ 스타 링 기믹</li><li><b>12.28.13-gemeni</b> — 대모험 난이도 선택(쉬움·보통·도전), 1.45배 확장 맵(64~102m), 중간 체크포인트, 하늘 보너스 데크, 세련된 글래스 UI & 그랜드 성 디자인</li><li><b>12.28.12-gemeni</b>: 회전 3D 금화, 연속 밟기 콤보 배율(×2/×3), 몽글 구름 발판, 통과 깃발(✓), 깃대 높이 보너스</li><li><b>12.28.11-gemeni</b>: 5개 월드 전용 랜드마크(무지개·종유석·돛단배·나비/낙엽)·꽃 잔디·3D 벽돌·수작업 골인 성</li><li><b>12.28.10-gemeni</b>: 모바일 가로 전체화면 오버레이 수정(상단 잘림 0) · 버전 표기/이력 동기화</li><li><b>12.28.8-gemeni</b>: 마리오풍 다중 패럴랙스 광선·산맥·3D ?블록·글래스 HUD·잔상</li><li><b>12.28.7-gemeni</b>: 칩튠 BGM(토글)·슈퍼 벽돌파괴·코인 15개 1UP·타격감</li><li><b>12.28.6-gemeni</b>: 슈퍼 마리오풍(?블록·버섯·무적별·토관·골인성·관성 점프)</li><li><b>12.28.5-gemeni</b>: 양손 조작(직접 기본값)·2단 점프·함정 재시작·긴 맵</li><li><b>12.28.4-gpt</b>: 반짝 소꿉집 자유놀이, 동화풍 배경, 터치 상호작용</li><li><b>12.27.32-gpt</b>: 반짝 소꿉놀이(요리·아기 친구 돌보기), 기존 게임 전체 화면 버튼</li><li><b>12.27.30-gemeni</b>: gpt.12.27.29(대모험 전체화면·홈 카드 유지) 기반 위에 ① 홈 보상 놀이터(반짝 마을) 전면 개편(낮/노을/밤·풍선 터뜨리기·간식 비·다 같이 춤·축제 폭죽·친구 점프/하트) ② 생활습관(G-16) 10문제 동화 카드 퀴즈 + 홈 도장판 추가 ③ 숨은그림 찾기(G-03) Lv.1~5 초고난도(반전·회전·흑백·좌표 100% 보정) 병합. 기존 음성 214개·대모험·PIN 해제 100% 유지.</li>
         <li><b>12.27.29-gpt</b>: 홈 집중 모드 대모험 카드 숨김 오류 수정</li><li><b>12.27.28-gpt</b>: 대모험 전체 화면/화면 축소 · 태블릿 뷰포트 · 홈 복귀 시 원상 복구</li><li><b>12.27.27-gpt</b>: 홈 대모험 · 3개 동물 · 5개 월드 · 태블릿 조작 · 기존 보상 연동</li>
         <li><b>12.27.26-gemeni</b>: ① 음성 기계음 완화: 주문/단어 기본 엔진을 기기 고음질 자연음(Siri·Enhanced·Google·Nanami·Kyoko·Yuna 등 우선, pitch 1.02)으로 전환 + 부모 모드 토글(기기 자연음 ↔ 내장 파츠 144개, 파츠 배속 1.08x 완화) ② 유아용 일본어 문구 17곳 자연스럽게 교정. 기존 MP3 214개 100% 보존.</li>
         <li><b>12.27.25-gemeni</b>: ① 숨은그림 찾기(G-03) '바다 마을 축제' 타깃 ID 언더스코어(_)→하이픈(-) 수정으로 registerPack 오류 해결(4장 2×2 정상 로드) ② 피아노(G-13) 미리 듣기 재생 시 악보(초록/노랑)·건반(.guide/.pressed)·진행 숫자가 음표에 맞춰 실시간 동기화 ③ 피아노 상단 곡 선택 탭 짤림 CSS 수정.</li>
@@ -9679,7 +9741,7 @@ body.cxGameFullBody .modal-backdrop{z-index:999!important}
     }
   })();
 // ===== 12.26.10-chatgpt / cx.village-reward.v1 =====
-const CX_VERSION='12.28.19-gemeni';window.BANJJAK_VERSION=CX_VERSION;
+const CX_VERSION='12.28.20-gemeni';window.BANJJAK_VERSION=CX_VERSION;
 const CX_DICT={"다음 칸에 올 그림은 무엇일까?": ["つぎに くる えは どれかな？", "Which picture comes next?"], "혼자만 다른 그림을 콕 눌러줘!": ["ひとつだけ ちがう えを えらんでね！", "Tap the one that is different!"], "과일이 모두 몇 개일까?": ["くだものは ぜんぶで いくつ？", "How many fruits are there?"], "반짝이는 순서를 보고 똑같이 눌러줘!": ["ひかる じゅんばんを おぼえて おしてね！", "Watch the lights, then copy the order!"], "검은 그림자는 누구일까?": ["くろい かげは だれかな？", "Who is in the shadow?"], "어느 바구니에 과일이 더 많을까?": ["どちらの かごに くだものが おおいかな？", "Which basket has more fruit?"], "버튼을 눌러 세 나라 말을 들어보자!": ["ボタンを おして 3つの ことばを きこう！", "Tap to hear three languages!"], "반짝이는 건반을 따라 딩동댕 연주해 봐!": ["ひかる けんばんを おして ひいてみよう！", "Follow the glowing keys!"], "들려주는 친구는 누구일까?": ["きこえた ことばの えは どれかな？", "Which picture matches the word?"], "제일 작은 친구부터 순서대로 눌러볼까?": ["ちいさい ものから じゅんばんに おそう！", "Tap from smallest to biggest!"], "제일": ["いちばん", "The"], "작은 친구": ["ちいさい もの", "smallest"], "부터 순서대로 눌러줘!": ["から じゅんばんに おしてね！", "first, then in order!"], "장볼 것을 기억해 줘!": ["かう ものを おぼえてね！", "Remember the shopping list!"], "마트에 출발!": ["おみせへ いこう！", "Let's go shopping!"], "바구니에 담아줘!": ["かごに いれてね！", "Put them in the basket!"], "ㄱ·ㄴ·ㄷ과 ㅏ·ㅗ를 합쳐서 글자를 만들어 봐!": ["ㄱ・ㄴ・ㄷ と ㅏ・ㅗ を あわせて もじを つくろう！", "Combine ㄱ, ㄴ, ㄷ and ㅏ, ㅗ to make letters!"], "손가락과 스탬프로 반짝반짝 그림을 그려 봐!": ["ゆびと スタンプで おえかきしよう！", "Draw with your finger and stamps!"], "서두르는 산타와 딩동댕 연주해요!": ["サンタさんと リズムで あそぼう！", "Play a rhythm with Santa!"], "들리는 한글 단어는 무엇일까?": ["きこえた かんこくごの ことばは どれ？", "Which Korean word did you hear?"], "이 소리로 시작하는 친구는 누구일까?": ["この おとで はじまる えは どれ？", "Which picture starts with this sound?"], "다시 보기": ["もういちど みる", "Watch again"], "다시 듣기": ["もういちど きく", "Listen again"], "소리 다시 듣기": ["おとを もういちど きく", "Hear the sound again"], "소리 듣기": ["おとを きく", "Hear the sound"], "문제 듣기": ["もんだいを きく", "Hear the question"], "세 나라 말 차례로 듣기": ["3つの ことばを じゅんばんに きく", "Hear all three languages"], "다음 친구 만나기": ["つぎの ともだち", "Next friend"], "쟁반이 비어 있어요": ["トレーは からっぽだよ", "The tray is empty"], "담기": ["いれる", "Add"], "배달하기!": ["おとどけ！", "Deliver!"], "을 찾아 콕 눌러줘!": ["を さがして おしてね！", "— tap this color!"], "연주 끝내기": ["えんそう おしまい", "Finish playing"], "의": ["の", "What is the"], "반댓말": ["はんたいの ことば", "opposite"], "은?": ["は？", "?"], "한글 놀이 완료": ["ハングルあそび おしまい", "Finish Hangul play"], "천천히 눌러도 괜찮아! 한글 소리도 들어보자!": ["ゆっくりで いいよ！ハングルの おとを きこう！", "Take your time! Listen to Korean sounds!"], "한글 소리 퀴즈 도전!": ["ハングル おとクイズ！", "Hangul sound quiz!"], "지우기": ["けす", "Clear"], "다 그렸어요!": ["かけたよ！", "All done!"], "현지 말 미리 듣기": ["その くにの ことばを きく", "Hear the local language"], "영상통화 연결됨!": ["でんわが つながったよ！", "Video call connected!"], "신나는 리듬!": ["たのしい リズム！", "Fun rhythm!"], "징글벨": ["ジングルベル", "Jingle Bells"], "반짝별": ["きらきらぼし", "Twinkle Star"], "비행기": ["ひこうき", "Airplane"], "박자 반짝:": ["リズム:", "Beats:"], "딸랑딸랑 종!": ["リンリン ベル！", "Ringing bell!"], "둥둥 북소리!": ["ドンドン たいこ！", "Booming drum!"], "반짝 실로폰!": ["キラキラ もっきん！", "Sparkly xylophone!"], "호호호 산타!": ["ホッホッホ サンタ！", "Ho ho ho, Santa!"], "비밀 열어보기!": ["ひみつを みる！", "Reveal the secret!"], "다음 궁금증": ["つぎの ふしぎ", "Next question"], "전체": ["すべて", "All"], "과일": ["くだもの", "Fruit"], "동물": ["どうぶつ", "Animals"], "빵집": ["パンやさん", "Bakery"], "탈것": ["のりもの", "Vehicles"], "날씨": ["てんき", "Weather"], "친구가 선물을 받았어요! 어떤 표정일까요?": ["プレゼントを もらったよ！どんな かおかな？", "A friend got a present! How might they feel?"], "장난감이 망가졌어요. 어떤 마음일까요?": ["おもちゃが こわれたよ。どんな きもちかな？", "A toy broke. How might they feel?"], "밤이 깊어 졸려요. 어떤 표정일까요?": ["よるに なって ねむいよ。どんな かおかな？", "It's late and they're sleepy. Which face?"], "누군가 소리를 크게 질러서 깜짝 놀랐어요!": ["おおきな おとに びっくりしたよ！", "A loud sound surprised them!"], "친구가 내 블록을 무너뜨려 속상하고 화가 났어요.": ["つみきを こわされて かなしくて おこったよ。", "Someone knocked down the blocks and they feel upset."], "엄마·아빠가 꼬옥 안아주셨어요! 어떤 기분일까요?": ["ママと パパが ぎゅっと してくれたよ！", "A parent gave a big hug! How might they feel?"], "맛있는 딸기 케이크를 한 입 먹었어요!": ["おいしい いちごケーキを ひとくち！", "A bite of delicious strawberry cake!"], "무릎을 쿵 부딪혀서 눈물이 났어요.": ["ひざを ぶつけて なみだが でたよ。", "They bumped their knee and cried."], "처음 보는 친구에게 인사하려니 조금 쑥스러워요.": ["はじめての ともだちに あいさつするのは てれるね。", "They feel shy greeting a new friend."], "어려운 퍼즐을 스스로 다 맞혔어요!": ["むずかしい パズルが ひとりで できたよ！", "They finished a tricky puzzle!"], "재미있는 산타 노래를 들으며 춤추고 있어요!": ["たのしい サンタの うたで おどっているよ！", "They're dancing to a fun song!"], "하늘에서 첫눈이 펑펑 내리는 걸 보고 있어요.": ["はつゆきが たくさん ふっているよ。", "They're watching the first snowfall."], "멍멍! 왈왈! 소리를 내는 친구는 누구일까?": ["ワンワン！ なくのは だれかな？", "Woof woof! Who makes this sound?"], "야옹~ 하고 우는 귀여운 친구는 누구일까?": ["ニャー！ なくのは だれかな？", "Meow! Who makes this sound?"], "삐약삐약! 노란 병아리 친구를 찾아줘!": ["ピヨピヨ！ きいろい ひよこを さがそう！", "Peep peep! Find the little yellow chick!"], "어흥~! 멋진 갈기를 가진 동물은 누구일까?": ["ガオー！ たてがみが あるのは だれ？", "Roar! Who has a mane?"], "개굴개굴! 연못에서 폴짝 뛰는 친구는?": ["ケロケロ！ いけで はねるのは だれ？", "Ribbit! Who hops by the pond?"], "음메~! 맛있는 우유를 주는 친구는 누구일까?": ["モー！ ミルクを くれるのは だれ？", "Moo! Who gives us milk?"], "꿀꿀! 분홍색 코가 귀여운 친구는?": ["ブーブー！ ピンクの はなの どうぶつは？", "Oink! Who has a pink snout?"], "꼬끼오~! 아침을 깨워주는 친구는?": ["コケコッコー！ あさに なくのは？", "Cock-a-doodle-doo! Who calls in the morning?"], "꽥꽥! 물 위를 동동 떠다니는 친구는?": ["ガーガー！ みずに うかぶのは？", "Quack! Who floats on water?"], "끼끼~! 바나나를 좋아하는 나무 친구는?": ["キーキー！ きのうえで あそぶのは？", "Ooh ooh! Who plays in trees?"], "밥 먹기 전에는 무엇을 해야 할까?": ["ごはんの まえに なにを する？", "What do we do before eating?"], "코~ 자기 전에는 무엇을 할까?": ["ねる まえに なにを する？", "What do we do before bed?"], "신나게 놀고 난 뒤에는 무엇을 할까?": ["あそんだ あとは なにを する？", "What do we do after playing?"], "밖에 놀러 나갈 때 비가 와요! 무엇을 챙길까?": ["そとに あめが ふっているよ！ なにを もつ？", "It's raining outside! What should we take?"], "재채기가 나올 것 같아요! 무엇을 대고 할까?": ["くしゃみが でそう！ なにで おおう？", "A sneeze is coming! How can we cover it?"], "아침에 일어나면 가장 먼저 뭐라고 할까?": ["あさ おきたら なんて いう？", "What can we say in the morning?"], "목을 말라요! 건강한 음료는 무엇일까?": ["のどが かわいたよ！ なにを のむ？", "I'm thirsty! What can I drink?"], "밖에서 들어오면 신발은 어디에 둘까?": ["おうちに かえったら くつは どうする？", "What do we do with shoes when we get home?"], "밤이 늦어 졸릴 때는 어디로 갈까?": ["よる ねむくなったら どこへ いく？", "Where do we go when sleepy at night?"], "친구에게 장난감을 빌렸을 때 어떻게 할까?": ["おもちゃを かりたら なんて いう？", "What can we say after borrowing a toy?"], "추운 겨울에 밖에 나갈 때는 무엇을 입을까?": ["さむい ふゆに そとへ いくとき なにを きる？", "What should we wear outside in cold winter?"], "쓰레기를 버릴 때는 어디에 쏙 넣을까?": ["ごみは どこに すてる？", "Where does rubbish go?"], "오늘의 15분 놀이 완료!": ["きょうの 15ふん おしまい！", "Today's 15 minutes are done!"], "눈을 반짝 쉬게 해줄 시간이에요. 물 한 모금 마시고 꼬옥 안아주세요! 내일 또 만나자": ["おめめを やすめて おみずを のもう。 また あした！", "Rest your eyes and have some water. See you tomorrow!"], "알겠어요, 내일 만나요!": ["また あした！", "See you tomorrow!"], "다음 놀이 고르기": ["ホームへ", "Back home"], "나의 반짝 스티커북": ["わたしの シールブック", "My sticker book"], "나의 첫 상상여행": ["はじめての そうぞうりょこう", "My dream trip"], "정답도 점수도 없어요! 가보고 싶은 도시를 골라볼까요?": ["せいかいも てんすうも ないよ！ まちを えらぼう！", "No scores or wrong answers! Pick a city."], "홈으로 돌아가기": ["ホームへ もどる", "Back home"]};
 const CX_WORDS={"우유": ["ぎゅうにゅう", "milk"], "딸기": ["いちご", "strawberry"], "빵": ["パン", "bread"], "사과": ["りんご", "apple"], "바나나": ["バナナ", "banana"], "달걀": ["たまご", "egg"], "치즈": ["チーズ", "cheese"], "당근": ["にんじん", "carrot"], "토마토": ["トマト", "tomato"], "포도": ["ぶどう", "grapes"], "멜론": ["メロン", "melon"], "귤": ["みかん", "orange"], "주먹밥": ["おにぎり", "rice ball"], "주스": ["ジュース", "juice"], "아이스크림": ["アイス", "ice cream"], "크루아상": ["クロワッサン", "croissant"], "컵케이크": ["カップケーキ", "cupcake"], "도넛": ["ドーナツ", "donut"], "식빵": ["しょくパン", "bread"], "바게트": ["バゲット", "baguette"], "프레첼": ["プレッツェル", "pretzel"], "딸기 케이크": ["いちごケーキ", "strawberry cake"], "팬케이크": ["パンケーキ", "pancake"], "쿠키": ["クッキー", "cookie"], "베이글": ["ベーグル", "bagel"], "토끼": ["うさぎ", "rabbit"], "강아지": ["いぬ", "dog"], "고양이": ["ねこ", "cat"], "곰": ["くま", "bear"], "판다": ["パンダ", "panda"], "사자": ["ライオン", "lion"], "개구리": ["かえる", "frog"], "병아리": ["ひよこ", "chick"], "여우": ["きつね", "fox"], "코알라": ["コアラ", "koala"], "돼지": ["ぶた", "pig"], "원숭이": ["さる", "monkey"], "크다": ["おおきい", "big"], "작다": ["ちいさい", "small"], "낮": ["ひる", "day"], "밤": ["よる", "night"], "뜨겁다": ["あつい", "hot"], "차갑다": ["つめたい", "cold"], "빠르다": ["はやい", "fast"], "느리다": ["おそい", "slow"], "길다": ["ながい", "long"], "짧다": ["みじかい", "short"], "높다": ["たかい", "high"], "낮다": ["ひくい", "low"], "많다": ["おおい", "many"], "적다": ["すくない", "few"], "무겁다": ["おもい", "heavy"], "가볍다": ["かるい", "light"], "밝다": ["あかるい", "bright"], "어둡다": ["くらい", "dark"], "열다": ["あける", "open"], "닫다": ["しめる", "close"], "올라가다": ["のぼる", "go up"], "내려가다": ["おりる", "go down"], "기쁘다": ["うれしい", "happy"], "슬프다": ["かなしい", "sad"], "시끄럽다": ["うるさい", "loud"], "조용하다": ["しずか", "quiet"], "앞": ["まえ", "front"], "뒤": ["うしろ", "back"], "젖다": ["ぬれる", "wet"], "마르다": ["かわく", "dry"], "시작": ["はじめ", "start"], "끝": ["おわり", "end"], "빨강": ["あか", "red"], "별": ["ほし", "star"], "버스": ["バス", "bus"], "꽃": ["はな", "flower"], "기차": ["でんしゃ", "train"], "구름": ["くも", "cloud"], "모자": ["ぼうし", "hat"], "비행기": ["ひこうき", "plane"], "하트": ["ハート", "heart"], "의자": ["いす", "chair"], "나비": ["ちょうちょ", "butterfly"], "양말": ["くつした", "socks"], "사탕": ["あめ", "candy"], "시계": ["とけい", "clock"], "수박": ["すいか", "watermelon"], "책": ["ほん", "book"], "드럼": ["ドラム", "drum"], "케이크": ["ケーキ", "cake"], "컵": ["コップ", "cup"], "우산": ["かさ", "umbrella"], "풍선": ["ふうせん", "balloon"], "신발": ["くつ", "shoes"], "빨간색": ["あか", "red"], "노란색": ["きいろ", "yellow"], "초록색": ["みどり", "green"], "파란색": ["あお", "blue"], "보라색": ["むらさき", "purple"], "주황색": ["オレンジ", "orange"], "김밥": ["キンパ", "gimbap"], "오니기리": ["おにぎり", "onigiri"], "한복": ["ハンボク", "hanbok"], "유카타": ["ゆかた", "yukata"], "떡국": ["トックク", "rice cake soup"], "당고": ["おだんご", "dango"], "세종대왕님": ["セジョンおう", "King Sejong"], "벚꽃": ["さくら", "cherry blossoms"], "반갑게 인사하기": ["あいさつ", "greeting"], "호떡": ["ホットク", "hotteok"], "피자": ["ピザ", "pizza"], "햄버거": ["ハンバーガー", "hamburger"], "장화": ["ながぐつ", "boots"], "야구 모자": ["ぼうし", "baseball cap"], "겨울 장갑": ["てぶくろ", "gloves"], "수영 안경": ["ゴーグル", "goggles"], "막대사탕": ["キャンディ", "lollipop"], "타코": ["タコス", "taco"], "공룡": ["きょうりゅう", "dinosaur"], "로봇": ["ロボット", "robot"], "선인장": ["サボテン", "cactus"], "단풍": ["もみじ", "maple leaves"], "화내기": ["おこる", "getting angry"], "도망가기": ["にげる", "running away"], "얼음 조각": ["こおり", "ice"], "오이": ["きゅうり", "cucumber"]};
 function cxLang(){return ['ko','ja','en'].includes(APP_STATE.settings.default_lang)?APP_STATE.settings.default_lang:'ko'}
@@ -18223,117 +18285,390 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   else renderHomeCard();
 })();
 </script>
-<script id="cx-pretend-play-v1">/* cx.pretend-play.v1 — original role-play activity, no additional persistence. */
+<script id="cx-pretend-play-v1">/* cx.pretend-play.v2 — Game-grade Sparkle Chef Playhouse (orders, recipes, tap-to-cook gauge, combos, chef ranks, free care mode, WebAudio SFX). */
 (function(){
 'use strict';
-const ID='cx.pretend-play', SCHEMA=1, $=id=>document.getElementById(id), T=(...a)=>typeof cxT==='function'?cxT(...a):a[0], title=()=>T('반짝 소꿉놀이','きらきら おままごと','Sparkle Playhouse');
+const ID='cx.pretend-play', SCHEMA=2, $=id=>document.getElementById(id), T=(...a)=>typeof cxT==='function'?cxT(...a):a[0];
+const title=()=>T('반짝 소꿉놀이','きらきら おままごと','Sparkle Playhouse');
+const say=s=>{try{if(typeof speakText_==='function')speakText_(s,typeof cxLang==='function'?cxLang():'ko')}catch(_){}};
+const active=()=>!!$('cxPretendView')?.classList.contains('active');
+
 const items={
- apple:['🍎','사과','りんご','Apple'],banana:['🍌','바나나','バナナ','Banana'],berry:['🍓','딸기','いちご','Strawberry'],bread:['🍞','식빵','しょくパン','Bread'],cheese:['🧀','치즈','チーズ','Cheese'],tomato:['🍅','토마토','トマト','Tomato'],carrot:['🥕','당근','にんじん','Carrot'],corn:['🌽','옥수수','とうもろこし','Corn'],broccoli:['🥦','브로콜리','ブロッコリー','Broccoli'],milk:['🥛','우유','ぎゅうにゅう','Milk'],soap:['🧼','비누','せっけん','Soap'],tissue:['🧻','수건','タオル','Towel'],blanket:['🛏️','이불','おふとん','Blanket'],toy:['🧸','인형','ぬいぐるみ','Toy'],ball:['⚽','공','ボール','Ball'],water:['💧','물','おみず','Water']
+  apple:['🍎','사과','りんご','Apple'],
+  banana:['🍌','바나나','バナナ','Banana'],
+  berry:['🍓','딸기','いちご','Strawberry'],
+  bread:['🍞','식빵','しょくパン','Bread'],
+  cheese:['🧀','치즈','チーズ','Cheese'],
+  tomato:['🍅','토마토','トマト','Tomato'],
+  carrot:['🥕','당근','にんじん','Carrot'],
+  corn:['🌽','옥수수','とうもろこし','Corn'],
+  broccoli:['🥦','브로콜리','ブロッコリー','Broccoli'],
+  milk:['🥛','우유','ぎゅうにゅう','Milk'],
+  egg:['🥚','달걀','たまご','Egg'],
+  honey:['🍯','꿀','はちみつ','Honey']
 };
-const pets=[['🐰','토끼','うさぎ','Bunny'],['🐻','곰','くま','Bear'],['🐱','고양이','ねこ','Kitten']];
-const toolsData={
- mix:['🥄','섞기','まぜる','Mix'],cook:['🍳','요리','おりょうり','Cook'],serve:['🍽️','밥 주기','ごはん','Serve'],
- water:['💧','물 주기','おみず','Drink'],wash:['🫧','씻기','あらう','Wash'],brush:['🪥','양치','はみがき','Brush'],
- toy:['🧸','인형','ぬいぐるみ','Toy'],ball:['⚽','공놀이','ボール','Ball'],book:['📚','책 읽기','えほん','Read'],
- nap:['🛏️','재우기','ねんね','Nap'],hug:['💗','안아주기','ぎゅー','Hug'],tidy:['🧺','정리','おかたづけ','Tidy'],pajamas:['👕','잠옷 입기','パジャマ','Pajamas'],blanket:['🛏️','이불 덮기','おふとん','Blanket'],goodnight:['🌙','밤 인사','おやすみ','Good night'],table:['🍽️','식탁 차리기','テーブルの じゅんび','Set the table'],dishes:['🫧','설거지 놀이','おさら あらい','Wash dishes'],dry:['🧽','그릇 닦기','おさらを ふく','Dry dishes']
-};
-const groups=[
- {name:['🥕 재료','🥕 ざいりょう','🥕 Food'],pages:[['apple','banana','berry'],['bread','cheese','tomato'],['carrot','corn','broccoli']]},
- {name:['🍳 요리','🍳 おりょうり','🍳 Kitchen'],pages:[['mix','cook','serve'],['water','wash','tidy'],['table','dishes','dry']]},
- {name:['🧸 돌보기','🧸 おせわ','🧸 Care'],pages:[['toy','ball','book'],['wash','brush','water'],['nap','hug','tidy'],['pajamas','blanket','goodnight']]}
+
+const pets=[
+  ['🐰','토끼','うさぎ','Bunny'],
+  ['🐻','곰돌이','くま','Bear'],
+  ['🐱','고양이','ねこ','Kitten'],
+  ['🦊','여우','きつね','Fox'],
+  ['🐶','강아지','いぬ','Puppy']
 ];
-const foods=groups[0].pages.flat();
-const dishes={salad:['🥗','과일 샐러드','フルーツサラダ','Fruit salad'],sandwich:['🥪','샌드위치','サンドイッチ','Sandwich'],soup:['🍲','채소 수프','やさいスープ','Vegetable soup'],mix:['🍽️','나만의 요리','オリジナルりょうり','My special dish']};
-const phrases={
- table:['접시를 놓았네. 친구를 초대해 볼까?','おさらを ならべたね。おともだちを よぼう！','You set out the plates. Shall we invite a friend?'],
- dishes:['보글보글! 장난감 접시를 씻었네.','あわあわ！ おもちゃの おさらを あらったね。','Bubbles! You washed the pretend plates.'],
- dry:['뽀송뽀송! 접시를 닦아 주었네.','ぴかぴか！ おさらを ふいたね。','Sparkle! You dried the plates.'],
- pajamas:['포근한 잠옷으로 갈아입었네.','ふわふわの パジャマに きがえたね。','You chose cozy pajamas.'],
- blanket:['친구에게 포근한 이불을 덮어줬네.','おともだちに おふとんを かけたね。','You tucked your friend in.'],
- goodnight:['오늘도 같이 놀아서 즐거웠어. 잘 자!','きょうも あそべて たのしかったよ。おやすみ！','It was lovely playing today. Good night!'],
- welcome:['무엇이든 눌러서 같이 놀자!','すきなものを おして あそぼう！','Tap anything and let’s play!'],
- full:['그릇이 가득 찼어. 섞거나 요리해 볼까?','おさらが いっぱい！まぜてみよう。','The bowl is full. Let’s mix or cook.'],
- mix:['빙글빙글! 잘 섞었어.','くるくる！ じょうずに まぜたね。','Swirl, swirl! You mixed it well.'],
- empty:['재료를 그릇에 넣어 볼까?','ざいりょうを いれてみよう！','Let’s put something in the bowl.'],
- ready:['맛있는 요리가 완성됐어!','おいしい おりょうりが できたね！','Your delicious dish is ready!'],
- serve:['냠냠! 맛있는 밥을 나눠 줬네.','もぐもぐ！ ごはん ありがとう！','Yum! You shared your meal.'],
- water:['꿀꺽꿀꺽! 물을 마셨어.','ごくごく！ おみず おいしいね。','Gulp! A lovely drink of water.'],
- wash:['보글보글! 깨끗하게 씻어줬네.','あわあわ！ きれいに あらえたね。','Bubbles! You helped wash up.'],
- brush:['치카치카! 이가 반짝반짝!','しゃかしゃか！ はが ぴかぴか！','Brush, brush! Sparkling teeth!'],
- toy:['인형이랑 같이 놀자!','ぬいぐるみと あそぼう！','Let’s play with the teddy!'],
- ball:['통통! 공놀이가 재미있네.','ぽんぽん！ ボール あそび たのしいね。','Bounce! Ball play is fun.'],
- book:['옛날 옛적에, 작은 친구가 살았어요.','むかしむかし、ちいさな おともだちが いました。','Once upon a time there was a little friend.'],
- nap:['토닥토닥. 편안하게 자렴.','とんとん。ゆっくり おやすみ。','Pat, pat. Sleep peacefully.'],
- hug:['꼬옥! 따뜻한 마음을 전했어.','ぎゅー！ あったかい きもち だね。','A big hug! You shared your love.'],
- tidy:['제자리에 정리했네. 고마워!','おかたづけ できたね。ありがとう！','You put things away. Thank you!'],
- pet:['새로운 친구가 놀러 왔어!','あたらしい おともだちが きたよ！','A new friend came to play!']
-};
-const node=(tag,cl,txt)=>{const e=document.createElement(tag);if(cl)e.className=cl;if(txt)e.textContent=txt;return e};
-function button(label,fn,cl='phButton'){const b=node('button',cl,label);b.type='button';b.addEventListener('click',fn);return b}
-function pic(id,cl='phPic'){const info=items[id],src=window.V41_MARKET_STICKERS?.[id];if(src){const im=node('img',cl);im.src=src;im.alt='';im.draggable=false;return im}return node('span',cl+' phEmoji',info?.[0]||toolsData[id]?.[0]||id)}
-function animal(p,cl='phPetArt'){const src=window.V37_ANIMAL_STICKERS?.[p[0]];if(src){const im=node('img',cl);im.src=src;im.alt='';im.draggable=false;return im}return node('span',cl+' phEmoji',p[0])}
-const label=id=>T(...(foods.includes(id)?items[id]:toolsData[id]).slice(1)), msg=id=>T(...phrases[id]);
-function createState(){return {group:0,page:0,pet:0,bowl:[],dish:null,mood:'💛',effect:'',message:'welcome',lastFood:null,actions:0,cooked:0,served:0,cared:0,started:0,last:0,elapsed:0,done:false}}
-function dishFor(bowl){return bowl.every(x=>['apple','banana','berry'].includes(x))?'salad':bowl.every(x=>['bread','cheese','tomato'].includes(x))?'sandwich':bowl.every(x=>['carrot','corn','broccoli'].includes(x))?'soup':'mix'}
-function applyAction(s,id){
- if(s.done)return false;
- s.lastFood=null;
- if(foods.includes(id)){
-  if(s.bowl.length>=6){s.message='full';s.effect='';return false}
-  s.bowl.push(id);s.dish=null;s.message='food';s.lastFood=id;s.effect='🥄';s.actions++;return true
- }
- if(id==='pet'){s.pet=(s.pet+1)%pets.length;s.mood='💛'}
- else if(id==='mix'||id==='cook'||id==='serve'){
-  if(id==='serve'&&s.dish){s.served++;s.dish=null;s.bowl=[];s.mood='😋'}
-  else if(!s.bowl.length){s.message='empty';s.effect='';return false}
-  else if(id==='cook'){if(!s.dish)s.cooked++;s.dish=dishFor(s.bowl);s.message='ready';s.effect='✨';s.actions++;return true}
-  else if(id==='serve'){s.dish=dishFor(s.bowl);s.cooked++;s.served++;s.dish=null;s.bowl=[];s.mood='😋'}
- }
- else if(id==='tidy'){s.bowl=[];s.dish=null;s.mood='😊'}
- else if(toolsData[id]){s.cared++;s.mood={water:'😊',wash:'🫧',brush:'✨',toy:'😄',ball:'😄',book:'📖',nap:'💤',hug:'💗',pajamas:'👕',blanket:'🛏️',goodnight:'🌙',table:'🍽️',dishes:'🫧',dry:'✨'}[id]||'😊'}
- else return false;
- s.message=id;s.effect=id==='pet'?'🌟':toolsData[id][0];s.actions++;return true
+
+const recipes=[
+  {id:'salad',emo:'🥗',name:['과일 샐러드','フルーツサラダ','Fruit salad'],need:['apple','banana'],lv:1},
+  {id:'berrymilk',emo:'🥤',name:['딸기 우유','いちごミルク','Berry milk'],need:['berry','milk'],lv:1},
+  {id:'honeytoast',emo:'🧇',name:['꿀 토스트','ハニートースト','Honey toast'],need:['bread','honey'],lv:1},
+  {id:'sandwich',emo:'🥪',name:['치즈 샌드위치','チーズサンド','Cheese sandwich'],need:['bread','cheese','tomato'],lv:2},
+  {id:'soup',emo:'🍲',name:['채소 수프','やさいスープ','Veggie soup'],need:['carrot','corn','broccoli'],lv:2},
+  {id:'omelet',emo:'🍳',name:['달걀 토스트','たまごトースト','Egg toast'],need:['egg','cheese','bread'],lv:3},
+  {id:'parfait',emo:'🍨',name:['반짝 파르페','きらきらパフェ','Sparkle parfait'],need:['berry','banana','milk'],lv:3}
+];
+
+const careActions=[
+  {id:'wash',emo:'🫧',label:['보글 씻기','あわあわ','Wash'],say:['보글보글! 깨끗하게 씻었어!','あわあわ！ぴかぴか！','Bubbles! So clean!']},
+  {id:'brush',emo:'🪥',label:['치카 양치','はみがき','Brush'],say:['치카치카! 이가 반짝반짝!','しゃかしゃか！ぴかぴか！','Sparkling clean teeth!']},
+  {id:'hug',emo:'💗',label:['꼬옥 포옹','ぎゅー','Hug'],say:['꼬옥! 따뜻한 마음이야!','ぎゅー！あったかいね！','Big warm hug!']},
+  {id:'ball',emo:'⚽',label:['공놀이','ボール','Play ball'],say:['통통! 정말 재미있어!','ぽんぽん！たのしいね！','Bounce! So fun!']},
+  {id:'nap',emo:'🛌',label:['이불 재우기','ねんね','Nap'],say:['토닥토닥, 예쁜 꿈 꿔!','とんとん、おやすみ！','Sweet dreams!']},
+  {id:'book',emo:'📚',label:['동화책','えほん','Read'],say:['옛날 옛적에 반짝 친구가 살았어요!','むかしむかし、おともだちが…','Once upon a time!']}
+];
+
+const groups=[
+  {name:['재료','ざいりょう','Food'],pages:[['apple','banana','berry','bread'],['cheese','tomato','carrot','corn'],['broccoli','milk','egg','honey']]}
+];
+
+let _ac=null;
+function sfx(type){
+  try{
+    if(typeof cxSoundEnabled_==='function'&&!cxSoundEnabled_())return;
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!_ac)_ac=new AC();
+    if(_ac.state==='suspended')_ac.resume().catch(()=>{});
+    const beep=(f,d,t='triangle',v=0.09,dl=0)=>{
+      const n=_ac.currentTime+dl,o=_ac.createOscillator(),g=_ac.createGain();
+      o.type=t;o.frequency.setValueAtTime(f,n);
+      g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(0.001,n+d);
+      o.connect(g);g.connect(_ac.destination);o.start(n);o.stop(n+d+0.02);
+    };
+    if(type==='pick'){beep(587,0.07,'triangle',0.09,0);beep(880,0.1,'triangle',0.08,0.04)}
+    else if(type==='wrong'){beep(210,0.12,'sawtooth',0.05,0);beep(170,0.14,'sawtooth',0.04,0.07)}
+    else if(type==='stir'){beep(420+Math.random()*180,0.07,'sine',0.08,0);beep(620+Math.random()*160,0.06,'triangle',0.06,0.03)}
+    else if(type==='done'){[523,659,784,1046].forEach((f,i)=>beep(f,0.12,'triangle',0.11,i*0.06))}
+    else if(type==='serve'){[523,659,784,1046,1319].forEach((f,i)=>beep(f,0.11,'triangle',0.11,i*0.055))}
+    else if(type==='clear'){[523,659,784,1046,784,1046,1319].forEach((f,i)=>beep(f,i===6?0.35:0.1,'triangle',0.12,i*0.08))}
+    else if(type==='care'){beep(660,0.09,'sine',0.08,0);beep(880,0.14,'sine',0.08,0.06)}
+  }catch(_){}
 }
-let S=createState(),timer=0,initialized=false;
-function say(s){try{if(typeof speakText_==='function')speakText_(s,cxLang())}catch(_){}}
-function active(){return $('cxPretendView').classList.contains('active')}
-function limit(extra=0){const reason=typeof cxLimitReason_==='function'?cxLimitReason_(extra):'';if(!reason)return false;try{cxRenderRest(reason)}catch(_){}$('restStopModal').hidden=false;return true}
-function account(){if(S.started&&S.last){const n=Date.now();S.elapsed+=Math.max(0,Math.min(2,(n-S.last)/1000));S.last=n}}
-function stop(){clearInterval(timer);timer=0}
-function saveExit(){if(S.started&&!S.done){account();try{addLocalDailySeconds_(S.elapsed)}catch(_){}S.done=true}S.started=0}
-function exit(){stop();saveExit();APP_STATE.activeGame=null;showView_('homeView');renderHome_()}
-function beginClock(){stop();S.started=Date.now();S.last=S.started;timer=setInterval(()=>{if(!active()||S.done)return;if(!document.hidden)account();else S.last=Date.now();if(limit(S.elapsed/60))exit()},1000)}
-function setBanner(){const b=$('cxPretendHome');b.querySelector('strong').textContent=title();b.querySelector('small').textContent=T('나만의 집에서 요리하고 놀아요','おうちで おりょうりと おせわ','Cook and play in your own home');b.setAttribute('aria-label',title());$('cxPretendTitle').textContent=title();$('cxPretendBack').textContent=T('🏠 홈','🏠 ホーム','🏠 Home')}
-function open(){if(limit())return;stop();S=createState();APP_STATE.activeGame=null;showView_('cxPretendView');setBanner();beginClock();render();say(msg('welcome'))}
-function feedback(){return S.message==='food'?T(label(S.lastFood)+' 넣었어!',label(S.lastFood)+'を いれたよ！','Added '+label(S.lastFood)+'!'):msg(S.message)}
-function action(id){if(S.done||!active())return;applyAction(S,id);render();say(feedback())}
-function shelf(g){if(S.done||!active())return;S.group=g;S.page=0;S.effect='';render()}
-function page(delta){const n=groups[S.group].pages.length;S.page=(S.page+delta+n)%n;S.effect='';render()}
-function finish(){if(S.done||!S.started)return;if(!S.actions){exit();return}account();S.done=true;stop();
- const praise=S.served?phrases.serve:S.cared?['친구와 놀고 마음을 돌봐줬네!','ともだちと あそんで おせわが できたね！','You played with and cared for your friend!']:S.cooked?phrases.ready:['재료를 골라 나만의 놀이를 했네!','ざいりょうを えらんで あそべたね！','You chose ingredients and made your own play!'];const m=T(...praise);
- APP_STATE.activeGame={id:ID,name:title(),area:T('소꿉놀이','おままごと','Pretend play'),level:1,stars:2,praise:m};APP_STATE.currentLevel=1;APP_STATE.correctCount=Math.min(3,S.actions);APP_STATE.gameStartTime=Date.now()-Math.max(1000,Math.round(S.elapsed*1000));APP_STATE._cxAccountAt=null;APP_STATE._finishing=false;
- finishActiveGame_();$('rewardTitle').textContent=m;const row=$('rewardActionRow_122612');if(row){const again=button(T('🏡 다시 놀기','🏡 もういちど','🏡 Play again'),()=>{$('rewardModal').hidden=true;open()},'primary-big-btn');row.replaceChildren(again)}}
-function hotspot(id,cl,icon,fn){const b=button('',fn,'phHot '+cl);b.setAttribute('aria-label',id);b.append(node('span','phHotIcon',icon),node('span','phHotLabel',id));return b}
-function scene(){const box=node('div','phScene');box.id='phScene';
- const fr=hotspot(T('냉장고','れいぞうこ','Fridge'),'phFridge','🥕',()=>shelf(0));box.append(fr);
- const stove=hotspot(T('요리','おりょうり','Cook'),'phStove','🍳',()=>action('cook'));box.append(stove);
- const bowl=button('',()=>action('mix'),'phBowl phHot');bowl.setAttribute('aria-label',T('그릇 섞기','まぜる','Mix bowl'));
- const plate=node('span','phPlate',S.dish?dishes[S.dish][0]:'🥣');bowl.append(plate);
- const contents=node('span','phIngredients');if(!S.dish)S.bowl.forEach(id=>contents.append(pic(id,'phPlaced')));bowl.append(contents,node('span','phHotLabel',S.dish?T(...dishes[S.dish].slice(1)):T('섞기','まぜる','Mix')));box.append(bowl);
- const pet=button('',()=>action('hug'),'phPet'+(S.mood==='💤'?' phSleeping':'')+(S.effect&&S.mood!=='💤'?' phPetMotion':''));pet.setAttribute('aria-label',T('친구 안아주기','ぎゅー','Hug friend'));pet.append(node('span','phMood',S.mood),animal(pets[S.pet]),node('span','phPetName',T(...pets[S.pet].slice(1))));box.append(pet);
- box.append(hotspot(T('책·장난감','えほん・おもちゃ','Toys'),'phToys','🧸',()=>shelf(2)),hotspot(T('침대','ベッド','Bed'),'phBed','🌙',()=>action('nap')),hotspot(T('밥 주기','ごはん','Serve'),'phServe','🍽️',()=>action('serve')),hotspot(T('친구 바꾸기','ともだち','Friend'),'phSwap','🔄',()=>action('pet')));
- if(S.effect){const effect=node('span','phEffect '+(['food','mix','ready','cook'].includes(S.message)?'phEffectKitchen':'phEffectCare'),S.effect);box.append(effect)}
- return box}
-function render(){const root=$('cxPretendContent');root.replaceChildren();setBanner();
- const status=node('div','phStatus');const speech=node('span','phSpeech',feedback());speech.setAttribute('aria-live','polite');status.append(speech,button(T('🔊 듣기','🔊 きく','🔊 Listen'),()=>say(feedback()),'phListen'));root.append(status,scene());
- const dock=node('div','phDock'),tabs=node('div','phTabs');groups.forEach((g,i)=>{const b=button(T(...g.name),()=>shelf(i),'phTab');b.setAttribute('aria-pressed',String(S.group===i));tabs.append(b)});dock.append(tabs);
- const shelfRow=node('div','phShelf');const prev=button('‹',()=>page(-1),'phArrow');prev.setAttribute('aria-label',T('이전 도구','まえ','Previous'));shelfRow.append(prev);
- groups[S.group].pages[S.page].forEach(id=>{const b=button('',()=>action(id),'phTool');b.setAttribute('data-action',id);b.append(pic(id),node('span','phToolName',label(id)));shelfRow.append(b)});
- const next=button('›',()=>page(1),'phArrow');next.setAttribute('aria-label',T('다음 도구','つぎ','Next'));shelfRow.append(next);dock.append(shelfRow);
- const foot=node('div','phFoot');foot.append(node('span','phDots',groups[S.group].pages.map((_,i)=>i===S.page?'●':'○').join(' ')),button(T('✓ 놀이 마치기','✓ おしまい','✓ Finish'),finish,'phFinish'));dock.append(foot);root.append(dock)
+
+function loadProg(){try{return JSON.parse(localStorage.getItem('banjjak_chef_v2')||'{}')||{}}catch(_){return {}}}
+function saveProg(p){try{localStorage.setItem('banjjak_chef_v2',JSON.stringify(p))}catch(_){}}
+const rankName=lv=>lv>=3?T('마스터 셰프','マスターシェフ','Master Chef'):lv===2?T('주니어 셰프','ジュニアシェフ','Junior Chef'):T('꼬마 셰프','ちびっこシェフ','Little Chef');
+const el=(tag,cl,txt)=>{const n=document.createElement(tag);if(cl)n.className=cl;if(txt!==undefined&&txt!==null)n.textContent=txt;return n};
+const btn=(lbl,fn,cl='phBtn')=>{const b=el('button',cl,lbl);b.type='button';b.addEventListener('click',fn);return b};
+const iName=k=>items[k]?T(items[k][1],items[k][2],items[k][3]):k;
+const pName=p=>T(p[1],p[2],p[3]);
+
+function createState(){
+  const pr=loadProg();
+  return {
+    tab:'game', // 'game' | 'care'
+    lv:Math.min(3,Math.max(1,pr.lv||1)),
+    score:pr.score||0,
+    combo:0,
+    ordersDone:0,
+    goalOrders:3,
+    stage:'pick', // 'pick' | 'cook' | 'serve' | 'clear'
+    petIdx:0,
+    order:recipes[0],
+    bowl:[],
+    cookProg:0,
+    cookGoal:5,
+    mood:100,
+    shake:false,
+    burstEmo:'',
+    msg:'',
+    careHeart:60,
+    elapsed:0,
+    last:Date.now(),
+    petAnim:''
+  };
 }
-function init(){if(initialized)return;initialized=true;const home=$('cxPretendHome');home.querySelector('.cxPretendHomeArt').append(pic('apple','cxPretendHomeImage'),animal(pets[1],'cxPretendHomeImage'));setBanner();home.addEventListener('click',open);$('cxPretendBack').addEventListener('click',exit);document.addEventListener('cx:ui-language',()=>{setBanner();if(active())render()});new MutationObserver(()=>{if(!active()){stop();saveExit()}}).observe($('cxPretendView'),{attributes:true,attributeFilter:['class']});document.addEventListener('visibilitychange',()=>{S.last=Date.now()})}
-window.CX_PRETEND_PLAY={activityId:ID,schemaVersion:SCHEMA,items,groups,createState,applyAction,open};
+
+let S=createState(), burstTimer=0;
+
+function pickNextOrder(st){
+  const pool=recipes.filter(r=>r.lv<=st.lv);
+  const next=pool[Math.floor(Math.random()*pool.length)]||recipes[0];
+  st.order=next;
+  st.petIdx=Math.floor(Math.random()*pets.length);
+  st.bowl=[];
+  st.cookProg=0;
+  st.cookGoal=st.lv===1?4:(st.lv===2?5:6);
+  st.stage='pick';
+  st.mood=100;
+  st.petAnim='hop';
+  st.msg=T(pName(pets[st.petIdx])+'가 "'+T(...next.name)+'" 주문했어요!',T(...next.name)+'を つくってね！',pName(pets[st.petIdx])+' wants '+T(...next.name)+'!');
+}
+
+function triggerBurst(emo){
+  S.burstEmo=emo;
+  clearTimeout(burstTimer);
+  burstTimer=setTimeout(()=>{S.burstEmo='';if(active())render()},900);
+}
+
+function applyAction(st, action, payload){
+  if(action==='pick'){
+    if(st.stage!=='pick')return st;
+    if(st.order.need.includes(payload)&&!st.bowl.includes(payload)){
+      st.bowl.push(payload);
+      sfx('pick');
+      st.petAnim='hop';
+      triggerBurst(items[payload][0]);
+      if(st.bowl.length>=st.order.need.length){
+        st.stage='cook';
+        st.msg=T('재료 준비 끝! 냄비를 톡톡 눌러 요리해요! 🔥','おなべを タップして つくろう！🔥','Tap the pot to cook! 🔥');
+        say(st.msg);
+      }else{
+        st.msg=T('좋아! '+iName(payload)+' 쏙! 다음 재료를 찾아봐요!','いいね！つぎの ざいりょうは？','Yum! Find the next ingredient!');
+      }
+    }else if(st.bowl.includes(payload)){
+      st.msg=T('이미 넣었어요! 다른 재료를 골라봐요!','もう はいっているよ！','Already in the bowl!');
+    }else{
+      sfx('wrong');
+      st.combo=0;
+      st.shake=true;
+      setTimeout(()=>{st.shake=false;if(active())render()},350);
+      const left=st.order.need.find(k=>!st.bowl.includes(k));
+      st.msg=T('음~ 이건 주문에 없어요! 힌트: '+items[left][0]+' '+iName(left),'ヒント: '+items[left][0]+' '+iName(left),'Hint: '+items[left][0]+' '+iName(left));
+      say(st.msg);
+    }
+  }else if(action==='stir'){
+    if(st.stage!=='cook')return st;
+    st.cookProg=Math.min(st.cookGoal,st.cookProg+1);
+    sfx('stir');
+    st.petAnim='bounce';
+    triggerBurst(st.cookProg>=st.cookGoal?'✨':'♨️');
+    if(st.cookProg>=st.cookGoal){
+      st.stage='serve';
+      sfx('done');
+      st.msg=T('짜잔! '+st.order.emo+' '+T(...st.order.name)+' 완성! 친구에게 주세요!','できた！'+T(...st.order.name)+'！わたそう！',T(...st.order.name)+' is ready! Serve it!');
+      say(st.msg);
+    }
+  }else if(action==='serve'){
+    if(st.stage!=='serve')return st;
+    st.combo++;
+    const gain=(10+st.lv*5)*Math.min(3,st.combo);
+    st.score+=gain;
+    st.ordersDone++;
+    sfx('serve');
+    triggerBurst('💖');
+    st.petAnim='party';
+    saveProg({lv:st.lv,score:st.score});
+    try{if(typeof window.launchFireworks_==='function'&&st.ordersDone>=st.goalOrders)window.launchFireworks_(T('오늘의 셰프 미션 완료! 👑','シェフミッション クリア！👑','Chef Mission Clear! 👑'),{bursts:3})}catch(_){}
+    if(st.ordersDone>=st.goalOrders){
+      st.stage='clear';
+      sfx('clear');
+      st.msg=T('와! 주문 '+st.goalOrders+'개 대성공! +'+gain+'점','クリア！+'+gain,'Stage Clear! +'+gain);
+      say(T('대단해! 맛있는 요리를 모두 완성했어!','すごい！ぜんぶ おいしく つくれたね！','Amazing! All orders complete!'));
+      try{
+        APP_STATE.activeGame={id:ID,name:title(),area:T('소꿉놀이','おままごと','Playhouse'),level:st.lv,stars:3,praise:T('최고의 셰프가 되었어!','さいこうの シェフだね！','You are a super chef!')};
+        APP_STATE.currentLevel=st.lv;APP_STATE.correctCount=st.ordersDone;APP_STATE.gameStartTime=Date.now()-5000;APP_STATE._cxAccountAt=null;APP_STATE._finishing=false;
+        if(typeof saveGameLevel_==='function')saveGameLevel_(ID,Math.min(3,st.lv+1));
+      }catch(_){}
+    }else{
+      st.msg=T('냠냠! 최고야! '+(st.combo>1?'COMBO ×'+st.combo+'! ':'')+'+'+gain+'점','おいしい！+'+gain,'Yum! +'+gain+' pts!');
+      say(st.msg);
+      setTimeout(()=>{if(active()&&st.stage==='serve'){pickNextOrder(st);render()}},850);
+    }
+  }else if(action==='care'){
+    const act=careActions.find(x=>x.id===payload);
+    if(act){
+      sfx('care');
+      st.careHeart=Math.min(100,st.careHeart+12);
+      st.petAnim='party';
+      triggerBurst(act.emo);
+      st.msg=T(...act.say);
+      say(st.msg);
+    }
+  }
+  return st;
+}
+
+function getTrayItems(st){
+  const set=new Set(st.order.need);
+  const allKeys=Object.keys(items);
+  const want=st.lv===1?6:8;
+  while(set.size<want){
+    const k=allKeys[Math.floor((st.order.id.length*7+set.size*3+st.ordersDone*5)%allKeys.length)];
+    set.add(k);
+  }
+  return [...set].sort();
+}
+
+function render(){
+  const root=$('cxPretendContent');
+  if(!root)return;
+  root.replaceChildren();
+
+  // Top Mode Tabs + Stats HUD
+  const hud=el('div','pgHud');
+  const tabs=el('div','pgTabs');
+  tabs.append(
+    btn(T('🍳 셰프 주문','🍳 オーダー','🍳 Chef Game'),()=>{S.tab='game';if(S.stage==='clear'){S.ordersDone=0;pickNextOrder(S)}render()},'pgTab'+(S.tab==='game'?' active':'')),
+    btn(T('🧸 자유 돌보기','🧸 おせわ','🧸 Care Play'),()=>{S.tab='care';S.msg=T('친구를 예쁘게 돌봐줘요!','やさしく おせわしてね！','Care for your friend!');render()},'pgTab'+(S.tab==='care'?' active':''))
+  );
+  const stats=el('div','pgStats');
+  stats.append(
+    el('span','pgStatPill','👑 Lv.'+S.lv+' '+rankName(S.lv)),
+    el('span','pgStatPill','⭐ '+S.score),
+    S.tab==='game'?el('span','pgStatPill','🎯 '+S.ordersDone+'/'+S.goalOrders):el('span','pgStatPill','💗 '+S.careHeart+'%')
+  );
+  hud.append(tabs,stats);
+  root.append(hud);
+
+  const stage=el('div','pgStage'+(S.shake?' shake':''));
+  const pet=pets[S.petIdx];
+
+  // Guest / Pet + Speech Bubble
+  const topRow=el('div','pgTopRow');
+  const petWrap=el('div','pgPetWrap '+S.petAnim);
+  petWrap.append(el('div','pgPetEmo',pet[0]),el('span','pgPetName',pName(pet)));
+  if(S.burstEmo)petWrap.append(el('div','pgBurst',S.burstEmo));
+  if(S.tab==='game'){
+    const bubble=el('div','pgBubble');
+    bubble.append(el('div','pgBubbleTitle',S.order.emo+' '+T(...S.order.name)));
+    const needs=el('div','pgNeeds');
+    S.order.need.forEach(k=>{
+      const got=S.bowl.includes(k);
+      const chip=el('span','pgNeedChip'+(got?' got':''),items[k][0]+' '+iName(k)+(got?' ✓':''));
+      needs.append(chip);
+    });
+    bubble.append(needs);
+    topRow.append(petWrap,bubble);
+  }else{
+    const bubble=el('div','pgBubble pgBubbleCare');
+    bubble.append(el('div','pgBubbleTitle',S.msg||T('같이 놀고 싶어!','あそぼうよ！','Let’s play!')));
+    const hbar=el('div','pgBar');const hfill=el('div','pgBarFill care');hfill.style.width=S.careHeart+'%';hbar.append(hfill);
+    bubble.append(hbar);
+    topRow.append(petWrap,bubble);
+  }
+  stage.append(topRow);
+
+  // Kitchen Counter
+  if(S.tab==='game'){
+    const counter=el('div','pgCounter');
+    if(S.stage==='pick'){
+      counter.append(el('div','pgCounterMsg',S.msg||T('주문 재료를 쏙쏙 넣어보세요!','ざいりょうを えらぼう！','Pick the ingredients!')));
+      const bowl=el('div','pgBowl');
+      bowl.append(el('span','pgBowlIcon','🥣'));
+      if(!S.bowl.length)bowl.append(el('span','pgBowlEmpty',T('그릇이 비어있어요','まだ からっぽ','Empty bowl')));
+      else S.bowl.forEach(k=>bowl.append(el('span','pgBowlItem',items[k][0])));
+      counter.append(bowl);
+      const tray=el('div','pgTray');
+      getTrayItems(S).forEach(k=>{
+        const b=btn('',()=>{applyAction(S,'pick',k);render()},'pgIng'+(S.bowl.includes(k)?' used':''));
+        b.append(el('span','pgIngEmo',items[k][0]),el('span','pgIngLbl',iName(k)));
+        tray.append(b);
+      });
+      counter.append(tray);
+    }else if(S.stage==='cook'){
+      const pct=Math.round((S.cookProg/S.cookGoal)*100);
+      counter.append(el('div','pgCounterMsg',S.msg));
+      const potBtn=btn('',()=>{applyAction(S,'stir');render()},'pgPotBtn');
+      potBtn.append(
+        el('div','pgSteam',pct>=100?'✨':'♨️'),
+        el('div','pgPotEmo',S.cookProg%2?'🥘':'🍲'),
+        el('strong','',T('톡톡 저어주세요! ('+S.cookProg+'/'+S.cookGoal+')','タップして まぜよう！('+S.cookProg+'/'+S.cookGoal+')','Tap to cook! ('+S.cookProg+'/'+S.cookGoal+')'))
+      );
+      const bar=el('div','pgBar');const fill=el('div','pgBarFill cook');fill.style.width=pct+'%';bar.append(fill);
+      counter.append(potBtn,bar);
+    }else if(S.stage==='serve'){
+      counter.append(el('div','pgCounterMsg',S.msg));
+      const dish=btn('',()=>{applyAction(S,'serve');render()},'pgServeBtn');
+      dish.append(
+        el('div','pgDishEmo',S.order.emo),
+        el('strong','',T(pName(pet)+'에게 맛있게 주기! 🍽️','おともだちに わたす！🍽️','Serve to '+pName(pet)+'! 🍽️'))
+      );
+      counter.append(dish);
+    }else if(S.stage==='clear'){
+      const clr=el('div','pgClearCard');
+      clr.append(
+        el('div','pgClearEmo','🎉👑🎉'),
+        el('h3','',T('오늘의 셰프 미션 대성공!','ミッション クリア！','Chef Mission Complete!')),
+        el('p','',T('누적 점수 ⭐ '+S.score+'점 · 현재 등급: '+rankName(S.lv),'スコア ⭐ '+S.score,'Total ⭐ '+S.score))
+      );
+      const actions=el('div','pgClearBtns');
+      if(S.lv<3)actions.append(btn(T('🚀 다음 셰프 레벨 (Lv.'+(S.lv+1)+')','🚀 つぎの レベル','🚀 Next Level'),()=>{S.lv++;S.ordersDone=0;saveProg({lv:S.lv,score:S.score});pickNextOrder(S);render()},'pgPrimaryBtn'));
+      actions.append(
+        btn(T('🔁 한 판 더!','🔁 もういちど','🔁 Play again'),()=>{S.ordersDone=0;pickNextOrder(S);render()},'pgPrimaryBtn'),
+        btn(T('🧸 친구 돌보기','🧸 おせわする','🧸 Care mode'),()=>{S.tab='care';render()},'pgSoftBtn')
+      );
+      clr.append(actions);
+      counter.append(clr);
+    }
+    stage.append(counter);
+  }else{
+    // Care / Free Sandbox Mode
+    const careGrid=el('div','pgCareGrid');
+    careActions.forEach(a=>{
+      const b=btn('',()=>{applyAction(S,'care',a.id);render()},'pgCareBtn');
+      b.append(el('span','pgCareEmo',a.emo),el('strong','',T(...a.label)));
+      careGrid.append(b);
+    });
+    const switchRow=el('div','pgCareFoot');
+    switchRow.append(
+      btn(T('🐾 다른 친구 부르기','🐾 ともだちを よぶ','🐾 Next friend'),()=>{S.petIdx=(S.petIdx+1)%pets.length;S.petAnim='hop';sfx('pick');render()},'pgSoftBtn'),
+      btn(T('🍳 주문 게임으로!','🍳 オーダーゲームへ','🍳 Back to Chef Game'),()=>{S.tab='game';if(S.stage==='clear'){S.ordersDone=0;pickNextOrder(S)}render()},'pgPrimaryBtn')
+    );
+    stage.append(careGrid,switchRow);
+  }
+  root.append(stage);
+  S.petAnim='';
+}
+
+function setBanner(){
+  const b=$('cxPretendHome');if(!b)return;
+  const st=b.querySelector('strong'), sm=b.querySelector('small');
+  if(st)st.textContent=title();
+  if(sm)sm.textContent=T('손님 주문 · 요리 게이지 · 친구 돌보기 게임!','オーダー・おりょうり・おせわゲーム！','Orders · Cooking gauge · Pet care!');
+  b.setAttribute('aria-label',title());
+}
+
+function open(){
+  if(typeof cxLimitReason_==='function'){
+    const r=cxLimitReason_(0);
+    if(r){if(typeof cxRenderRest==='function')cxRenderRest(r);const m=$('restStopModal');if(m)m.hidden=false;return}
+  }
+  S=createState();
+  pickNextOrder(S);
+  APP_STATE.activeGame=null;
+  showView_('cxPretendView');
+  $('cxPretendTitle').textContent=title();
+  $('cxPretendBack').textContent=T('🏠 홈','🏠 ホーム','🏠 Home');
+  render();
+  say(T('반짝 소꿉놀이 셰프 하우스에 오신 걸 환영해요!','きらきら おままごとへ ようこそ！','Welcome to Sparkle Chef Playhouse!'));
+}
+
+function exit(){
+  if(S&&S.elapsed>0){try{addLocalDailySeconds_(S.elapsed)}catch(_){}}
+  clearTimeout(burstTimer);
+  APP_STATE.activeGame=null;
+  showView_('homeView');
+  renderHome_();
+}
+
+function init(){
+  const home=$('cxPretendHome');if(!home)return;
+  setBanner();
+  home.addEventListener('click',open);
+  const back=$('cxPretendBack');if(back)back.addEventListener('click',exit);
+  document.addEventListener('cx:ui-language',()=>{setBanner();if(active())render()});
+}
+
+window.CX_PRETEND_PLAY={activityId:ID,schemaVersion:SCHEMA,items,groups,recipes,createState,applyAction,open};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
