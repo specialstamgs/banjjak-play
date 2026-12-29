@@ -5557,11 +5557,13 @@ body.cxChefFull #v25VersionRibbon{display:none!important}
     </header>
     <div id="v25VersionRibbon" aria-label="버전 및 변경 안내">
       <div id="v25RibbonMain">
-        <span id="v25VerBadge">v12.29.40-1005-gemeni</span>
-        <span id="v25VerSummary">12.29.40-1005-gemeni (12/29 10:05 JST): 대모험 ?블록·발판 간격 및 머리박기 판정 수정(턱 위 점프 OK) + 와이드 3룸 소꿉놀이</span>
+        <span id="v25VerBadge">v12.29.42-1044-gemeni</span>
+        <span id="v25VerSummary">12.29.42-1044-gemeni (12/29 10:44 JST): 소방차 겹침(동물·도와줘 버튼) 수정 + 불꽃 성장 강화 + 45초 시간제한 추가</span>
         <button type="button" id="v25VerToggleBtn" aria-expanded="false">이력 ▾</button>
       </div>
       <ul id="v25VerHistory" hidden>
+<li><b>12.29.42-1044-gemeni</b> (12/29 10:44 JST): 반짝 소방대 구조 동물/도와줘 버튼을 물 뿌리기 버튼 밖(우측 상단)으로 분리, 안 끄면 불꽃 성장 강화, 45초 제한 타이머 및 다시 도전 모달 추가</li>
+<li><b>12.29.41-1042-gemeni</b> (12/29 10:42 JST): 반짝 소방대 신고 단계 실제 음성 체크 적용 — 말하기 버튼 누르면 음성 인식(SpeechRecognition)·마이크 음량 감지로 확인 후에만 진행</li>
 <li><b>12.29.40-1005-gemeni</b> (12/29 10:05 JST): 대모험 ?블록과 발판 간격 확보(하늘 발판 186/블록 312, 피날레 블록 250) 및 머리박기 판정 완화 — 턱 위에서도 점프해 바로 열림</li>
 <li><b>12.29.39-0952-gemeni</b> (12/29 09:52 JST): 소꿉놀이 와이드 3룸 하우스(점프 제거) — 요리 미션·3회 돌리기·요리 퀴즈 + 밥주기·양치 + 3쪽 그림책·불끄기·자장가 재우기(gpt.12.29.38 소방차 반영 유지)</li>
 <li><b>12.29.38.0823-gpt</b> : 소방차 자동 이동 / 상황형 장비 / 호스 조준 대원 / 동물 상처·반창고 (Gemini37 보존)</li>
@@ -10474,7 +10476,7 @@ body.cxChefFull #v25VersionRibbon{display:none!important}
     }
   })();
 // ===== 12.26.10-chatgpt / cx.village-reward.v1 =====
-const CX_VERSION='12.29.40-1005-gemeni';window.BANJJAK_VERSION=CX_VERSION;
+const CX_VERSION='12.29.42-1044-gemeni';window.BANJJAK_VERSION=CX_VERSION;
 const CX_DICT={"다음 칸에 올 그림은 무엇일까?": ["つぎに くる えは どれかな？", "Which picture comes next?"], "혼자만 다른 그림을 콕 눌러줘!": ["ひとつだけ ちがう えを えらんでね！", "Tap the one that is different!"], "과일이 모두 몇 개일까?": ["くだものは ぜんぶで いくつ？", "How many fruits are there?"], "반짝이는 순서를 보고 똑같이 눌러줘!": ["ひかる じゅんばんを おぼえて おしてね！", "Watch the lights, then copy the order!"], "검은 그림자는 누구일까?": ["くろい かげは だれかな？", "Who is in the shadow?"], "어느 바구니에 과일이 더 많을까?": ["どちらの かごに くだものが おおいかな？", "Which basket has more fruit?"], "버튼을 눌러 세 나라 말을 들어보자!": ["ボタンを おして 3つの ことばを きこう！", "Tap to hear three languages!"], "반짝이는 건반을 따라 딩동댕 연주해 봐!": ["ひかる けんばんを おして ひいてみよう！", "Follow the glowing keys!"], "들려주는 친구는 누구일까?": ["きこえた ことばの えは どれかな？", "Which picture matches the word?"], "제일 작은 친구부터 순서대로 눌러볼까?": ["ちいさい ものから じゅんばんに おそう！", "Tap from smallest to biggest!"], "제일": ["いちばん", "The"], "작은 친구": ["ちいさい もの", "smallest"], "부터 순서대로 눌러줘!": ["から じゅんばんに おしてね！", "first, then in order!"], "장볼 것을 기억해 줘!": ["かう ものを おぼえてね！", "Remember the shopping list!"], "마트에 출발!": ["おみせへ いこう！", "Let's go shopping!"], "바구니에 담아줘!": ["かごに いれてね！", "Put them in the basket!"], "ㄱ·ㄴ·ㄷ과 ㅏ·ㅗ를 합쳐서 글자를 만들어 봐!": ["ㄱ・ㄴ・ㄷ と ㅏ・ㅗ を あわせて もじを つくろう！", "Combine ㄱ, ㄴ, ㄷ and ㅏ, ㅗ to make letters!"], "손가락과 스탬프로 반짝반짝 그림을 그려 봐!": ["ゆびと スタンプで おえかきしよう！", "Draw with your finger and stamps!"], "서두르는 산타와 딩동댕 연주해요!": ["サンタさんと リズムで あそぼう！", "Play a rhythm with Santa!"], "들리는 한글 단어는 무엇일까?": ["きこえた かんこくごの ことばは どれ？", "Which Korean word did you hear?"], "이 소리로 시작하는 친구는 누구일까?": ["この おとで はじまる えは どれ？", "Which picture starts with this sound?"], "다시 보기": ["もういちど みる", "Watch again"], "다시 듣기": ["もういちど きく", "Listen again"], "소리 다시 듣기": ["おとを もういちど きく", "Hear the sound again"], "소리 듣기": ["おとを きく", "Hear the sound"], "문제 듣기": ["もんだいを きく", "Hear the question"], "세 나라 말 차례로 듣기": ["3つの ことばを じゅんばんに きく", "Hear all three languages"], "다음 친구 만나기": ["つぎの ともだち", "Next friend"], "쟁반이 비어 있어요": ["トレーは からっぽだよ", "The tray is empty"], "담기": ["いれる", "Add"], "배달하기!": ["おとどけ！", "Deliver!"], "을 찾아 콕 눌러줘!": ["を さがして おしてね！", "— tap this color!"], "연주 끝내기": ["えんそう おしまい", "Finish playing"], "의": ["の", "What is the"], "반댓말": ["はんたいの ことば", "opposite"], "은?": ["は？", "?"], "한글 놀이 완료": ["ハングルあそび おしまい", "Finish Hangul play"], "천천히 눌러도 괜찮아! 한글 소리도 들어보자!": ["ゆっくりで いいよ！ハングルの おとを きこう！", "Take your time! Listen to Korean sounds!"], "한글 소리 퀴즈 도전!": ["ハングル おとクイズ！", "Hangul sound quiz!"], "지우기": ["けす", "Clear"], "다 그렸어요!": ["かけたよ！", "All done!"], "현지 말 미리 듣기": ["その くにの ことばを きく", "Hear the local language"], "영상통화 연결됨!": ["でんわが つながったよ！", "Video call connected!"], "신나는 리듬!": ["たのしい リズム！", "Fun rhythm!"], "징글벨": ["ジングルベル", "Jingle Bells"], "반짝별": ["きらきらぼし", "Twinkle Star"], "비행기": ["ひこうき", "Airplane"], "박자 반짝:": ["リズム:", "Beats:"], "딸랑딸랑 종!": ["リンリン ベル！", "Ringing bell!"], "둥둥 북소리!": ["ドンドン たいこ！", "Booming drum!"], "반짝 실로폰!": ["キラキラ もっきん！", "Sparkly xylophone!"], "호호호 산타!": ["ホッホッホ サンタ！", "Ho ho ho, Santa!"], "비밀 열어보기!": ["ひみつを みる！", "Reveal the secret!"], "다음 궁금증": ["つぎの ふしぎ", "Next question"], "전체": ["すべて", "All"], "과일": ["くだもの", "Fruit"], "동물": ["どうぶつ", "Animals"], "빵집": ["パンやさん", "Bakery"], "탈것": ["のりもの", "Vehicles"], "날씨": ["てんき", "Weather"], "친구가 선물을 받았어요! 어떤 표정일까요?": ["プレゼントを もらったよ！どんな かおかな？", "A friend got a present! How might they feel?"], "장난감이 망가졌어요. 어떤 마음일까요?": ["おもちゃが こわれたよ。どんな きもちかな？", "A toy broke. How might they feel?"], "밤이 깊어 졸려요. 어떤 표정일까요?": ["よるに なって ねむいよ。どんな かおかな？", "It's late and they're sleepy. Which face?"], "누군가 소리를 크게 질러서 깜짝 놀랐어요!": ["おおきな おとに びっくりしたよ！", "A loud sound surprised them!"], "친구가 내 블록을 무너뜨려 속상하고 화가 났어요.": ["つみきを こわされて かなしくて おこったよ。", "Someone knocked down the blocks and they feel upset."], "엄마·아빠가 꼬옥 안아주셨어요! 어떤 기분일까요?": ["ママと パパが ぎゅっと してくれたよ！", "A parent gave a big hug! How might they feel?"], "맛있는 딸기 케이크를 한 입 먹었어요!": ["おいしい いちごケーキを ひとくち！", "A bite of delicious strawberry cake!"], "무릎을 쿵 부딪혀서 눈물이 났어요.": ["ひざを ぶつけて なみだが でたよ。", "They bumped their knee and cried."], "처음 보는 친구에게 인사하려니 조금 쑥스러워요.": ["はじめての ともだちに あいさつするのは てれるね。", "They feel shy greeting a new friend."], "어려운 퍼즐을 스스로 다 맞혔어요!": ["むずかしい パズルが ひとりで できたよ！", "They finished a tricky puzzle!"], "재미있는 산타 노래를 들으며 춤추고 있어요!": ["たのしい サンタの うたで おどっているよ！", "They're dancing to a fun song!"], "하늘에서 첫눈이 펑펑 내리는 걸 보고 있어요.": ["はつゆきが たくさん ふっているよ。", "They're watching the first snowfall."], "멍멍! 왈왈! 소리를 내는 친구는 누구일까?": ["ワンワン！ なくのは だれかな？", "Woof woof! Who makes this sound?"], "야옹~ 하고 우는 귀여운 친구는 누구일까?": ["ニャー！ なくのは だれかな？", "Meow! Who makes this sound?"], "삐약삐약! 노란 병아리 친구를 찾아줘!": ["ピヨピヨ！ きいろい ひよこを さがそう！", "Peep peep! Find the little yellow chick!"], "어흥~! 멋진 갈기를 가진 동물은 누구일까?": ["ガオー！ たてがみが あるのは だれ？", "Roar! Who has a mane?"], "개굴개굴! 연못에서 폴짝 뛰는 친구는?": ["ケロケロ！ いけで はねるのは だれ？", "Ribbit! Who hops by the pond?"], "음메~! 맛있는 우유를 주는 친구는 누구일까?": ["モー！ ミルクを くれるのは だれ？", "Moo! Who gives us milk?"], "꿀꿀! 분홍색 코가 귀여운 친구는?": ["ブーブー！ ピンクの はなの どうぶつは？", "Oink! Who has a pink snout?"], "꼬끼오~! 아침을 깨워주는 친구는?": ["コケコッコー！ あさに なくのは？", "Cock-a-doodle-doo! Who calls in the morning?"], "꽥꽥! 물 위를 동동 떠다니는 친구는?": ["ガーガー！ みずに うかぶのは？", "Quack! Who floats on water?"], "끼끼~! 바나나를 좋아하는 나무 친구는?": ["キーキー！ きのうえで あそぶのは？", "Ooh ooh! Who plays in trees?"], "밥 먹기 전에는 무엇을 해야 할까?": ["ごはんの まえに なにを する？", "What do we do before eating?"], "코~ 자기 전에는 무엇을 할까?": ["ねる まえに なにを する？", "What do we do before bed?"], "신나게 놀고 난 뒤에는 무엇을 할까?": ["あそんだ あとは なにを する？", "What do we do after playing?"], "밖에 놀러 나갈 때 비가 와요! 무엇을 챙길까?": ["そとに あめが ふっているよ！ なにを もつ？", "It's raining outside! What should we take?"], "재채기가 나올 것 같아요! 무엇을 대고 할까?": ["くしゃみが でそう！ なにで おおう？", "A sneeze is coming! How can we cover it?"], "아침에 일어나면 가장 먼저 뭐라고 할까?": ["あさ おきたら なんて いう？", "What can we say in the morning?"], "목을 말라요! 건강한 음료는 무엇일까?": ["のどが かわいたよ！ なにを のむ？", "I'm thirsty! What can I drink?"], "밖에서 들어오면 신발은 어디에 둘까?": ["おうちに かえったら くつは どうする？", "What do we do with shoes when we get home?"], "밤이 늦어 졸릴 때는 어디로 갈까?": ["よる ねむくなったら どこへ いく？", "Where do we go when sleepy at night?"], "친구에게 장난감을 빌렸을 때 어떻게 할까?": ["おもちゃを かりたら なんて いう？", "What can we say after borrowing a toy?"], "추운 겨울에 밖에 나갈 때는 무엇을 입을까?": ["さむい ふゆに そとへ いくとき なにを きる？", "What should we wear outside in cold winter?"], "쓰레기를 버릴 때는 어디에 쏙 넣을까?": ["ごみは どこに すてる？", "Where does rubbish go?"], "오늘의 15분 놀이 완료!": ["きょうの 15ふん おしまい！", "Today's 15 minutes are done!"], "눈을 반짝 쉬게 해줄 시간이에요. 물 한 모금 마시고 꼬옥 안아주세요! 내일 또 만나자": ["おめめを やすめて おみずを のもう。 また あした！", "Rest your eyes and have some water. See you tomorrow!"], "알겠어요, 내일 만나요!": ["また あした！", "See you tomorrow!"], "다음 놀이 고르기": ["ホームへ", "Back home"], "나의 반짝 스티커북": ["わたしの シールブック", "My sticker book"], "나의 첫 상상여행": ["はじめての そうぞうりょこう", "My dream trip"], "정답도 점수도 없어요! 가보고 싶은 도시를 골라볼까요?": ["せいかいも てんすうも ないよ！ まちを えらぼう！", "No scores or wrong answers! Pick a city."], "홈으로 돌아가기": ["ホームへ もどる", "Back home"]};
 const CX_WORDS={"우유": ["ぎゅうにゅう", "milk"], "딸기": ["いちご", "strawberry"], "빵": ["パン", "bread"], "사과": ["りんご", "apple"], "바나나": ["バナナ", "banana"], "달걀": ["たまご", "egg"], "치즈": ["チーズ", "cheese"], "당근": ["にんじん", "carrot"], "토마토": ["トマト", "tomato"], "포도": ["ぶどう", "grapes"], "멜론": ["メロン", "melon"], "귤": ["みかん", "orange"], "주먹밥": ["おにぎり", "rice ball"], "주스": ["ジュース", "juice"], "아이스크림": ["アイス", "ice cream"], "크루아상": ["クロワッサン", "croissant"], "컵케이크": ["カップケーキ", "cupcake"], "도넛": ["ドーナツ", "donut"], "식빵": ["しょくパン", "bread"], "바게트": ["バゲット", "baguette"], "프레첼": ["プレッツェル", "pretzel"], "딸기 케이크": ["いちごケーキ", "strawberry cake"], "팬케이크": ["パンケーキ", "pancake"], "쿠키": ["クッキー", "cookie"], "베이글": ["ベーグル", "bagel"], "토끼": ["うさぎ", "rabbit"], "강아지": ["いぬ", "dog"], "고양이": ["ねこ", "cat"], "곰": ["くま", "bear"], "판다": ["パンダ", "panda"], "사자": ["ライオン", "lion"], "개구리": ["かえる", "frog"], "병아리": ["ひよこ", "chick"], "여우": ["きつね", "fox"], "코알라": ["コアラ", "koala"], "돼지": ["ぶた", "pig"], "원숭이": ["さる", "monkey"], "크다": ["おおきい", "big"], "작다": ["ちいさい", "small"], "낮": ["ひる", "day"], "밤": ["よる", "night"], "뜨겁다": ["あつい", "hot"], "차갑다": ["つめたい", "cold"], "빠르다": ["はやい", "fast"], "느리다": ["おそい", "slow"], "길다": ["ながい", "long"], "짧다": ["みじかい", "short"], "높다": ["たかい", "high"], "낮다": ["ひくい", "low"], "많다": ["おおい", "many"], "적다": ["すくない", "few"], "무겁다": ["おもい", "heavy"], "가볍다": ["かるい", "light"], "밝다": ["あかるい", "bright"], "어둡다": ["くらい", "dark"], "열다": ["あける", "open"], "닫다": ["しめる", "close"], "올라가다": ["のぼる", "go up"], "내려가다": ["おりる", "go down"], "기쁘다": ["うれしい", "happy"], "슬프다": ["かなしい", "sad"], "시끄럽다": ["うるさい", "loud"], "조용하다": ["しずか", "quiet"], "앞": ["まえ", "front"], "뒤": ["うしろ", "back"], "젖다": ["ぬれる", "wet"], "마르다": ["かわく", "dry"], "시작": ["はじめ", "start"], "끝": ["おわり", "end"], "빨강": ["あか", "red"], "별": ["ほし", "star"], "버스": ["バス", "bus"], "꽃": ["はな", "flower"], "기차": ["でんしゃ", "train"], "구름": ["くも", "cloud"], "모자": ["ぼうし", "hat"], "비행기": ["ひこうき", "plane"], "하트": ["ハート", "heart"], "의자": ["いす", "chair"], "나비": ["ちょうちょ", "butterfly"], "양말": ["くつした", "socks"], "사탕": ["あめ", "candy"], "시계": ["とけい", "clock"], "수박": ["すいか", "watermelon"], "책": ["ほん", "book"], "드럼": ["ドラム", "drum"], "케이크": ["ケーキ", "cake"], "컵": ["コップ", "cup"], "우산": ["かさ", "umbrella"], "풍선": ["ふうせん", "balloon"], "신발": ["くつ", "shoes"], "빨간색": ["あか", "red"], "노란색": ["きいろ", "yellow"], "초록색": ["みどり", "green"], "파란색": ["あお", "blue"], "보라색": ["むらさき", "purple"], "주황색": ["オレンジ", "orange"], "김밥": ["キンパ", "gimbap"], "오니기리": ["おにぎり", "onigiri"], "한복": ["ハンボク", "hanbok"], "유카타": ["ゆかた", "yukata"], "떡국": ["トックク", "rice cake soup"], "당고": ["おだんご", "dango"], "세종대왕님": ["セジョンおう", "King Sejong"], "벚꽃": ["さくら", "cherry blossoms"], "반갑게 인사하기": ["あいさつ", "greeting"], "호떡": ["ホットク", "hotteok"], "피자": ["ピザ", "pizza"], "햄버거": ["ハンバーガー", "hamburger"], "장화": ["ながぐつ", "boots"], "야구 모자": ["ぼうし", "baseball cap"], "겨울 장갑": ["てぶくろ", "gloves"], "수영 안경": ["ゴーグル", "goggles"], "막대사탕": ["キャンディ", "lollipop"], "타코": ["タコス", "taco"], "공룡": ["きょうりゅう", "dinosaur"], "로봇": ["ロボット", "robot"], "선인장": ["サボテン", "cactus"], "단풍": ["もみじ", "maple leaves"], "화내기": ["おこる", "getting angry"], "도망가기": ["にげる", "running away"], "얼음 조각": ["こおり", "ice"], "오이": ["きゅうり", "cucumber"]};
 function cxLang(){return ['ko','ja','en'].includes(APP_STATE.settings.default_lang)?APP_STATE.settings.default_lang:'ko'}
@@ -20824,8 +20826,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 const ID='cx.fire-rescue',SCHEMA=1,$=id=>document.getElementById(id),T=(...a)=>typeof cxT==='function'?cxT(...a):a[0];
 const name=()=>T('반짝 소방대','きらきら しょうぼうたい','Sparkle Fire Crew');
 const missions=[
- {icon:'🏠',name:['작은 집','ちいさな おうち','Little house'],spots:[[53,47],[79,47],[66,19],[34,42]],initial:2,spreadEvery:7,growth:.12},
- {icon:'🌳',name:['마을 정원','むらの にわ','Village garden'],spots:[[30,48],[57,58],[85,48],[43,24],[74,24]],initial:3,spreadEvery:5.5,growth:.17},
+ {icon:'🏠',name:['작은 집','ちいさな おうち','Little house'],spots:[[53,47],[79,47],[66,19],[34,42]],initial:2,spreadEvery:6,growth:.22},
+ {icon:'🌳',name:['마을 정원','むらの にわ','Village garden'],spots:[[30,48],[57,58],[85,48],[43,24],[74,24]],initial:3,spreadEvery:4.8,growth:.26},
  {icon:'🏘️',name:['마을 광장','むらの ひろば','Village square'],spots:[[27,36],[49,27],[73,42],[83,19],[43,51]],initial:3,spreadEvery:7,growth:.10}
 ];
 const gearBank={
@@ -20903,25 +20905,130 @@ function startFrames(){if(frameTimer)return;frameAt=Date.now();frameTimer=setInt
 function caller(){const n=missions[S.mission].name;return T('여보세요? '+n[0]+'에 장난감 불이 났어요! 도와주세요!','もしもし？'+n[1]+'で おもちゃの ひが でたよ！たすけて！','Hello? There is a pretend fire at the '+n[2].toLowerCase()+'! Please help!')}
 function replyText(){return T('알았어요! 곧바로 출동할게요!','わかりました！すぐ しゅつどうします！','Okay! We are on our way!')}
 function text(){return S.phase==='radio'?caller():S.phase==='gear'?T(...gearBank[S.gear[S.gearStep]].ask):T(...guide[S.message])}
-function matchesReply(t,l){const x=String(t||'').toLowerCase().replace(/[\s。、!?！？.,]/g,'');return l==='ja'?/わか(った|りました|りましたよ)|分か(った|りました)|出動|しゅつどう|すぐいく|すぐ行く/.test(x):l==='en'?/okay|ok|onmyway|onourway|coming|wewillhelp|dispatch|gotit/.test(x):/알았|알겠|출동|갈게|갈께|도와줄/.test(x)}
-function cancelRadio(){clearTimeout(listenTimer);listenTimer=0;if(recognition){const r=recognition;recognition=null;try{r.abort()}catch(_){}}}
+let micStream=null,micRaf=0,micCtx=null;
+function matchesReply(t,l){const x=String(t||'').toLowerCase().replace(/[\s。、!?！？.,]/g,'');return l==='ja'?/わか(った|りました|りましたよ)|分か(った|りました)|出動|しゅつどう|すぐいく|すぐ行く|はい|うん|よし/.test(x):l==='en'?/okay|ok|onmyway|onourway|coming|wewillhelp|dispatch|gotit|yes|go|help/.test(x):/알았|알겠|출동|갈게|갈께|도와줄|네|응|좋아|고|가요/.test(x)}
+function cancelRadio(){clearTimeout(listenTimer);listenTimer=0;if(micRaf){cancelAnimationFrame(micRaf);micRaf=0;}if(micStream){try{micStream.getTracks().forEach(t=>t.stop())}catch(_){}micStream=null;}if(micCtx){try{micCtx.close()}catch(_){}micCtx=null;}if(recognition){const r=recognition;recognition=null;try{r.abort()}catch(_){}}}
 function scheduleMove(){clearTimeout(moveTimer);moveTimer=0;const phase=S.phase;if(phase!=='relocate'&&phase!=='driving')return;const s=S;moveTimer=setTimeout(()=>{if(active()&&S===s&&S.phase===phase&&!document.hidden)go(phase==='driving'?'arrive':'next')},phase==='driving'?3000:1800)}
 function radioSay(t){try{if(typeof speakText_==='function')speakText_(t,cxLang())}catch(_){}}
+async function startMicVolumeCheck(valid,feedback,done,buttonEl){
+ if(!navigator.mediaDevices||typeof navigator.mediaDevices.getUserMedia!=='function'){
+  S.radioStatus='idle';done.hidden=true;buttonEl.disabled=false;
+  feedback.textContent=T('마이크를 사용할 수 없어요. 권한을 허용하거나 다시 눌러 주세요.','マイクが つかえないよ。きょかしてから もういちど おしてね。','Microphone unavailable. Allow access and try again.');
+  return;
+ }
+ try{
+  if(typeof cxStopAudio_==='function')cxStopAudio_();
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});
+  if(!valid()){cancelRadio();return;}
+  const AC=window.AudioContext||window.webkitAudioContext;
+  micCtx=new AC();
+  if(micCtx.state==='suspended')await micCtx.resume().catch(()=>{});
+  const src=micCtx.createMediaStreamSource(micStream);
+  const analyser=micCtx.createAnalyser();
+  analyser.fftSize=512;
+  src.connect(analyser);
+  const buf=new Uint8Array(analyser.fftSize);
+  let voiceMs=0,lastTs=performance.now();
+  S.radioStatus='listening';
+  feedback.textContent=T('🎙️ 소리를 듣고 있어요! 크게 말해 보세요!','🎙️ こえを きいてるよ！ おおきく いってね！','🎙️ Listening! Speak loudly!');
+  const tick=(now)=>{
+   if(!valid()||!micStream)return;
+   const dt=Math.min(120,Math.max(0,now-lastTs));lastTs=now;
+   analyser.getByteTimeDomainData(buf);
+   let sum=0;for(let i=0;i<buf.length;i++){const v=(buf[i]-128)/128;sum+=v*v;}
+   const rms=Math.sqrt(sum/buf.length);
+   if(rms>0.045)voiceMs+=dt;else voiceMs=Math.max(0,voiceMs-dt*0.35);
+   const dots=voiceMs>280?'●●●':voiceMs>140?'●●○':voiceMs>40?'●○○':'○○○';
+   feedback.textContent=T('🎙️ 소리를 듣고 있어요! '+dots,'🎙️ こえを きいてるよ！ '+dots,'🎙️ Listening! '+dots);
+   if(voiceMs>=420){
+    cancelRadio();S.radioStatus='verified';done.hidden=false;buttonEl.disabled=true;
+    feedback.textContent=T('✅ 목소리를 들었어요! 출동해요!','✅ こえが きこえたよ！ しゅつどう！','✅ Voice heard! Dispatching!');
+    listenTimer=setTimeout(()=>{if(valid())go('reply')},600);
+    return;
+   }
+   micRaf=requestAnimationFrame(tick);
+  };
+  micRaf=requestAnimationFrame(tick);
+  listenTimer=setTimeout(()=>{
+   if(!valid())return;
+   cancelRadio();S.radioStatus='idle';done.hidden=true;buttonEl.disabled=false;
+   feedback.textContent=T('목소리가 잘 안 들렸어요. 말하기 버튼을 다시 누르고 크게 말해 주세요!','こえが きこえなかったよ。もういちど おおきく いってね！','Could not hear your voice. Tap Talk and speak loudly!');
+  },9000);
+ }catch(_){
+  cancelRadio();if(!valid())return;
+  S.radioStatus='idle';done.hidden=true;buttonEl.disabled=false;
+  feedback.textContent=T('마이크 권한이 꺼져 있어요. 허용한 뒤 다시 눌러 주세요!','マイクの きょかが オフだよ。きょかしてから おしてね！','Microphone permission is off. Allow it and try again!');
+ }
+}
 async function speakReply(e,feedback,done,buttonEl){
  if(e!==epoch||!active()||S.phase!=='radio'||S.radioStatus==='checking'||S.radioStatus==='listening')return;
- const st=S,valid=()=>S===st&&e===epoch&&active()&&S.phase==='radio';const lang=typeof cxLang==='function'?cxLang():'ko',code=lang==='ja'?'ja-JP':lang==='en'?'en-US':'ko-KR';
+ cancelRadio();
+ const st=S,valid=()=>S===st&&e===epoch&&active()&&S.phase==='radio';
+ const lang=typeof cxLang==='function'?cxLang():'ko',code=lang==='ja'?'ja-JP':lang==='en'?'en-US':'ko-KR';
  const C=window.SpeechRecognition||window.webkitSpeechRecognition;
- const fallback=()=>{if(!valid())return;cancelRadio();S.radioStatus='practice';feedback.textContent=T('따라 말한 뒤 아래 버튼을 눌러요. 음성은 확인하지 않아요.','まねして いったら ボタンを おしてね。おとは かくにんしないよ。','Say the reply, then tap below. Your voice is not checked.');done.hidden=false;buttonEl.disabled=false;radioSay(replyText())};
- S.radioStatus='checking';buttonEl.disabled=true;feedback.textContent=T('말하기 준비 중…','おはなしの じゅんび…','Getting ready…');
- // Only on-device recognition with an already installed language pack; never use cloud recognition.
- if(!C||typeof C.available!=='function'){fallback();return}
- listenTimer=setTimeout(fallback,4500);
- try{const available=await C.available({langs:[code],processLocally:true});if(!valid()||S.radioStatus!=='checking')return;clearTimeout(listenTimer);if(available!=='available'){fallback();return}
- const r=new C();if(!('processLocally' in r)){fallback();return}r.processLocally=true;r.lang=code;r.continuous=false;r.interimResults=false;
- if(typeof cxStopAudio_==='function')cxStopAudio_();recognition=r;S.radioStatus='listening';feedback.textContent=T('🎙️ 지금 말해 보세요!','🎙️ いま いってみよう！','🎙️ Speak now!');
- r.onresult=ev=>{if(!valid()||recognition!==r)return;const t=ev.results?.[0]?.[0]?.transcript||'';cancelRadio();if(matchesReply(t,lang)){go('reply')}else{S.radioStatus='idle';feedback.textContent=T('좋아! 한 번 더 말해 볼까?','いいね！もういちど いってみよう！','Nice try! Let’s say it once more!');buttonEl.disabled=false;radioSay(replyText())}};
- r.onerror=()=>{if(valid()&&recognition===r)fallback()};r.onend=()=>{if(valid()&&recognition===r)fallback()};r.start();listenTimer=setTimeout(()=>{if(valid())fallback()},10000);
- }catch(_){fallback()}
+ done.hidden=true;
+ S.radioStatus='checking';buttonEl.disabled=true;
+ feedback.textContent=T('🎙️ 마이크 준비 중…','🎙️ マイクの じゅんび…','🎙️ Starting microphone…');
+ if(!C){await startMicVolumeCheck(valid,feedback,done,buttonEl);return;}
+ try{
+  const r=new C();
+  r.lang=code;r.continuous=false;r.interimResults=true;r.maxAlternatives=3;
+  if(typeof cxStopAudio_==='function')cxStopAudio_();
+  recognition=r;S.radioStatus='listening';
+  let heardAny=false,settled=false;
+  feedback.textContent=T('🎙️ 지금 크게 따라 말해 보세요!','🎙️ いま おおきく いってみよう！','🎙️ Speak the reply now!');
+  r.onresult=ev=>{
+   if(!valid()||recognition!==r||settled)return;
+   let finalTxt='',interimTxt='';
+   for(let i=0;i<ev.results.length;i++){
+    const res=ev.results[i],txt=(res[0]&&res[0].transcript)||'';
+    if(res.isFinal)finalTxt+=txt+' ';else interimTxt+=txt+' ';
+   }
+   const combined=(finalTxt||interimTxt).trim();
+   if(combined)heardAny=true;
+   feedback.textContent=T('🎙️ 듣는 중: "'+combined+'"','🎙️ きいてるよ: "'+combined+'"','🎙️ Hearing: "'+combined+'"');
+   const alts=ev.results?.[0]?Array.from(ev.results[0]).map(a=>a.transcript||''):[combined];
+   if(alts.some(a=>matchesReply(a,lang))){
+    settled=true;cancelRadio();S.radioStatus='verified';done.hidden=false;buttonEl.disabled=true;
+    feedback.textContent=T('✅ 잘 말했어요! ("'+combined+'") 출동!','✅ じょうずに いえたよ！ しゅつどう！','✅ Great job! Dispatching!');
+    listenTimer=setTimeout(()=>{if(valid())go('reply')},600);
+    return;
+   }
+   if(finalTxt.trim()){
+    settled=true;cancelRadio();S.radioStatus='idle';done.hidden=true;buttonEl.disabled=false;
+    feedback.textContent=T('방금 "'+finalTxt.trim()+'"로 들렸어요. 다시 말해 볼까요?','いま "'+finalTxt.trim()+'" と きこえたよ。もういちど いってね！','Heard "'+finalTxt.trim()+'". Try saying it once more!');
+    radioSay(replyText());
+   }
+  };
+  r.onerror=async(err)=>{
+   if(!valid()||recognition!==r||settled)return;
+   const codeErr=err&&err.error||'';
+   cancelRadio();
+   if(codeErr==='not-allowed'||codeErr==='service-not-allowed'){
+    S.radioStatus='idle';done.hidden=true;buttonEl.disabled=false;
+    feedback.textContent=T('마이크 권한을 허용해 주세요!','マイクの きょかを おねがいします！','Please allow microphone access!');
+    return;
+   }
+   await startMicVolumeCheck(valid,feedback,done,buttonEl);
+  };
+  r.onend=()=>{
+   if(!valid()||recognition!==r||settled)return;
+   cancelRadio();
+   if(!heardAny){
+    S.radioStatus='idle';done.hidden=true;buttonEl.disabled=false;
+    feedback.textContent=T('목소리가 잘 안 들렸어요. 말하기 버튼을 다시 눌러 주세요!','こえが きこえなかったよ。もういちど おしてね！','Could not hear you. Tap Talk and try again!');
+   }
+  };
+  r.start();
+  listenTimer=setTimeout(()=>{
+   if(!valid()||settled)return;
+   cancelRadio();S.radioStatus='idle';done.hidden=true;buttonEl.disabled=false;
+   feedback.textContent=T('시간이 지났어요. 말하기 버튼을 다시 눌러 주세요!','もういちど おはなしボタンを おしてね！','Time out. Tap Talk to try again!');
+  },10000);
+ }catch(_){
+  cancelRadio();
+  await startMicVolumeCheck(valid,feedback,done,buttonEl);
+ }
 }
 
 function say(){try{if(typeof speakText_==='function')speakText_(text(),cxLang())}catch(_){}}
@@ -21581,6 +21688,222 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   else attach();
 
   window.CX_FIRE_AUDIO_PRO={unlock:unlockAudio,horn,sirenPulse,startSirenLoop,stopSirenLoop,ring,steamPop,isEnabled:()=>enabled};
+})();
+</script>
+
+<style id="cx-fire-v73-fixes">
+  /* Move rescue animal & button completely clear of bottom-right spray button and bottom-left D-pad */
+  #cxFireView .frAidAnimal {
+    position: absolute !important;
+    right: 16px !important;
+    left: auto !important;
+    top: 16% !important;
+    bottom: auto !important;
+    z-index: 14 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+  #cxFireView .frAidBtn {
+    position: absolute !important;
+    right: 14px !important;
+    left: auto !important;
+    top: calc(16% + 86px) !important;
+    bottom: auto !important;
+    transform: none !important;
+    z-index: 16 !important;
+    min-width: 128px !important;
+    min-height: 48px !important;
+    font-size: clamp(14px, 2vw, 18px) !important;
+    padding: 8px 14px !important;
+    box-shadow: 0 4px 0 #98334f, 0 8px 18px rgba(0,0,0,0.22) !important;
+    pointer-events: auto !important;
+  }
+  #cxFireView .frAmbulance {
+    position: absolute !important;
+    right: 16px !important;
+    left: auto !important;
+    top: 48% !important;
+    bottom: auto !important;
+    z-index: 8 !important;
+    pointer-events: none !important;
+  }
+  #cxFireView .frSprayHold {
+    width: clamp(104px, 15vw, 148px) !important;
+    height: clamp(104px, 15vw, 144px) !important;
+    z-index: 12 !important;
+  }
+  #cxFireTimerPill {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 18;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(255, 252, 240, 0.94);
+    border: 2px solid #f0b429;
+    color: #5c3200;
+    font-size: 16px;
+    font-weight: 900;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  #cxFireTimerPill.warn {
+    background: #ffe3e3;
+    border-color: #e03131;
+    color: #b91c1c;
+    animation: cxFireTimerPulse 0.6s infinite alternate;
+  }
+  @keyframes cxFireTimerPulse {
+    from { transform: translateX(-50%) scale(1); }
+    to { transform: translateX(-50%) scale(1.09); }
+  }
+  #cxFireTimeUpModal {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    background: rgba(15, 23, 42, 0.68);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #cxFireTimeUpCard {
+    background: #fffdf7;
+    border: 4px solid #ff922b;
+    border-radius: 26px;
+    padding: 22px 26px;
+    text-align: center;
+    max-width: 340px;
+    width: 100%;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+    font-family: 'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+  }
+  #cxFireTimeUpCard h3 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    color: #7c2d12;
+  }
+  #cxFireTimeUpCard p {
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #6b4628;
+  }
+  #cxFireRetryBtn {
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 24px;
+    background: linear-gradient(180deg, #ff7e52, #e84c2a);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #a82e14;
+  }
+</style>
+<script id="cx-fire-timer-v73">
+(function(){
+  const LIMIT = 45;
+  let left = LIMIT;
+  let lastZoneKey = '';
+  let paused = false;
+  let modalOpen = false;
+  let lastTick = Date.now();
+
+  function getLang(){
+    const l = (window.CX_LANG || document.documentElement.lang || 'ko').toLowerCase();
+    if(l.startsWith('ja')) return 'ja';
+    if(l.startsWith('en')) return 'en';
+    return 'ko';
+  }
+
+  function showTimeUp(scene){
+    if(modalOpen || !scene) return;
+    modalOpen = true;
+    const old = document.getElementById('cxFireTimeUpModal');
+    if(old) old.remove();
+    const l = getLang();
+    const title = l==='ja' ? '⏰ じかんぎれ！' : l==='en' ? '⏰ Time is up!' : '⏰ 시간이 다 됐어요!';
+    const desc  = l==='ja' ? 'ひが おおきくなっちゃった！ もういちど しゅつどうしよう！'
+      : l==='en' ? 'The fire grew big! Let us try again!'
+      : '불이 너무 커졌어요! 다시 출동해 볼까요?';
+    const btnTxt = l==='ja' ? '🔁 もういちど' : l==='en' ? '🔁 Retry' : '🔁 다시 도전';
+    const wrap = document.createElement('div');
+    wrap.id = 'cxFireTimeUpModal';
+    wrap.innerHTML = `<div id="cxFireTimeUpCard"><h3>${title}</h3><p>${desc}</p><button type="button" id="cxFireRetryBtn">${btnTxt}</button></div>`;
+    scene.appendChild(wrap);
+    wrap.querySelector('#cxFireRetryBtn')?.addEventListener('click', ()=>{
+      wrap.remove();
+      modalOpen = false;
+      left = LIMIT;
+      lastTick = Date.now();
+      // Reset the zone cleanly by clicking the Fire view restart/home-reenter if present, or resuming fresh timer
+      const retry = document.querySelector('#cxFireView .frRetry, #cxFireView [data-action="retry"], #cxFireView [data-action="restart"]');
+      if(retry) retry.click();
+    });
+  }
+
+  setInterval(()=>{
+    const view = document.getElementById('cxFireView');
+    const isOpen = view && view.classList.contains('active');
+    const scene = view ? view.querySelector('.frScene') : null;
+    const sprayBtn = view ? view.querySelector('.frSprayHold') : null;
+    const isHoseActive = Boolean(isOpen && scene && sprayBtn && !document.hidden);
+
+    if(!isHoseActive){
+      const pill = document.getElementById('cxFireTimerPill');
+      if(pill) pill.remove();
+      lastTick = Date.now();
+      return;
+    }
+
+    // Detect zone changes via top route badge (e.g. "1 / 3")
+    const zoneKey = (view.querySelector('.frZone, .frHud, .frStage')?.textContent || '').slice(0, 24);
+    if(zoneKey && zoneKey !== lastZoneKey){
+      lastZoneKey = zoneKey;
+      left = LIMIT;
+      modalOpen = false;
+      const oldM = document.getElementById('cxFireTimeUpModal');
+      if(oldM) oldM.remove();
+    }
+
+    // Check if aid modal is open
+    const aidOpen = Boolean(view.querySelector('.frAidModal, .frAidPanel'));
+    paused = aidOpen || modalOpen;
+
+    // Make burning flames visibly scale up when still hot/growing
+    view.querySelectorAll('.frFlame, .frFireSpot, [data-heat]').forEach(el=>{
+      const hAttr = parseFloat(el.dataset.heat);
+      if(Number.isFinite(hAttr)){
+        const sc = (0.72 + Math.min(1, Math.max(0, hAttr)) * 0.92).toFixed(2);
+        el.style.transform = `translate(-50%,-50%) scale(${sc})`;
+      }
+    });
+
+    const now = Date.now();
+    const dt = Math.min(1, Math.max(0, (now - lastTick) / 1000));
+    lastTick = now;
+
+    if(!paused){
+      left = Math.max(0, left - dt);
+    }
+
+    let pill = document.getElementById('cxFireTimerPill');
+    if(!pill){
+      pill = document.createElement('div');
+      pill.id = 'cxFireTimerPill';
+      scene.appendChild(pill);
+    }
+    const sec = Math.ceil(left);
+    pill.textContent = `⏱️ ${sec}s`;
+    pill.classList.toggle('warn', sec <= 10);
+
+    if(left <= 0 && !modalOpen){
+      showTimeUp(scene);
+    }
+  }, 200);
 })();
 </script>
 
