@@ -5715,6 +5715,46 @@ body.cxAdvExpanded #cxAdvView #cxAdvQuiz:not([hidden]){position:fixed!important;
 @media(max-width:600px){#cxFire81 .f81-head button{font-size:13px;padding:5px 8px}#cxFire81 .f81-stat{font-size:13px;gap:4px}#cxFire81 .f81-pad{left:6px}#cxFire81 .f81-right{right:6px}#cxFire81 .f81-head strong{display:none}}
 
 </style>
+
+<style id="cxHomeFullStyle">
+.cx-brand-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cx-home-full-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:30px;padding:4px 10px;border:1.5px solid rgba(118,83,164,0.28);border-radius:999px;
+  background:rgba(255,255,255,0.92);color:#4c345f;font-size:12px;font-weight:800;line-height:1.1;
+  box-shadow:0 2px 0 rgba(118,83,164,0.18);cursor:pointer;white-space:nowrap;
+  transition:transform .1s ease,background .15s ease,color .15s ease;
+}
+.cx-home-full-btn:active{transform:scale(0.95)}
+.cx-home-full-btn[aria-pressed="true"]{
+  background:#d3f9e8;border-color:#4fb38c;color:#14523b;box-shadow:0 2px 0 rgba(79,179,140,0.32);
+}
+body.night-mode .cx-home-full-btn{
+  background:rgba(44,54,94,0.92);border-color:rgba(165,180,252,0.45);color:#eef2ff;
+  box-shadow:0 2px 0 rgba(15,23,42,0.45);
+}
+body.night-mode .cx-home-full-btn[aria-pressed="true"]{
+  background:rgba(22,101,74,0.9);border-color:#6ee7b7;color:#ecfdf5;
+}
+body.cxHomeFull .app-shell{
+  max-width:none!important;width:100%!important;padding:8px 14px 28px!important;
+}
+body.cxHomeFull .top-bar{
+  top:max(4px,env(safe-area-inset-top))!important;margin-bottom:10px!important;
+  padding:8px 12px!important;
+}
+@media(max-width:520px){
+  .cx-home-full-btn{font-size:11px;padding:3px 8px;min-height:28px}
+}
+#cxHomeFullTip{
+  position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:9998;max-width:min(92vw,460px);padding:10px 16px;border-radius:16px;
+  background:rgba(42,30,56,0.94);color:#fff;font-size:13px;font-weight:700;line-height:1.4;
+  text-align:center;box-shadow:0 10px 28px rgba(0,0,0,0.28);display:none;
+}
+#cxHomeFullTip.show{display:block;animation:cxTipFade .22s ease}
+@keyframes cxTipFade{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
 </head>
 <body class="brain-app">
   <div class="app-shell">
@@ -5722,7 +5762,7 @@ body.cxAdvExpanded #cxAdvView #cxAdvQuiz:not([hidden]){position:fixed!important;
       <div class="brand-area">
         <span class="brand-icon v19-sun-logo" aria-hidden="true"><svg viewBox="0 0 64 64" width="46" height="46"><path d="M10 42 A22 22 0 0 1 54 42" fill="none" stroke="#ff9aa2" stroke-width="5" stroke-linecap="round"/><path d="M16 42 A16 16 0 0 1 48 42" fill="none" stroke="#ffe066" stroke-width="5" stroke-linecap="round"/><path d="M22 42 A10 10 0 0 1 42 42" fill="none" stroke="#8ce99a" stroke-width="4.5" stroke-linecap="round"/><g transform="translate(32,34)"><g stroke="#ffd166" stroke-width="4" stroke-linecap="round"><line y1="-21" y2="-16"/><line x1="-18" y1="-8" x2="-14" y2="-5"/><line x1="18" y1="-8" x2="14" y2="-5"/><line x1="-12" y1="-18" x2="-9" y2="-14"/><line x1="12" y1="-18" x2="9" y2="-14"/></g><circle r="13.5" fill="#ffe066" stroke="#f59f00" stroke-width="2.5"/><circle cx="-4.5" cy="-2" r="1.8" fill="#6b4423"/><circle cx="4.5" cy="-2" r="1.8" fill="#6b4423"/><path d="M-4 3 Q0 7 4 3" fill="none" stroke="#6b4423" stroke-width="2" stroke-linecap="round"/><ellipse cx="-7.5" cy="2" rx="2.3" ry="1.4" fill="#ff9aa2" opacity="0.75"/><ellipse cx="7.5" cy="2" rx="2.3" ry="1.4" fill="#ff9aa2" opacity="0.75"/></g></svg></span>
         <div>
-          <div class="brand-title">반짝 두뇌 놀이터</div>
+          <div class="cx-brand-title-row"><div class="brand-title">반짝 두뇌 놀이터</div><button id="cxHomeFullBtn" class="cx-home-full-btn" type="button" aria-pressed="false" aria-label="전체 화면">⛶ 전체 화면</button></div>
           <div class="brand-sub" id="greetingText">반짝 친구야, 오늘도 신나게 놀아볼까? 💕</div>
         </div>
       </div>
@@ -5737,11 +5777,11 @@ body.cxAdvExpanded #cxAdvView #cxAdvQuiz:not([hidden]){position:fixed!important;
     </header>
     <div id="v25VersionRibbon" aria-label="버전 및 변경 안내">
       <div id="v25RibbonMain">
-        <span id="v25VerBadge">v12.31.87-2145-gemeni</span>
-        <span id="v25VerSummary">12.31.87-2145-gemeni (12/31 21:45 JST): 대모험 탈것 아기용(3단 점프·보호)·황금 열쇠&보물 상자·성 앞 미니 보스전 추가</span>
+        <span id="v25VerBadge">v12.31.88-2214-gemeni</span>
+        <span id="v25VerSummary">12.31.88-2214-gemeni (12/31 22:14 JST): 홈 제목 옆 전체 화면·원래 화면 전환 버튼 및 웹앱 전체화면 메타태그 추가</span>
         <button type="button" id="v25VerToggleBtn" aria-expanded="false">이력 ▾</button>
       </div>
-      <ul id="v25VerHistory" hidden>
+      <ul id="v25VerHistory" hidden><li><b>12.31.88-2214-gemeni</b> (12/31 22:14 JST): 홈 제목 옆 전체 화면·원래 화면 전환 버튼 및 웹앱 전체화면 메타태그 추가</li>
 <li><b>12.31.87-2145-gemeni</b> (12/31 21:45 JST): 대모험 탈것 아기용(3단 점프·보호)·황금 열쇠&보물 상자·성 앞 미니 보스전 추가</li>
 <li><b>12.31.86-2139-gemeni</b> (12/31 21:39 JST): 대모험 클리어 모달 멈춤 수정 + 대형 내장 배경 webp 경량화(자동 배포 용량 확보)</li>
 <li><b>12.31.85-2131-gemeni</b> (12/31 21:31 JST): 대모험 클리어 모달 멈춤 수정(모달 즉시 해제·오디오/전체화면 예외 격리·홈 버튼 상태 정리)</li>
@@ -10687,7 +10727,7 @@ body.cxAdvExpanded #cxAdvView #cxAdvQuiz:not([hidden]){position:fixed!important;
     }
   })();
 // ===== 12.26.10-chatgpt / cx.village-reward.v1 =====
-const CX_VERSION='12.31.87-2145-gemeni';window.BANJJAK_VERSION=CX_VERSION;
+const CX_VERSION='12.31.88-2214-gemeni';window.BANJJAK_VERSION=CX_VERSION;
 const CX_DICT={"다음 칸에 올 그림은 무엇일까?": ["つぎに くる えは どれかな？", "Which picture comes next?"], "혼자만 다른 그림을 콕 눌러줘!": ["ひとつだけ ちがう えを えらんでね！", "Tap the one that is different!"], "과일이 모두 몇 개일까?": ["くだものは ぜんぶで いくつ？", "How many fruits are there?"], "반짝이는 순서를 보고 똑같이 눌러줘!": ["ひかる じゅんばんを おぼえて おしてね！", "Watch the lights, then copy the order!"], "검은 그림자는 누구일까?": ["くろい かげは だれかな？", "Who is in the shadow?"], "어느 바구니에 과일이 더 많을까?": ["どちらの かごに くだものが おおいかな？", "Which basket has more fruit?"], "버튼을 눌러 세 나라 말을 들어보자!": ["ボタンを おして 3つの ことばを きこう！", "Tap to hear three languages!"], "반짝이는 건반을 따라 딩동댕 연주해 봐!": ["ひかる けんばんを おして ひいてみよう！", "Follow the glowing keys!"], "들려주는 친구는 누구일까?": ["きこえた ことばの えは どれかな？", "Which picture matches the word?"], "제일 작은 친구부터 순서대로 눌러볼까?": ["ちいさい ものから じゅんばんに おそう！", "Tap from smallest to biggest!"], "제일": ["いちばん", "The"], "작은 친구": ["ちいさい もの", "smallest"], "부터 순서대로 눌러줘!": ["から じゅんばんに おしてね！", "first, then in order!"], "장볼 것을 기억해 줘!": ["かう ものを おぼえてね！", "Remember the shopping list!"], "마트에 출발!": ["おみせへ いこう！", "Let's go shopping!"], "바구니에 담아줘!": ["かごに いれてね！", "Put them in the basket!"], "ㄱ·ㄴ·ㄷ과 ㅏ·ㅗ를 합쳐서 글자를 만들어 봐!": ["ㄱ・ㄴ・ㄷ と ㅏ・ㅗ を あわせて もじを つくろう！", "Combine ㄱ, ㄴ, ㄷ and ㅏ, ㅗ to make letters!"], "손가락과 스탬프로 반짝반짝 그림을 그려 봐!": ["ゆびと スタンプで おえかきしよう！", "Draw with your finger and stamps!"], "서두르는 산타와 딩동댕 연주해요!": ["サンタさんと リズムで あそぼう！", "Play a rhythm with Santa!"], "들리는 한글 단어는 무엇일까?": ["きこえた かんこくごの ことばは どれ？", "Which Korean word did you hear?"], "이 소리로 시작하는 친구는 누구일까?": ["この おとで はじまる えは どれ？", "Which picture starts with this sound?"], "다시 보기": ["もういちど みる", "Watch again"], "다시 듣기": ["もういちど きく", "Listen again"], "소리 다시 듣기": ["おとを もういちど きく", "Hear the sound again"], "소리 듣기": ["おとを きく", "Hear the sound"], "문제 듣기": ["もんだいを きく", "Hear the question"], "세 나라 말 차례로 듣기": ["3つの ことばを じゅんばんに きく", "Hear all three languages"], "다음 친구 만나기": ["つぎの ともだち", "Next friend"], "쟁반이 비어 있어요": ["トレーは からっぽだよ", "The tray is empty"], "담기": ["いれる", "Add"], "배달하기!": ["おとどけ！", "Deliver!"], "을 찾아 콕 눌러줘!": ["を さがして おしてね！", "— tap this color!"], "연주 끝내기": ["えんそう おしまい", "Finish playing"], "의": ["の", "What is the"], "반댓말": ["はんたいの ことば", "opposite"], "은?": ["は？", "?"], "한글 놀이 완료": ["ハングルあそび おしまい", "Finish Hangul play"], "천천히 눌러도 괜찮아! 한글 소리도 들어보자!": ["ゆっくりで いいよ！ハングルの おとを きこう！", "Take your time! Listen to Korean sounds!"], "한글 소리 퀴즈 도전!": ["ハングル おとクイズ！", "Hangul sound quiz!"], "지우기": ["けす", "Clear"], "다 그렸어요!": ["かけたよ！", "All done!"], "현지 말 미리 듣기": ["その くにの ことばを きく", "Hear the local language"], "영상통화 연결됨!": ["でんわが つながったよ！", "Video call connected!"], "신나는 리듬!": ["たのしい リズム！", "Fun rhythm!"], "징글벨": ["ジングルベル", "Jingle Bells"], "반짝별": ["きらきらぼし", "Twinkle Star"], "비행기": ["ひこうき", "Airplane"], "박자 반짝:": ["リズム:", "Beats:"], "딸랑딸랑 종!": ["リンリン ベル！", "Ringing bell!"], "둥둥 북소리!": ["ドンドン たいこ！", "Booming drum!"], "반짝 실로폰!": ["キラキラ もっきん！", "Sparkly xylophone!"], "호호호 산타!": ["ホッホッホ サンタ！", "Ho ho ho, Santa!"], "비밀 열어보기!": ["ひみつを みる！", "Reveal the secret!"], "다음 궁금증": ["つぎの ふしぎ", "Next question"], "전체": ["すべて", "All"], "과일": ["くだもの", "Fruit"], "동물": ["どうぶつ", "Animals"], "빵집": ["パンやさん", "Bakery"], "탈것": ["のりもの", "Vehicles"], "날씨": ["てんき", "Weather"], "친구가 선물을 받았어요! 어떤 표정일까요?": ["プレゼントを もらったよ！どんな かおかな？", "A friend got a present! How might they feel?"], "장난감이 망가졌어요. 어떤 마음일까요?": ["おもちゃが こわれたよ。どんな きもちかな？", "A toy broke. How might they feel?"], "밤이 깊어 졸려요. 어떤 표정일까요?": ["よるに なって ねむいよ。どんな かおかな？", "It's late and they're sleepy. Which face?"], "누군가 소리를 크게 질러서 깜짝 놀랐어요!": ["おおきな おとに びっくりしたよ！", "A loud sound surprised them!"], "친구가 내 블록을 무너뜨려 속상하고 화가 났어요.": ["つみきを こわされて かなしくて おこったよ。", "Someone knocked down the blocks and they feel upset."], "엄마·아빠가 꼬옥 안아주셨어요! 어떤 기분일까요?": ["ママと パパが ぎゅっと してくれたよ！", "A parent gave a big hug! How might they feel?"], "맛있는 딸기 케이크를 한 입 먹었어요!": ["おいしい いちごケーキを ひとくち！", "A bite of delicious strawberry cake!"], "무릎을 쿵 부딪혀서 눈물이 났어요.": ["ひざを ぶつけて なみだが でたよ。", "They bumped their knee and cried."], "처음 보는 친구에게 인사하려니 조금 쑥스러워요.": ["はじめての ともだちに あいさつするのは てれるね。", "They feel shy greeting a new friend."], "어려운 퍼즐을 스스로 다 맞혔어요!": ["むずかしい パズルが ひとりで できたよ！", "They finished a tricky puzzle!"], "재미있는 산타 노래를 들으며 춤추고 있어요!": ["たのしい サンタの うたで おどっているよ！", "They're dancing to a fun song!"], "하늘에서 첫눈이 펑펑 내리는 걸 보고 있어요.": ["はつゆきが たくさん ふっているよ。", "They're watching the first snowfall."], "멍멍! 왈왈! 소리를 내는 친구는 누구일까?": ["ワンワン！ なくのは だれかな？", "Woof woof! Who makes this sound?"], "야옹~ 하고 우는 귀여운 친구는 누구일까?": ["ニャー！ なくのは だれかな？", "Meow! Who makes this sound?"], "삐약삐약! 노란 병아리 친구를 찾아줘!": ["ピヨピヨ！ きいろい ひよこを さがそう！", "Peep peep! Find the little yellow chick!"], "어흥~! 멋진 갈기를 가진 동물은 누구일까?": ["ガオー！ たてがみが あるのは だれ？", "Roar! Who has a mane?"], "개굴개굴! 연못에서 폴짝 뛰는 친구는?": ["ケロケロ！ いけで はねるのは だれ？", "Ribbit! Who hops by the pond?"], "음메~! 맛있는 우유를 주는 친구는 누구일까?": ["モー！ ミルクを くれるのは だれ？", "Moo! Who gives us milk?"], "꿀꿀! 분홍색 코가 귀여운 친구는?": ["ブーブー！ ピンクの はなの どうぶつは？", "Oink! Who has a pink snout?"], "꼬끼오~! 아침을 깨워주는 친구는?": ["コケコッコー！ あさに なくのは？", "Cock-a-doodle-doo! Who calls in the morning?"], "꽥꽥! 물 위를 동동 떠다니는 친구는?": ["ガーガー！ みずに うかぶのは？", "Quack! Who floats on water?"], "끼끼~! 바나나를 좋아하는 나무 친구는?": ["キーキー！ きのうえで あそぶのは？", "Ooh ooh! Who plays in trees?"], "밥 먹기 전에는 무엇을 해야 할까?": ["ごはんの まえに なにを する？", "What do we do before eating?"], "코~ 자기 전에는 무엇을 할까?": ["ねる まえに なにを する？", "What do we do before bed?"], "신나게 놀고 난 뒤에는 무엇을 할까?": ["あそんだ あとは なにを する？", "What do we do after playing?"], "밖에 놀러 나갈 때 비가 와요! 무엇을 챙길까?": ["そとに あめが ふっているよ！ なにを もつ？", "It's raining outside! What should we take?"], "재채기가 나올 것 같아요! 무엇을 대고 할까?": ["くしゃみが でそう！ なにで おおう？", "A sneeze is coming! How can we cover it?"], "아침에 일어나면 가장 먼저 뭐라고 할까?": ["あさ おきたら なんて いう？", "What can we say in the morning?"], "목을 말라요! 건강한 음료는 무엇일까?": ["のどが かわいたよ！ なにを のむ？", "I'm thirsty! What can I drink?"], "밖에서 들어오면 신발은 어디에 둘까?": ["おうちに かえったら くつは どうする？", "What do we do with shoes when we get home?"], "밤이 늦어 졸릴 때는 어디로 갈까?": ["よる ねむくなったら どこへ いく？", "Where do we go when sleepy at night?"], "친구에게 장난감을 빌렸을 때 어떻게 할까?": ["おもちゃを かりたら なんて いう？", "What can we say after borrowing a toy?"], "추운 겨울에 밖에 나갈 때는 무엇을 입을까?": ["さむい ふゆに そとへ いくとき なにを きる？", "What should we wear outside in cold winter?"], "쓰레기를 버릴 때는 어디에 쏙 넣을까?": ["ごみは どこに すてる？", "Where does rubbish go?"], "오늘의 15분 놀이 완료!": ["きょうの 15ふん おしまい！", "Today's 15 minutes are done!"], "눈을 반짝 쉬게 해줄 시간이에요. 물 한 모금 마시고 꼬옥 안아주세요! 내일 또 만나자": ["おめめを やすめて おみずを のもう。 また あした！", "Rest your eyes and have some water. See you tomorrow!"], "알겠어요, 내일 만나요!": ["また あした！", "See you tomorrow!"], "다음 놀이 고르기": ["ホームへ", "Back home"], "나의 반짝 스티커북": ["わたしの シールブック", "My sticker book"], "나의 첫 상상여행": ["はじめての そうぞうりょこう", "My dream trip"], "정답도 점수도 없어요! 가보고 싶은 도시를 골라볼까요?": ["せいかいも てんすうも ないよ！ まちを えらぼう！", "No scores or wrong answers! Pick a city."], "홈으로 돌아가기": ["ホームへ もどる", "Back home"]};
 const CX_WORDS={"우유": ["ぎゅうにゅう", "milk"], "딸기": ["いちご", "strawberry"], "빵": ["パン", "bread"], "사과": ["りんご", "apple"], "바나나": ["バナナ", "banana"], "달걀": ["たまご", "egg"], "치즈": ["チーズ", "cheese"], "당근": ["にんじん", "carrot"], "토마토": ["トマト", "tomato"], "포도": ["ぶどう", "grapes"], "멜론": ["メロン", "melon"], "귤": ["みかん", "orange"], "주먹밥": ["おにぎり", "rice ball"], "주스": ["ジュース", "juice"], "아이스크림": ["アイス", "ice cream"], "크루아상": ["クロワッサン", "croissant"], "컵케이크": ["カップケーキ", "cupcake"], "도넛": ["ドーナツ", "donut"], "식빵": ["しょくパン", "bread"], "바게트": ["バゲット", "baguette"], "프레첼": ["プレッツェル", "pretzel"], "딸기 케이크": ["いちごケーキ", "strawberry cake"], "팬케이크": ["パンケーキ", "pancake"], "쿠키": ["クッキー", "cookie"], "베이글": ["ベーグル", "bagel"], "토끼": ["うさぎ", "rabbit"], "강아지": ["いぬ", "dog"], "고양이": ["ねこ", "cat"], "곰": ["くま", "bear"], "판다": ["パンダ", "panda"], "사자": ["ライオン", "lion"], "개구리": ["かえる", "frog"], "병아리": ["ひよこ", "chick"], "여우": ["きつね", "fox"], "코알라": ["コアラ", "koala"], "돼지": ["ぶた", "pig"], "원숭이": ["さる", "monkey"], "크다": ["おおきい", "big"], "작다": ["ちいさい", "small"], "낮": ["ひる", "day"], "밤": ["よる", "night"], "뜨겁다": ["あつい", "hot"], "차갑다": ["つめたい", "cold"], "빠르다": ["はやい", "fast"], "느리다": ["おそい", "slow"], "길다": ["ながい", "long"], "짧다": ["みじかい", "short"], "높다": ["たかい", "high"], "낮다": ["ひくい", "low"], "많다": ["おおい", "many"], "적다": ["すくない", "few"], "무겁다": ["おもい", "heavy"], "가볍다": ["かるい", "light"], "밝다": ["あかるい", "bright"], "어둡다": ["くらい", "dark"], "열다": ["あける", "open"], "닫다": ["しめる", "close"], "올라가다": ["のぼる", "go up"], "내려가다": ["おりる", "go down"], "기쁘다": ["うれしい", "happy"], "슬프다": ["かなしい", "sad"], "시끄럽다": ["うるさい", "loud"], "조용하다": ["しずか", "quiet"], "앞": ["まえ", "front"], "뒤": ["うしろ", "back"], "젖다": ["ぬれる", "wet"], "마르다": ["かわく", "dry"], "시작": ["はじめ", "start"], "끝": ["おわり", "end"], "빨강": ["あか", "red"], "별": ["ほし", "star"], "버스": ["バス", "bus"], "꽃": ["はな", "flower"], "기차": ["でんしゃ", "train"], "구름": ["くも", "cloud"], "모자": ["ぼうし", "hat"], "비행기": ["ひこうき", "plane"], "하트": ["ハート", "heart"], "의자": ["いす", "chair"], "나비": ["ちょうちょ", "butterfly"], "양말": ["くつした", "socks"], "사탕": ["あめ", "candy"], "시계": ["とけい", "clock"], "수박": ["すいか", "watermelon"], "책": ["ほん", "book"], "드럼": ["ドラム", "drum"], "케이크": ["ケーキ", "cake"], "컵": ["コップ", "cup"], "우산": ["かさ", "umbrella"], "풍선": ["ふうせん", "balloon"], "신발": ["くつ", "shoes"], "빨간색": ["あか", "red"], "노란색": ["きいろ", "yellow"], "초록색": ["みどり", "green"], "파란색": ["あお", "blue"], "보라색": ["むらさき", "purple"], "주황색": ["オレンジ", "orange"], "김밥": ["キンパ", "gimbap"], "오니기리": ["おにぎり", "onigiri"], "한복": ["ハンボク", "hanbok"], "유카타": ["ゆかた", "yukata"], "떡국": ["トックク", "rice cake soup"], "당고": ["おだんご", "dango"], "세종대왕님": ["セジョンおう", "King Sejong"], "벚꽃": ["さくら", "cherry blossoms"], "반갑게 인사하기": ["あいさつ", "greeting"], "호떡": ["ホットク", "hotteok"], "피자": ["ピザ", "pizza"], "햄버거": ["ハンバーガー", "hamburger"], "장화": ["ながぐつ", "boots"], "야구 모자": ["ぼうし", "baseball cap"], "겨울 장갑": ["てぶくろ", "gloves"], "수영 안경": ["ゴーグル", "goggles"], "막대사탕": ["キャンディ", "lollipop"], "타코": ["タコス", "taco"], "공룡": ["きょうりゅう", "dinosaur"], "로봇": ["ロボット", "robot"], "선인장": ["サボテン", "cactus"], "단풍": ["もみじ", "maple leaves"], "화내기": ["おこる", "getting angry"], "도망가기": ["にげる", "running away"], "얼음 조각": ["こおり", "ice"], "오이": ["きゅうり", "cucumber"]};
 function cxLang(){return ['ko','ja','en'].includes(APP_STATE.settings.default_lang)?APP_STATE.settings.default_lang:'ko'}
@@ -23453,6 +23493,170 @@ window.addEventListener('keyup',e=>{const k=keymap[e.key];if(k)keys.delete(k)});
 window.CX_FIRE81=Object.freeze({activityId,schemaVersion,open,close});
 })();
 
+})();
+</script>
+
+<script id="cxHomeFullScript">
+(function(){
+  if(window.__cxHomeFullInit) return;
+  window.__cxHomeFullInit = true;
+  var tipTimer = null;
+
+  function curLang(){
+    try{
+      var active = document.querySelector('.quick-lang-btn.active[data-lang]');
+      var l = (active && active.getAttribute('data-lang')) || document.documentElement.lang || 'ko';
+      l = String(l).toLowerCase();
+      if(l.indexOf('ja') === 0) return 'ja';
+      if(l.indexOf('en') === 0) return 'en';
+      return 'ko';
+    }catch(_){ return 'ko'; }
+  }
+
+  function nativeFsEl(){
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function isStandalone(){
+    try{
+      return window.navigator.standalone === true ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    }catch(_){ return false; }
+  }
+
+  function isFullActive(){
+    return !!nativeFsEl() || document.body.classList.contains('cxHomeFull');
+  }
+
+  function labels(lang, active){
+    if(lang === 'ja') return active ? '↙ もとの がめん' : '⛶ ぜんがめん';
+    if(lang === 'en') return active ? '↙ Exit' : '⛶ Fullscreen';
+    return active ? '↙ 원래 화면' : '⛶ 전체 화면';
+  }
+
+  function tipText(lang){
+    if(lang === 'ja') return '上のバーを消すには：共有(□↑) →「ホーム画面に追加」で開いてください';
+    if(lang === 'en') return 'For no browser bar: Share (□↑) → "Add to Home Screen"';
+    return '상단 주소창까지 없애려면: 공유(□↑) → "홈 화면에 추가"로 열어보세요';
+  }
+
+  function getTip(){
+    var tip = document.getElementById('cxHomeFullTip');
+    if(!tip){
+      tip = document.createElement('div');
+      tip.id = 'cxHomeFullTip';
+      tip.setAttribute('role', 'status');
+      tip.addEventListener('click', function(){
+        tip.classList.remove('show');
+        if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; }
+      });
+      document.body.appendChild(tip);
+    }
+    return tip;
+  }
+
+  function showTip(){
+    if(isStandalone()) return;
+    var tip = getTip();
+    tip.textContent = tipText(curLang());
+    tip.classList.add('show');
+    if(tipTimer) clearTimeout(tipTimer);
+    tipTimer = setTimeout(function(){
+      tip.classList.remove('show');
+      tipTimer = null;
+    }, 5500);
+  }
+
+  function hideTip(){
+    var tip = document.getElementById('cxHomeFullTip');
+    if(tip) tip.classList.remove('show');
+    if(tipTimer){ clearTimeout(tipTimer); tipTimer = null; }
+  }
+
+  function renderBtn(){
+    var btn = document.getElementById('cxHomeFullBtn');
+    if(!btn) return;
+    var active = isFullActive();
+    var txt = labels(curLang(), active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    btn.setAttribute('aria-label', txt.replace(/^[⛶↙]\s*/, ''));
+    btn.textContent = txt;
+  }
+
+  function enterHomeFull(){
+    document.body.classList.add('cxHomeFull');
+    renderBtn();
+    var root = document.documentElement;
+    var req = root && (root.requestFullscreen || root.webkitRequestFullscreen);
+    if(!req){
+      showTip();
+      return;
+    }
+    try{
+      var res = req.call(root);
+      if(res && typeof res.catch === 'function'){
+        res.catch(function(){ showTip(); });
+      }
+    }catch(_){
+      showTip();
+    }
+  }
+
+  function exitHomeFull(){
+    hideTip();
+    document.body.classList.remove('cxHomeFull');
+    try{
+      if(nativeFsEl()){
+        var ex = document.exitFullscreen || document.webkitExitFullscreen;
+        if(ex){
+          var res = ex.call(document);
+          if(res && typeof res.catch === 'function') res.catch(function(){});
+        }
+      }
+    }catch(_){}
+    renderBtn();
+  }
+
+  function toggleHomeFull(){
+    if(isFullActive()) exitHomeFull();
+    else enterHomeFull();
+  }
+
+  function bind(){
+    var btn = document.getElementById('cxHomeFullBtn');
+    if(!btn) return;
+    btn.addEventListener('click', toggleHomeFull);
+    document.addEventListener('fullscreenchange', function(){
+      if(!nativeFsEl()) document.body.classList.remove('cxHomeFull');
+      else document.body.classList.add('cxHomeFull');
+      renderBtn();
+    });
+    document.addEventListener('webkitfullscreenchange', function(){
+      if(!nativeFsEl()) document.body.classList.remove('cxHomeFull');
+      else document.body.classList.add('cxHomeFull');
+      renderBtn();
+    });
+    document.querySelectorAll('.quick-lang-btn').forEach(function(b){
+      b.addEventListener('click', function(){ setTimeout(renderBtn, 40); });
+    });
+    try{
+      new MutationObserver(renderBtn).observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
+    }catch(_){}
+    renderBtn();
+  }
+
+  window.CX_HOME_FULLSCREEN = {
+    enter: enterHomeFull,
+    exit: exitHomeFull,
+    toggle: toggleHomeFull,
+    isActive: isFullActive
+  };
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', bind);
+  }else{
+    bind();
+  }
 })();
 </script>
 </body>
